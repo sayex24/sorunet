@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Son Mesaj</title>
-<meta name="claude:search" content="Türkçe, mesajlaşma ekranında geçen etkileşimli gerilim oyunu. Gece 03.14'te bilinmeyen bir numara kapıyı açmamanı söyler; sohbetler arasında ipucu toplar, süreli kararlar verirsin. İki bölüm, her birinde beş son var. Koyu bordo gece görünümü, telefon arayüzü. Chat story, interactive fiction, metin tabanlı korku oyunu.">
+<meta name="claude:search" content="Türkçe, mesajlaşma ekranında geçen etkileşimli gerilim oyunu. Gece 03.14'te bilinmeyen bir numara kapıyı açmamanı söyler; sohbetler arasında ipucu toplar, süreli kararlar verirsin. İki bölüm, her birinde beş son var. Gerçekçi gece fotoğrafları, kısa video ara sahneleri, gelen arama ve nefes tutma sahnesi içerir. Chat story, interactive fiction, metin tabanlı korku oyunu.">
 <style>
 :root{color-scheme:dark;--bg:#1c0c13;--deep:#12070c;--panel:#2c1520;--line:#4a2735;--ink:#f7ece6;--soft:#c9a9ac;--mint:#bfe5d3;--red:#ff5b42}
 *{box-sizing:border-box;min-width:0}
@@ -17,11 +17,11 @@ button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
 @media(min-width:620px) and (min-height:600px){body{padding:20px 0;background:linear-gradient(#3a1a27,#12070c)}#phone{border-radius:38px;border:9px solid #0a0306;box-shadow:0 0 0 2px #5a3342,18px 22px 0 #0a030680}}
 /* kilit ekranı */
 #lock{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;background:#1c0c13}
-#lock>svg{position:absolute;inset:0;width:100%;height:100%}
+#lock>img{position:absolute;inset:0 0 auto;width:100%;height:86%;object-fit:cover;object-position:50% 40%}
 #lock .top{position:relative;text-align:center;padding-top:6vh}
 #lock .top b{display:block;font-size:76px;font-weight:300;line-height:1}
 #lock .top span{color:var(--ink)}
-#lock .low{position:relative;margin-top:auto;padding:16px;background:linear-gradient(#12070c00,#12070c 38%)}
+#lock .low{position:relative;margin-top:auto;padding:16px;background:linear-gradient(#12070c00,#12070c 30%)}
 h1{font-size:40px;line-height:1.05;margin:14px 4px 4px}
 #lock p{margin:0 4px 14px;color:#e2cbca}
 #notif{width:100%;display:flex;gap:12px;align-items:center;background:var(--ink);color:#24101a;border-radius:20px;padding:14px;animation:drop .5s both}
@@ -58,7 +58,7 @@ header button{min-width:44px;text-align:center;border-radius:12px}
 .b em{display:block;font-style:normal;font-weight:650;font-size:14px;color:var(--mint)}
 .b.m{align-self:flex-end;background:var(--mint);color:#13261f;border-radius:18px 18px 5px 18px}
 .b.m small{color:#3b5a4e}
-.b svg{display:block;width:240px;max-width:100%;border-radius:12px;margin:2px 0 4px}
+.ph{display:block;padding:0}.ph img{display:block;width:240px;max-width:100%;height:300px;object-fit:cover;border-radius:12px;margin:2px 0 4px}
 .nar{align-self:center;text-align:center;max-width:88%;padding:8px 6px;color:#f0d3cc;font-style:italic}
 .day{align-self:center;font-size:13px;color:var(--soft)}
 .new{animation:in .22s both}
@@ -87,24 +87,34 @@ footer p{margin:0;text-align:center;color:var(--soft);font-size:15px}
 #sheet li.no{color:var(--soft)}
 .shake{animation:sh .4s}
 @keyframes sh{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.full{position:absolute;inset:0;z-index:7;background:#050203;display:flex;flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none}
+#cine video,#cine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cine img.zoom{animation:zm 5s linear both}
+@keyframes zm{to{transform:scale(1.14)}}
+#cine:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 120px 30px #050203;pointer-events:none}
+#cine button{position:absolute;z-index:1;right:14px;bottom:18px;background:#050203b0;border-radius:12px;padding:6px 18px}
+#cine.scare img{animation:sc .5s both}
+@keyframes sc{0%{transform:scale(1.7)}35%{transform:scale(1.25) translate(8px,-6px)}60%{transform:scale(1.32) translate(-9px,5px)}100%{transform:scale(1.28)}}
+#call{background:linear-gradient(#3a1a27,#12070c);padding:13vh 24px 7vh;text-align:center}
+#call b{font-size:34px;line-height:1.1}#call span{color:var(--soft);margin-top:8px}
+#ccap{flex:1;display:grid;place-items:center;font-size:23px;line-height:1.35;font-style:italic;max-width:20em}
+.cb{display:flex;gap:16px;width:100%}.cb button{flex:1;text-align:center;border-radius:30px;min-height:60px;font-weight:700;background:var(--red);color:#24060a}.cb #cyes{background:var(--mint);color:#13261f}
+#call.ring #cyes{animation:rg .7s infinite alternate}
+@keyframes rg{to{transform:scale(1.06)}}
+#breath{padding:9vh 24px 5vh;gap:12px;background:linear-gradient(#05020380,#050203d0),url(m/door.jpg) center/cover;text-align:center}
+#bst{font-size:30px;line-height:1.15;font-weight:700;margin:0 0 auto;min-height:2.4em}
+#breath.listen #bst{color:#ff8a75}
+#lung,#noise{width:100%;height:12px;border-radius:6px;background:var(--line);overflow:hidden}#lung i,#noise i{display:block;height:100%;width:100%;background:var(--mint)}#noise i{background:var(--red);width:0}
+#breath label{color:var(--soft)}
+#hold{width:190px;height:190px;border-radius:50%;background:var(--panel);border:3px solid var(--mint);text-align:center;padding:20px;font-weight:650;touch-action:none;margin:14px 0}
+#hold.on{background:var(--mint);color:#13261f;transform:scale(.93)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
 <main id="phone">
   <section id="lock">
-    <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b1c2e"/><stop offset="1" stop-color="#9c3f42"/></linearGradient>
-      <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2d1420"/><stop offset="1" stop-color="#3d1b29"/></linearGradient></defs>
-      <path fill="url(#sky)" d="M0 0h400v800H0z"/><circle cx="322" cy="205" r="34" fill="#f4d8c4"/>
-      <path fill="#7a3040" d="M0 330h60v-40h50v70h60v-90h40v60h70v-70h60v100h60v440H0z"/>
-      <path fill="url(#wall)" d="M70 262h250v538H70z"/><path fill="#1e0c15" d="M70 262h26v538H70zM60 252h270v14H60z"/>
-      <path stroke="#1e0c15" stroke-width="4" d="M150 252v-40m-14 6h28m-24 12h20"/>
-      <g id="wins"></g>
-      <g transform="translate(0 -130)"><path fill="#12070c" d="M168 566h76v134h-76z"/><path fill="#bfe5d3" d="M160 556h92v8h-92z"/><path fill="#bfe5d3" opacity=".2" d="M160 564h92l44 150H116z"/>
-      <path fill="#0a0306" d="M206 594a13 13 0 0 1 13 13c0 6-3 10-6 13 14 4 19 14 19 32l-3 52h-46l-3-52c0-18 5-28 19-32-3-3-6-7-6-13a13 13 0 0 1 13-13z"/>
-      <path fill="#1a0a11" d="M0 700h400v300H0z"/><path fill="#0a0306" d="M183 704h46l60 60H200z"/></g>
-    </svg>
+    <img src="m/bina.jpg" alt="">
     <div class="top"><b>03.14</b><span>Salı, taşınalı üç gün oldu</span></div>
     <div class="low">
       <button id="notif"><span class="av" style="background:#ff5b42">?</span><div><strong>Bilinmeyen numara</strong><span>Kapıyı sakın açma.</span></div><small>şimdi</small></button>
@@ -119,6 +129,9 @@ footer p{margin:0;text-align:center;color:var(--soft);font-size:15px}
   <section id="list" hidden></section>
   <section id="thread" aria-live="polite"></section>
   <footer id="foot"></footer>
+  <div id="cine" class="full" hidden></div>
+  <div id="call" class="full" hidden><b id="cwho"></b><span id="cst"></span><p id="ccap" aria-live="polite"></p><div class="cb"><button id="cno">Reddet</button><button id="cyes">Aç</button></div></div>
+  <div id="breath" class="full" hidden><p id="bst" aria-live="polite"></p><label>Nefesin</label><div id="lung"><i></i></div><label>Çıkardığın ses</label><div id="noise"><i></i></div><button id="hold">Nefesini tutmak için basılı tut</button><button id="bskip" class="wide ghost" hidden>Bu sahneyi atla</button></div>
   <div id="veil" hidden><section id="sheet" role="dialog" aria-modal="true"></section></div>
 </main>
 <script>
@@ -141,35 +154,40 @@ isik:{say:[['n','Işığı kapatıyorsun. Oda bir anda küçülüyor.'],['u','G�
 polis:{say:[['u','Ara. Ama onlar on beş dakikada gelir.'],['u','O bir dakikada.'],['u','Adım Defne. Senden önce o evde ben oturuyordum.']],go:'a2'},
 a2:{say:[['x','knock'],['n','Kapı çalıyor. Üç kez, yavaşça.'],['c','İyi geceler, ben Cemal, apartman yöneticisi. Bu saatte kusura bakmayın.'],['c','Dairenizden alt kata su akıyor. Kapıdayım, bakıp çıkacağım.']],main:'c',time:45,late:'sus',hint:'Apartman grubunu oku. Cemal Bey orada iki şey yazmış, ikisi de bu geceyle çelişiyor.',
  pick:[{t:'Kapıyı aç',act:1,to:'misafir'},{t:'Bir dakika, geliyorum.',to:'oyala'},{t:'Su bu gece kesik değil mi?',need:'g',to:'su'},{t:"Siz Sivas'ta değil miydiniz?",need:'g',to:'sivas'},{in:'u',t:'Kapıda yönetici var. Su kaçağı diyor.',to:'sor'}]},
-misafir:{say:[['n','Zinciri takmayı düşünmüyorsun bile. Kapıyı açıyorsun.'],['n','Karşındaki adamın ayakkabıları kuru. Elinde alet çantası yok.'],['n','"Teşekkür ederim," diyor. Cemal Bey\'in sesi değil bu.'],['u','Hayır.']],end:'misafir'},
-oyala:{say:[['c','Bekliyorum.'],['x','handle'],['n','Kapı kolu yavaşça aşağı iniyor. Sonra bırakılıyor.'],['u','Ona cevap mı yazdın? Artık uyanık olduğunu biliyor.']],go:'b2'},
+misafir:{say:[['n','Zinciri takmayı düşünmüyorsun bile. Kapıyı açıyorsun.'],['img','misafir'],['n','Karşındaki adamın ayakkabıları kuru. Elinde alet çantası yok.'],['n','"Teşekkür ederim," diyor. Cemal Bey\'in sesi değil bu.'],['u','Hayır.']],end:'misafir'},
+oyala:{say:[['c','Bekliyorum.'],['u','Ona cevap mı yazdın? Artık uyanık olduğunu biliyor.']],go:'b2'},
 sus:{say:[['n','Cevap vermiyorsun.'],['x','knock'],['n','Kapı bir daha çalıyor. Bu sefer dört kez.'],['c','Uyanık olduğunuzu biliyorum.']],go:'b2'},
 su:{say:[['n','Yazıyor. Duruyor. Yeniden yazıyor.'],['c','Depodan geliyor su.'],['c','Kapıyı açın, uzatmayalım.']],go:'b2'},
 sivas:{say:[['n','Yazıyor. Duruyor. Yeniden yazıyor.'],['c','Erken döndüm.'],['n','Kapının altındaki ışıkta iki ayak gölgesi var. Hiç kıpırdamıyor.']],go:'b2'},
 sor:{say:[['u','Cemal Bey\'i tanırım. Kapıyı çalmadan önce hep öksürür.'],['u','Öksürdü mü?'],['n','Dinliyorsun. Kapının arkasında çıt yok.']],go:'b2'},
-b2:{say:[['u','Kapı deliğinden bakma. Buradan bak.'],['p','door'],['u','Zincir takılı değil.'],['n','Bu senin kapın. Ama fotoğraf içeriden çekilmiş.','u']],main:'u',time:30,late:'kilit',hint:'Defne sana ne yapman gerektiğini söyledi bile. Fotoğrafa dikkatli bak.',
+b2:{say:[['vid','kol'],['n','Kapı kolu kendi kendine inmedi.'],['u','Kapı deliğinden bakma. Buradan bak.'],['p','door'],['u','Zincir takılı değil.'],['n','Bu senin kapın. Ama fotoğraf içeriden çekilmiş.','u']],main:'u',time:30,late:'kilit',hint:'Defne sana ne yapman gerektiğini söyledi bile. Fotoğrafa dikkatli bak.',
  pick:[{t:'Zinciri tak',act:1,to:'zincir'},{t:'Bu fotoğrafı nereden çektin?',to:'kilit'},{t:'Evin içinde misin?',to:'kilit'}]},
-zincir:{say:[['n','Parmak uçlarında gidip zinciri takıyorsun.'],['x','key'],['n','Tam o anda kilitte bir anahtar dönüyor. Kapı bir karış açılıyor, zincir geriliyor.'],['c','Zinciri takmışsınız.']],go:'d'},
+zincir:{say:[['n','Parmak uçlarında gidip zinciri takıyorsun.'],['x','key'],['n','Tam o anda kilitte bir anahtar dönüyor.'],['vid','zincir'],['c','Zinciri takmışsınız.']],go:'d'},
 kilit:{say:[['u','Sırası değil. Kilide bak.'],['x','key'],['n','Kilitte bir anahtar dönüyor.']],main:'u',time:12,late:'anahtar',hint:'Onu dışarıda tutan her şey işine yarar. Kaçmak yaramaz.',
  pick:[{t:'Zinciri tak',act:1,to:'son_an'},{t:'Kapıya sırtını daya',act:1,to:'dayan'},{t:'Yatak odasına kaç',act:1,to:'anahtar'}]},
-son_an:{say:[['n','Zinciri son anda geçiriyorsun. Kapı bir karış açılıp geriliyor.'],['c','Zinciri takmışsınız.']],go:'d'},
+son_an:{say:[['n','Zinciri son anda geçiriyorsun.'],['vid','zincir'],['c','Zinciri takmışsınız.']],go:'d'},
 dayan:{say:[['n','Kapı bir kez itiliyor. Sonra duruyor. Zincir elinin altında, takıyorsun.'],['c','Güçlüymüşsünüz.']],go:'d'},
-anahtar:{say:[['n','Yatak odasına kaçıyorsun. Arkanda kapı açılıyor.'],['x','handle'],['n','Sonra nazikçe kapanıyor. Ve içeriden kilitleniyor.'],['c','Koliler hâlâ duruyor. Defne de açmamıştı.']],end:'anahtar'},
+anahtar:{say:[['n','Yatak odasına kaçıyorsun. Arkanda kapı açılıyor.'],['x','handle'],['n','Sonra nazikçe kapanıyor. Ve içeriden kilitleniyor.'],['scr','icerde'],['c','Koliler hâlâ duruyor. Defne de açmamıştı.']],end:'anahtar'},
 d:{say:[['n','Aralıkta karanlık var. Karanlık nefes alıyor.'],['c','Kiminle yazışıyorsunuz?'],['u','Beni soracak. Adımı verme.']],main:'c',time:40,late:'kimse',hint:'Yalnız değilsin: Defne, grup ve 112. Her biri seni başka bir sona götürür.',
  pick:[{t:'Kimseyle.',to:'kimse'},{t:'Defne ile.',to:'defne'},{t:"112'yi ara",act:1,to:'sabah'},{in:'u',t:'Neredesin Defne?',to:'dolap1'},{in:'u',t:"112'yi ara",act:1,to:'sabah'},{in:'g',t:'Nermin Hanım, kapımda biri var. Uyanık mısınız?',to:'nermin'}]},
-kimse:{say:[['c','Telefonun ışığı yüzünüze vuruyor.'],['n','Aralıktan seni görüyor.']],go:'d2'},
-defne:{say:[['c','Defne mi?'],['c','Defne yazamaz.'],['c','Telefonunu ben aldım.']],go:'d2'},
+kimse:{say:[['c','Telefonun ışığı yüzünüze vuruyor.'],['n','Aralıktan seni görüyor.']],go:'arama1'},
+defne:{say:[['c','Defne mi?'],['c','Defne yazamaz.'],['c','Telefonunu ben aldım.']],go:'arama1'},
 d2:{say:[['c','Zinciri çözün. Konuşalım.']],main:'c',time:40,late:'sabah',hint:'Ne istediğini sorarsan bir yer adı verecek. O yeri aklında tut, sonra Defne\'ye yaz.',
  pick:[{t:'Zinciri çöz',act:1,to:'misafir2'},{t:'Ne istiyorsun?',to:'ne',once:1},{t:"112'yi ara",act:1,to:'sabah'},{in:'u',t:'Neredesin Defne?',to:'dolap1'},{in:'g',t:'Nermin Hanım, kapımda biri var. Uyanık mısınız?',to:'nermin'}]},
+arama1:{say:[['n','Kapının arkasında bir telefon ekranı aydınlanıyor.']],call:{who:'Cemal Yönetici',lines:['…','Uyumadığını biliyorum.','Zincir… eski bir zincir.','…'],yes:'nefes',no:'ara_red'}},
+ara_red:{say:[['c','Açmadın.'],['c','Ama telefonunun sesini duydum.']],go:'nefes'},
+nefes:{say:[['n','Susuyor. Kulağını aralığa dayamış, seni dinliyor.']],breath:{ok:'nefes_ok',no:'nefes_no'}},
+nefes_ok:{say:[['n','Gölge geri çekiliyor. Emin olamadı.']],go:'d2'},
+nefes_no:{say:[['scr','gap'],['n','Aralıkta bir göz var. Sana bakıyor.'],['c','Buradasınız işte.']],go:'d2'},
 ne:{say:[['c','İçeride unuttuğum bir şey var.'],['c','Yatak odasında, dolapta.']],go:'d2b'},
-misafir2:{say:[['n','Zinciri çözüyorsun. Kapı kendiliğinden açılır gibi açılıyor.'],['n','"Teşekkür ederim," diyor. Cemal Bey\'in sesi değil bu.'],['u','Hayır.']],end:'misafir'},
+misafir2:{say:[['n','Zinciri çözüyorsun. Kapı kendiliğinden açılır gibi açılıyor.'],['img','misafir'],['n','"Teşekkür ederim," diyor. Cemal Bey\'in sesi değil bu.'],['u','Hayır.']],end:'misafir'},
 sabah:{say:[['n','Adresi fısıldayarak veriyorsun. Aralıktaki gölge seni dinliyor.'],['n','Sonra ayak sesleri. Merdivenden iniyor, hiç acele etmeden.'],['n','On dört dakika sonra kapıda iki polis var. Binada kimseyi bulamıyorlar.'],['g','Nermin (8 numara)|Cemal Bey Sivas\'tan aradı. Telefonu dün otogarda çalınmış. O numaradan yazan olursa inanmayın.'],['u','Polis gitti mi?'],['u','Dolaba baktılar mı?']],end:'sabah'},
 nermin:{say:[['g','Nermin (8 numara)|Uyanığım evladım. Delikten bakıyorum.'],['g','Nermin (8 numara)|Biri merdivene oturmuş, bekliyor. Karanlık, yüzünü seçemiyorum. Polisi aradım, sakın çıkma.'],['g','Nermin (8 numara)|Sana kim haber verdi?'],['m','Defne. Eski kiracı. Bana mesaj atıyor.','g'],['n','Nermin Hanım yazıyor. Uzun uzun yazıyor.'],['g','Nermin (8 numara)|Evladım, Defne üç haftadır kayıp.']],end:'hafta'},
 dolap1:{say:[['x','buzz'],['n','Mesaj gidiyor. Aynı anda yatak odasından bir titreşim sesi geliyor.']],main:'u',hint:'Emin olmak için bir kez daha yaz.',
  pick:[{t:'Defne?',to:'dolap2'},{t:"Vazgeç, 112'yi ara",act:1,to:'sabah'}]},
 dolap2:{say:[['x','buzz'],['n','Bir titreşim daha. Dolabın içinden.']],main:'u',hint:'Buraya kadar geldin.',
  pick:[{t:'Dolabı aç',act:1,to:'dolap3'},{t:"112'yi ara",act:1,to:'sabah'}]},
-dolap3:{say:[['n','Kapıda ses kesildi. Zincir hâlâ gergin.'],['n','Boş askıların arkasında, sırt tahtasına bantlanmış bir telefon var. Ekranı açık.'],['n','Ekranda senin yazdıkların duruyor. Telefona kimse dokunmuyor.'],['n','Altta üç nokta beliriyor.'],['u','Buldun.']],end:'dolap'}
+dolap3:{say:[['n','Kapıda ses kesildi. Zincir hâlâ gergin.'],['n','Boş askıların arkasında, sırt tahtasına bantlanmış bir telefon var. Ekranı açık.'],['p','dolap','cur'],['n','Ekranda senin yazdıkların duruyor. Telefona kimse dokunmuyor.'],['n','Altta üç nokta beliriyor.'],['u','Buldun.']],end:'dolap'}
 };
 N.d2b={...N.d2,say:[['n','Zincir bir kez daha geriliyor.']]};
 
@@ -187,21 +205,26 @@ v_iyi:{say:[['v','Emin misin? Zinciri taktığını duydum.'],['n','Zinciri taka
 v_kopek:{say:[['v','Paşa mı? Geceleri huysuz olur.'],['v','Dolaptakini buldun mu?'],['n','Dolaptan kimseye bahsetmedin.'],['v','Yanlış yazdım. Boş ver.']],go:'kesinti'},
 h_guven:{say:[['h','Güvenme evladım. Bu gece kimseye güvenme.'],['h','Yalnız şunu düşün: Dış kapının kilidi bozuk diye ilk kim yazdı?']],go:'kesinti'},
 u_kim:{say:[['u','İsim yazıp yanılırsam seni ona ben göndermiş olurum.'],['u','Üçüncü kayda bak. Sonra gruba.']],go:'kesinti'},
-komsu:{say:[['v','Süpersin, bir saniyeye oradayım.'],['n','Bir saniye bile sürmüyor. Zaten kapının önündeymiş.'],['n','Elinde bir anahtarlık sallanıyor. Ucunda sarı bir düdük var.'],['u','Telefonu sakla']],end:'komsu'},
-kesinti:{say:[['x','bark'],['n','Merdivenden bir tasma şıngırtısı geliyor. Dördüncü katta duruyor.'],['x','off'],['n','Elektrik kesiliyor. Odada yalnızca iki telefonun ışığı kaldı.'],['v','Sigorta attı galiba. Ben bakarım, sen kapıyı aralık bırak.']],main:'v',time:45,late:'inis',hint:'Kapıyı aralık bırakma. Kayıtların bir kopyası dışarı çıkarsa elinde güç olur.',
+komsu:{say:[['v','Süpersin, bir saniyeye oradayım.'],['n','Bir saniye bile sürmüyor. Zaten kapının önündeymiş.'],['img','misafir'],['n','Elinde bir anahtarlık sallanıyor. Ucunda sarı bir düdük var.'],['u','Telefonu sakla']],end:'komsu'},
+kesinti:{say:[['x','bark'],['n','Merdivenden bir tasma şıngırtısı geliyor. Dördüncü katta duruyor.'],['vid','kesinti'],['n','Elektrik kesildi. Odada yalnızca iki telefonun ışığı kaldı.'],['v','Sigorta attı galiba. Ben bakarım, sen kapıyı aralık bırak.']],main:'v',time:45,late:'arama2',hint:'Kapıyı aralık bırakma. Kayıtların bir kopyası dışarı çıkarsa elinde güç olur.',
  pick:[{t:'Tamam, aralık bıraktım.',to:'komsu2'},{t:"Kayıtları 112'ye ilet",act:1,to:'gonder'},{t:'Kapı deliğinden bak',act:1,to:'delik'},{in:'h',t:'Size gelebilir miyim?',to:'h_bekle'}]},
-komsu2:{say:[['n','Kapıyı bir parmak aralıyorsun. Zinciri de çözmüşsün, farkında bile değilsin.'],['n','Karanlıkta önce sarı bir düdük görünüyor, sonra onu tutan el.'],['v','Sağ ol komşu.']],end:'komsu'},
-gonder:{say:[['n','112\'yi arıyorsun, sonra kayıtları verdikleri adrese gönderiyorsun. Üçü de gidiyor.'],['u','Gittiğini gördüm. Üç haftadır bunu bekliyordum.']],go:'inis'},
-delik:{say:[['p','hole','cur'],['n','Karşı dairenin kapısı aralık. Yerde sarı bir düdük parlıyor.'],['n','Bir el uzanıp düdüğü yerden alıyor.']],go:'inis'},
-h_bekle:{say:[['h','Şimdi değil. Merdivende, görüyorum.'],['h','Aşağı inmesini bekle. İnince kapım açık.']],go:'inis'},
+komsu2:{say:[['n','Kapıyı bir parmak aralıyorsun. Zinciri de çözmüşsün, farkında bile değilsin.'],['img','misafir'],['n','Karanlıkta önce sarı bir düdük görünüyor, sonra onu tutan el.'],['v','Sağ ol komşu.']],end:'komsu'},
+gonder:{say:[['n','112\'yi arıyorsun, sonra kayıtları verdikleri adrese gönderiyorsun. Üçü de gidiyor.'],['u','Gittiğini gördüm. Üç haftadır bunu bekliyordum.']],go:'arama2'},
+delik:{say:[['p','hole','cur'],['n','Karşı dairenin kapısı aralık. Yerde sarı bir düdük parlıyor.'],['n','Bir el uzanıp düdüğü yerden alıyor.']],go:'arama2'},
+h_bekle:{say:[['h','Şimdi değil. Merdivende, görüyorum.'],['h','Aşağı inmesini bekle. İnince kapım açık.']],go:'arama2'},
+arama2:{say:[['n','Telefonun titriyor. Karanlıkta ekranı fener gibi parlıyor.']],call:{who:'Gizli numara',lines:['(fısıltı) Konuşma. Sadece dinle.','Kapının önünde değil artık. Merdivende.','Seni duyuyor. Nefesini tut.'],yes:'nefes2',no:'ara2_red'}},
+ara2_red:{say:[['n','Aramayı kapatıyorsun. Ama ekranın ışığı kapının altından bir an dışarı sızdı.']],go:'nefes2'},
+nefes2:{say:[['n','Ayak sesleri kapında duruyor.']],breath:{ok:'nefes2_ok',no:'nefes2_no'}},
+nefes2_ok:{say:[['n','Bekliyor. Bekliyor. Sonra vazgeçiyor.']],go:'inis'},
+nefes2_no:{say:[['x','knock'],['v','Nefesini duyuyorum komşu.'],['n','Kapıya üç kez vuruyor, sonra uzaklaşıyor.']],go:'inis'},
 inis:{say:[['x','steps'],['n','Ayak sesleri aşağı iniyor. Biri hafif, biri sürünerek. Sigorta kutusu giriş katında.'],['u','Bir dakikan var. Belki daha az.']],main:'u',time:35,late:'karanlik',hint:'Üç kurtuluş yolu var. Kayıtları ilettiysen Volkan\'a yazacak bir şeyin de var.',
  pick:[{t:'Karşı kapıya koş',act:1,to:'kos'},{t:'Kolileri kapıya yığ',act:1,to:'yig'},{t:'Sen karşı dairedesin, değil mi?',to:'u_karsi'},{in:'v',t:'Kayıtlar poliste, Volkan.',need:'gonder',to:'itiraf'}]},
 u_karsi:{say:[['n','Defne yazıyor. Duruyor.'],['u','Işığını kapının altından görüyordum.'],['u','Kapı açık. Koş.']],main:'u',time:15,late:'karanlik',hint:'Defne\'yi duydun.',
  pick:[{t:'Koş',act:1,to:'kos'},{t:'Kal, kolileri kapıya yığ',act:1,to:'yig'}]},
-kos:{say:[['n','Zinciri çözüyorsun. Karanlıkta dört adım. Aşağıda düdük şıngırdıyor.'],['n','8 numaranın kapısı açılıyor, bir el seni içeri çekiyor.'],['n','Nermin Hanım\'ın eli değil bu. Karşında genç bir kadın var, elinde bir telefon.'],['u','Merhaba. Ben Defne.']],end:'karsi'},
+kos:{say:[['n','Zinciri çözüyorsun. Karanlıkta dört adım. Aşağıda düdük şıngırdıyor.'],['vid','kos'],['n','8 numaranın kapısı açılıyor, bir el seni içeri çekiyor.'],['n','Nermin Hanım\'ın eli değil bu. Karşında genç bir kadın var, elinde bir telefon.'],['u','Merhaba. Ben Defne.']],end:'karsi'},
 yig:{say:[['n','Kolileri kapının önüne yığıyorsun. Üç gündür açmadığın her şey işe yarıyor.'],['x','handle'],['n','Kapı itiliyor. Koliler bir karış kayıyor, sonra duruyor.'],['v','Yanlış anladın. Yardım etmeye çalışıyordum.'],['g','Nermin (8 numara)|Polis geldi. Herkes evinde kalsın.']],end:'siren'},
 itiraf:{say:[['v','Hangi kayıtlar?'],['v','Defne onları silmişti.'],['n','Yazdığı şeyi o da fark ediyor. Mesaj siliniyor.'],['n','Ama ekran görüntüsünü çoktan aldın.'],['u','Bunu üç haftadır kimseye söyletemedim.'],['g','Nermin (8 numara)|Polis geldi. Herkes evinde kalsın.']],end:'itiraf'},
-karanlik:{say:[['x','steps'],['n','Ayak sesleri geri geliyor. Bu sefer daha hızlı.'],['x','key'],['n','Anahtar dönüyor. Zincir bir kez geriliyor ve kopuyor.'],['v','Dolaptakini alıp gideceğim komşu. Söz.']],end:'karanlik'}
+karanlik:{say:[['x','steps'],['n','Ayak sesleri geri geliyor. Bu sefer daha hızlı.'],['x','key'],['n','Anahtar dönüyor. Zincir bir kez geriliyor ve kopuyor.'],['scr','icerde'],['v','Dolaptakini alıp gideceğim komşu. Söz.']],end:'karanlik'}
 });
 const E={
 karsi:{ch:2,n:'Karşı kapı',t:'Defne hiç uzağa gitmemiş. Peki Volkan üçüncü kayıtta telefonda kiminle konuşuyordu?',ok:1},
@@ -222,7 +245,7 @@ const CLUES=[['g','sularımız kesik','Bu gece sular kesik. Su kaçağı olamaz.
 const KEY='son-mesaj-1';
 const none=()=>({u:0,c:0,g:0,f:0,v:0,h:0});
 const fresh=(ch=1)=>({ch,node:ch===2?'s2':'start',ready:0,logs:{u:ch===2?[['u','Buldun.','03.30']]:[],c:[],f:[],v:[],h:[],g:ch===2?G0.concat(G2):G0.slice()},un:{...none(),g:4},cur:'u',main:'u',read:{},used:{},clock:ch===2?210:194,lives:3,hinted:'',back:null,end:''});
-let S=fresh(), P={ends:{},sound:true,timer:true,speed:1,open2:0}, run=0, skip=null, left=0, tick=0, typing='', tb=0;
+let S=fresh(), P={ends:{},sound:true,timer:true,speed:1,open2:0,scare:true}, run=0, skip=null, left=0, tick=0, typing='', tb=0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,P}))}catch(e){}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const time=()=>String(Math.floor(S.clock/60)).padStart(2,'0')+'.'+String(S.clock%60).padStart(2,'0');
@@ -232,19 +255,20 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 let AC;
 const wake=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}setTimeout(mood)};
 function tone(at,f,d,v,type='sine',f2=f){const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}
-const SND={msg(){tone(0,620,.09,.08);tone(.08,880,.12,.08)},knock(){[0,.55,1.1].forEach(t=>{tone(t,150,.16,.9,'triangle',55);tone(t,420,.04,.2,'square',120)})},handle(){tone(0,240,.5,.12,'sawtooth',110);tone(.55,900,.05,.15,'square',300)},key(){[0,.12,.2,.42].forEach(t=>tone(t,1900,.05,.12,'square',900));tone(.7,260,.12,.5,'triangle',90)},bark(){[0,.35,.9].forEach(t=>tone(t,430,.14,.16,'sawtooth',170))},off(){tone(0,120,.7,.35,'sawtooth',28)},steps(){[0,.5,1,1.5,2].forEach((t,i)=>tone(t,i%2?80:110,.14,.5-i*.08,'triangle',45))},buzz(){[0,.45].forEach(t=>tone(t,125,.3,.3,'square',120))}};
+function hiss(at,d,f,v,q=1,f2=f){const n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=AC.createBufferSource(),l=AC.createBiquadFilter(),g=AC.createGain(),t=AC.currentTime+at;s.buffer=b;l.type='bandpass';l.Q.value=q;l.frequency.setValueAtTime(f,t);l.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+d*.35);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(l).connect(g).connect(AC.destination);s.start(t)}
+const SND={creak(){[0,.3,.7,1.1].forEach((t,i)=>tone(t,190+i*22,.34,.05,'sawtooth',150+i*30))},clack(){tone(0,900,.05,.3,'square',200);tone(.02,160,.12,.6,'triangle',60)},slam(){hiss(0,.25,900,1.2,.6,200);tone(0,95,.3,1,'triangle',34);[.03,.08,.15,.24].forEach(t=>tone(t,2600,.06,.1,'square',1500))},scare(){hiss(0,1.1,2600,1.3,.8,500);[311,330,622,659].forEach(f=>tone(0,f,1.1,.2,'sawtooth',f*.93));tone(0,48,1.3,1,'sine',28)},low(){tone(0,70,1.8,.5,'sine',38);hiss(0,1.8,240,.3,2,140)},inhale(){hiss(0,.9,700,.35,1.4,1500)},exhale(){hiss(0,1.4,1200,.4,1.2,420)},breathe(){hiss(0,1.2,480,.6,1.6,900);hiss(1.5,1.6,760,.7,1.3,300)},ring(){[0,.09,.18,.27,.36,.45].forEach((t,i)=>tone(t,i%2?760:960,.09,.12,'triangle'))},foot(){tone(0,105,.12,.7,'triangle',42);hiss(0,.08,500,.4)},msg(){tone(0,620,.09,.08);tone(.08,880,.12,.08)},knock(){[0,.55,1.1].forEach(t=>{tone(t,150,.16,.9,'triangle',55);tone(t,420,.04,.2,'square',120)})},handle(){tone(0,240,.5,.12,'sawtooth',110);tone(.55,900,.05,.15,'square',300)},key(){[0,.12,.2,.42].forEach(t=>tone(t,1900,.05,.12,'square',900));tone(.7,260,.12,.5,'triangle',90)},bark(){[0,.35,.9].forEach(t=>tone(t,430,.14,.16,'sawtooth',170))},off(){tone(0,120,.7,.35,'sawtooth',28)},steps(){[0,.5,1,1.5,2].forEach((t,i)=>tone(t,i%2?80:110,.14,.5-i*.08,'triangle',45))},buzz(){[0,.45].forEach(t=>tone(t,125,.3,.3,'square',120))}};
 let bed=null,beat=0;
 /* arka plan: alçak uğultu; süre işlerken kalp atışı */
 function mood(){try{if(!AC)return;if(!bed){bed=AC.createGain();bed.gain.value=0;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=190;[55,55.7,82.6].forEach(f=>{const o=AC.createOscillator();o.type='sawtooth';o.frequency.value=f;o.connect(lp);o.start()});lp.connect(bed).connect(AC.destination)}bed.gain.setTargetAtTime(P.sound&&!document.hidden&&$('lock').hidden?.05:0,AC.currentTime,.6)}catch(e){}}
 function heart(l,full){const now=performance.now();if(!P.sound||!AC||now<beat)return;beat=now+(l/full<.35?560:950);try{tone(0,62,.13,.5,'sine',42);tone(.19,56,.13,.35,'sine',40)}catch(e){}}
 document.addEventListener('visibilitychange',mood);
-function sfx(k){if(!P.sound)return;try{AC&&SND[k]()}catch(e){}if(k!=='msg'){try{navigator.vibrate&&navigator.vibrate(k==='knock'?[90,400,90,400,90]:200)}catch(e){}const p=$('phone');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake')}}
+const SHK=new Set(['knock','handle','key','slam','scare','off','buzz']);
+function sfx(k){if(!P.sound)return;try{AC&&SND[k]()}catch(e){}if(SHK.has(k)){try{navigator.vibrate&&navigator.vibrate(k==='knock'?[90,400,90,400,90]:200)}catch(e){}const p=$('phone');if(!SHK.has(k))return;p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake')}}
 
-const PHOTO={hole:`<svg viewBox="0 0 240 240" role="img" aria-label="Kapı deliğinden görünen karanlık sahanlık. Karşı dairenin kapısı aralık, yerde sarı bir düdük var."><path fill="#0a0306" d="M0 0h240v240H0z"/><clipPath id="eye"><circle cx="120" cy="120" r="108"/></clipPath><g clip-path="url(#eye)"><path fill="#2b1622" d="M0 0h240v240H0z"/><path fill="#40222c" d="M0 172q120-22 240 0v68H0z"/><path fill="#1a0a12" d="M78 48q42-8 84 0v122q-42-7-84 0z"/><path fill="#bfe5d3" d="M142 47l20 1v122l-20-3z"/><path fill="#5d2d33" d="M84 53q29-5 58-6v120q-29 0-58 4z"/><path fill="#74393c" d="M92 62l42-3v42l-42 2zM92 113l42-2v45l-42 2z"/><path fill="#bfe5d3" opacity=".22" d="M142 167l20 3 34 60h-60z"/><path fill="#1a0a12" d="M196 60l44-14v140l-44-12z"/><circle cx="104" cy="200" r="8" fill="#ffd23e"/><path fill="#ffd23e" d="M104 192h24v8h-18z"/><circle cx="104" cy="200" r="3" fill="#40222c"/><path fill="none" stroke="#cbb7a8" stroke-width="2" d="M96 202c-14 8-20-2-28 6"/></g><circle cx="120" cy="120" r="110" fill="none" stroke="#5a3342" stroke-width="6"/></svg>`,door:`<svg viewBox="0 0 240 280" role="img" aria-label="Karanlık koridorun sonunda daire kapısı. Zincir boşta sallanıyor, kapının altındaki ışıkta iki ayak gölgesi var."><path fill="#241019" d="M0 0h240v280H0z"/><path fill="#35182a" d="M0 0l62 34v190L0 280z"/><path fill="#1a0a12" d="M240 0l-62 34v190l62 56z"/><path fill="#3f2029" d="M0 280l62-56h116l62 56z"/><path fill="#6d3433" d="M76 46h88v178H76z"/><path fill="#87443d" d="M84 56h72v66H84zM84 134h72v78H84z"/><path fill="#5a2a2c" d="M90 62h66v60H90zM90 140h66v72H90z"/><circle cx="120" cy="92" r="3.5" fill="#bfe5d3"/><path fill="#d9b9a0" d="M148 126h10v18h-10zM138 132h14v4h-14z"/><path fill="none" stroke="#e8d5c4" stroke-width="2.5" stroke-dasharray="4 2" d="M164 104c3 14 4 22 1 34"/><path fill="#e8d5c4" d="M152 101h10v5h-10zM163 98h9v11h-9z"/><path fill="#d8f5e8" d="M76 219h88v5H76z"/><path fill="#d8f5e8" opacity=".28" d="M76 224h88l22 34H54z"/><path fill="#12070c" d="M96 219h15v5l-6 30H90zM126 219h15l6 35h-15z"/><path fill="#a56f4e" d="M4 204h54v56H4zM12 166h42v38H12z"/><path fill="#7d4f3a" d="M44 204h14v56H44zM44 166h10v38H44z"/><path fill="#d6a87e" d="M20 204h8v56h-8zM28 166h7v38h-7z"/></svg>`};
-
+const PHOTO={door:'Karanlık koridorun sonunda daire kapısı. Zincir boşta, kapının altındaki ışıkta iki ayak gölgesi var.',hole:'Kapı deliğinden görünen karanlık sahanlık. Karşı dairenin kapısı aralık, yerde sarı bir düdük var.',dolap:'Boş dolabın sırt tahtasına bantlanmış, ekranı açık bir telefon.'};
 function bubble(m,isNew){const [k,t,tm]=m;let e;
  if(k==='n')e=el('div','nar',t);
- else if(k==='p'){e=el('div','b');e.innerHTML=PHOTO[t];e.append(el('small','',tm))}
+ else if(k==='p'){e=el('div','b');const q=el('button','ph'),g=el('img');g.src='m/'+t+'.jpg';g.alt=PHOTO[t];g.width=240;g.height=300;q.setAttribute('aria-label','Fotoğrafı büyüt');q.append(g);q.onclick=v=>{v.stopPropagation();still(t,1)};e.append(q,el('small','',tm))}
  else{e=el('div','b '+k);let x=t;if(k==='g'||k==='f'){const i=t.indexOf('|');e.append(el('em','',t.slice(0,i)));x=t.slice(i+1)}e.append(document.createTextNode(x),el('small','',tm))}
  if(isNew)e.classList.add('new');return e}
 const down=()=>{const t=$('thread');t.scrollTop=t.scrollHeight};
@@ -265,16 +289,42 @@ const wait=ms=>new Promise(r=>{const t=setTimeout(r,ms*P.speed);skip=()=>{clearT
 
 const paused=()=>!$('veil').hidden||!$('lock').hidden||document.hidden;
 async function hold(id){while(paused()&&id===run)await new Promise(r=>setTimeout(r,120))}
+/* ara sahneler: süre (sn) ve ses zamanlaması */
+const CUE={kol:[[0,'low'],[.7,'creak'],[3.05,'clack']],zincir:[[.1,'key'],[.62,'slam'],[2.2,'slam'],[2.9,'low']],kesinti:[[0,'low'],[.85,'clack'],[1.2,'off'],[2.2,'clack'],[2.6,'breathe']],kos:[[0,'inhale'],[.3,'foot'],[.7,'foot'],[1.1,'foot'],[1.5,'foot'],[1.9,'foot'],[2.3,'foot'],[2.5,'creak'],[3.1,'exhale']]};
+function cine(cls,node,ms,tap){return new Promise(r=>{const c=$('cine');c.className='full '+cls;c.replaceChildren(node);const ts=[];let done=0;const end=()=>{if(done)return;done=1;ts.forEach(clearTimeout);c.hidden=true;c.replaceChildren();r()};ts.push(setTimeout(end,ms));if(tap){const b=el('button','',tap);b.onclick=end;c.append(b)}c.hidden=false;node.end=end;node.ts=ts})}
+function film(n){const v=el('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');[['mp4','video/mp4'],['webm','video/webm']].forEach(([x,t])=>{const o=el('source');o.src='m/'+n+'.'+x;o.type=t;v.append(o)});
+ const w=cine('',v,9000,'Geç');v.addEventListener('playing',()=>CUE[n].forEach(([t,k])=>v.ts.push(setTimeout(sfx,t*1000,k))),{once:true});v.onended=()=>v.end&&setTimeout(v.end,350);v.lastChild.onerror=()=>v.end();const p=v.play();p&&p.catch(()=>v.end&&v.end());return w}
+function still(n,tap){const g=el('img','zoom');g.src='m/'+n+'.jpg';g.alt=PHOTO[n]||'Kapının önünde karanlık bir adam silüeti';if(!tap)sfx('low');return cine('',g,tap?6e5:3600,tap?'Kapat':'Geç')}
+function scare(n){if(!P.scare)return still(n);const g=el('img');g.src='m/'+n+'.jpg';g.alt='Karanlıkta sana bakan bir adam';sfx('scare');return cine('scare',g,1500)}
+function call(o){return new Promise(r=>{const c=$('call');$('cwho').textContent=o.who;$('cst').textContent='arıyor…';$('ccap').textContent='';$('cyes').hidden=false;$('cno').textContent='Reddet';c.classList.add('ring');c.hidden=false;
+ let n=0,on=0;const ring=()=>{sfx('ring');try{P.sound&&navigator.vibrate&&navigator.vibrate([350,150,350])}catch(e){}if(++n>7)end(o.no)};const iv=setInterval(ring,1600);ring();
+ const end=x=>{if(on===2)return;on=2;clearInterval(iv);c.hidden=true;c.classList.remove('ring');r(x)};
+ $('cno').onclick=()=>end(on?o.yes:o.no);
+ $('cyes').onclick=async()=>{on=1;clearInterval(iv);c.classList.remove('ring');$('cyes').hidden=true;$('cno').textContent='Kapat';let t=0;$('cst').textContent='00.00';const k=setInterval(()=>{t++;$('cst').textContent='00.'+String(t).padStart(2,'0')},1000);
+  sfx('breathe');for(const l of o.lines){$('ccap').textContent=l;if(l==='…')sfx('breathe');await new Promise(q=>setTimeout(q,(1500+l.length*55)*P.speed));if(on===2)break}clearInterval(k);end(o.yes)}})}
+/* nefes: dinlerken basılı tut, yürürken bırak. Ses dolarsa seni duyar */
+function breath(o){return new Promise(r=>{const c=$('breath'),h=$('hold'),PH=[[0,1.8,'Hazır ol.'],[1,4,'Dinliyor. Nefesini tut.'],[0,2.2,'Bir adım attı. Nefes al.'],[1,4.6,'Yine durdu. Tut.'],[0,1.8,'Nefes al.'],[1,3.4,'Çok yakın. Tut.']];
+ let i=0,t=0,air=1,noise=0,on=0,last=performance.now(),b=0;const press=v=>{if(on===v)return;on=v;h.classList.toggle('on',!!v);sfx(v?'inhale':'exhale')};
+ h.onpointerdown=e=>{e.preventDefault();try{h.setPointerCapture(e.pointerId)}catch(x){}press(1)};h.onpointerup=h.onpointercancel=()=>press(0);h.oncontextmenu=e=>e.preventDefault();h.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();press(1)}};h.onkeyup=()=>press(0);
+ const end=x=>{clearInterval(iv);c.hidden=true;press(0);r(x)};$('bskip').hidden=P.timer;$('bskip').onclick=()=>end(o.ok);
+ const show=()=>{$('bst').textContent=PH[i][2];c.classList.toggle('listen',!!PH[i][0]);if(i)sfx(PH[i][0]?'low':'foot')};show();c.hidden=false;
+ const iv=setInterval(()=>{const now=performance.now(),d=Math.min(.12,(now-last)/1000);last=now;if(document.hidden)return;t+=d;const L=PH[i][0];
+  if(on)air-=d/6.2;else air=Math.min(1,air+d/1.6);if(air<=0){air=.25;noise+=.5;press(0)}
+  if(L&&!on&&t>.7)noise+=d*.55;if(L&&now>b){b=now+800-noise*350;try{P.sound&&AC&&(tone(0,60,.13,.6,'sine',42),tone(.18,54,.12,.4,'sine',40))}catch(e){}}
+  $('lung').firstChild.style.width=air*100+'%';$('noise').firstChild.style.width=Math.min(1,noise)*100+'%';
+  if(noise>=1)return end(o.no);if(t>=PH[i][1]){t=0;if(++i>=PH.length)return end(o.ok);show()}},50)})}
 async function play(){const id=++run,nd=N[S.node];S.ready=0;S.clock++;clearInterval(tick);foot();
  for(const [k,t,ch] of nd.say){
   await hold(id);if(id!==run)return;
   if(k==='x'){await wait(500);if(id!==run)return;sfx(t);await wait(t==='knock'?1300:700);if(id!==run)return;continue}
+  if(k==='vid'||k==='img'||k==='scr'){await wait(k==='scr'?900:350);await hold(id);if(id!==run)return;await(k==='vid'?film(t):k==='img'?still(t):scare(t));if(id!==run)return;continue}
   if(k==='n'){await wait(850);await hold(id);if(id!==run)return;put(ch||(S.cur==='list'?S.main:S.cur),['n',t]);await wait(500+t.length*22);if(id!==run)return;continue}
   const c=k==='p'?(ch==='cur'?(S.cur==='list'?S.main:S.cur):ch||'u'):k==='m'?ch:k;
   await wait(380);if(id!==run)return;
   if(k!=='m'&&ch!=='cur'&&k!=='f'){typing=c;head();if(S.cur===c)dots()}
   await wait(Math.min(2300,650+t.length*30));await hold(id);typing='';if(id!==run)return;
   put(c,[k,t,time()]);if(k!=='m')sfx('msg');await wait(350);if(id!==run)return}
+ const act=nd.call||nd.breath;if(act){await hold(id);if(id!==run)return;const to=await(nd.call?call(act):breath(act));if(id!==run)return;S.used[to]=1;S.node=to;return play()}
  if(nd.go){S.node=nd.go;return play()}
  if(nd.end){await wait(1500);await hold(id);if(id!==run)return;return finish(nd.end)}
  ready()}
@@ -316,11 +366,11 @@ function ending(e){const x=E[e],n=Object.keys(P.ends).filter(k=>(E[k].ch||1)===S
  ['b','Bölümü baştan oyna',()=>restart()],S.ch===1?['b','Bölüm 2: Üç nokta',()=>chap2(()=>ending(e)),P.ends.dolap?'main':'ghost']:['b','Bölüm 3: Dördüncü kayıt',()=>premium(()=>ending(e))]])}
 function chap2(back){if(P.ends.dolap||P.open2)return restart(2);sheet('Bölüm 2: Üç nokta',[['p','Bu bölüm "Dolap" sonundan devam ediyor. O sonu bulursan kendiliğinden açılır. Beklemek istemezsen reklamla da açabilirsin.'],['b','Reklam izle, bölümü aç',()=>ad(()=>{P.open2=1;save();$('lock').hidden=true;restart(2);mood()}),'main'],['b','Geri dön',back]])}
 function premium(back){sheet('Bölüm 3: Dördüncü kayıt',[['p','Defne telefonunda üç kayıt olduğunu söyledi. Klasörde dört dosya var.'],['p','Bu bölüm henüz yazılmadı. Gerçek sürümde burada bölüm paketi ve sınırsız can aboneliği satılır. Demoda ödeme yok.','note'],['b','Geri dön',back,'main']])}
-function menu(){sheet('Menü',[endList(),['b','Ses ve titreşim: '+(P.sound?'açık':'kapalı'),()=>{P.sound=!P.sound;save();mood();menu()}],['b','Mesaj hızı: '+({1.5:'yavaş',1:'normal',.55:'hızlı'})[P.speed],()=>{P.speed=P.speed===1?.55:P.speed===.55?1.5:1;save();menu()}],['b','Süreli kararlar: '+(P.timer?'açık':'kapalı'),()=>{P.timer=!P.timer;save();foot();menu()}],['b','Bölümü baştan oyna',()=>restart()],['b','Bölüm seçimi',()=>{close_();lockUp()}],['b','Oyuna dön',close_,'main']])}
+function menu(){sheet('Menü',[endList(),['b','Ses ve titreşim: '+(P.sound?'açık':'kapalı'),()=>{P.sound=!P.sound;save();mood();menu()}],['b','Mesaj hızı: '+({1.5:'yavaş',1:'normal',.55:'hızlı'})[P.speed],()=>{P.speed=P.speed===1?.55:P.speed===.55?1.5:1;save();menu()}],['b','Ani korkular: '+(P.scare?'açık':'kapalı'),()=>{P.scare=!P.scare;save();menu()}],['b','Süreli kararlar: '+(P.timer?'açık':'kapalı'),()=>{P.timer=!P.timer;save();foot();menu()}],['b','Bölümü baştan oyna',()=>restart()],['b','Bölüm seçimi',()=>{close_();lockUp()}],['b','Oyuna dön',close_,'main']])}
 
 function lockUp(){save();$('lock').hidden=false;$('cont').hidden=!S.ready&&!S.back&&!S.end;$('ch2').textContent=P.ends.dolap||P.open2?'Bölüm 2: Üç nokta':'Bölüm 2 (kilitli)';mood()}
 /* başlangıç */
-$('wins').innerHTML=[0,1].map(r=>[0,1,2].map(c=>{const x=116+c*66,y=290+r*64,on=r===1&&c===2;return `<path fill="${on?'#ffd9a8':(r*3+c)%4===1?'#5b2b3a':'#1e0c15'}" d="M${x} ${y}h42v40h-42z"/>${on?`<path fill="#24101a" d="M${x+21} ${y+10}a7 7 0 0 1 4 13c7 2 9 8 9 17h-26c0-9 2-15 9-17a7 7 0 0 1 4-13z"/>`:''}<path fill="#4d2433" d="M${x-3} ${y+40}h48v4h-48z"/>`}).join('')).join('');
+['door','gap','misafir','icerde'].forEach(n=>{new Image().src='m/'+n+'.jpg'});
 $('notif').onclick=()=>{wake();$('lock').hidden=true;restart(1)};
 $('ch2').onclick=()=>{wake();chap2(close_);if(P.ends.dolap||P.open2)$('lock').hidden=true};
 $('cont').onclick=()=>{wake();$('lock').hidden=true;draw();if(S.end)ending(S.end);else if(S.ready)ready();else if(!run)play()};
