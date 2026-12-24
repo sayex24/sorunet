@@ -291,9 +291,17 @@ const paused=()=>!$('veil').hidden||!$('lock').hidden||document.hidden;
 async function hold(id){while(paused()&&id===run)await new Promise(r=>setTimeout(r,120))}
 /* ara sahneler: süre (sn) ve ses zamanlaması */
 const CUE={kol:[[0,'low'],[.7,'creak'],[3.05,'clack']],zincir:[[.1,'key'],[.62,'slam'],[2.2,'slam'],[2.9,'low']],kesinti:[[0,'low'],[.85,'clack'],[1.2,'off'],[2.2,'clack'],[2.6,'breathe']],kos:[[0,'inhale'],[.3,'foot'],[.7,'foot'],[1.1,'foot'],[1.5,'foot'],[1.9,'foot'],[2.3,'foot'],[2.5,'creak'],[3.1,'exhale']]};
-function cine(cls,node,ms,tap){return new Promise(r=>{const c=$('cine');c.className='full '+cls;c.replaceChildren(node);const ts=[];let done=0;const end=()=>{if(done)return;done=1;ts.forEach(clearTimeout);c.hidden=true;c.replaceChildren();r()};ts.push(setTimeout(end,ms));if(tap){const b=el('button','',tap);b.onclick=end;c.append(b)}c.hidden=false;node.end=end;node.ts=ts})}
-function film(n){const v=el('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');[['mp4','video/mp4'],['webm','video/webm']].forEach(([x,t])=>{const o=el('source');o.src='m/'+n+'.'+x;o.type=t;v.append(o)});
- const w=cine('',v,9000,'Geç');v.addEventListener('playing',()=>CUE[n].forEach(([t,k])=>v.ts.push(setTimeout(sfx,t*1000,k))),{once:true});v.onended=()=>v.end&&setTimeout(v.end,350);v.lastChild.onerror=()=>v.end();const p=v.play();p&&p.catch(()=>v.end&&v.end());return w}
+function cine(cls,node,ms,tap){return new Promise(r=>{const c=$('cine');c.className='full '+cls;c.replaceChildren(node);const ts=[];let done=0;const end=()=>{if(done)return;done=1;ts.forEach(clearTimeout);if(c.contains(node)){c.hidden=true;c.replaceChildren()}r()};ts.push(setTimeout(end,ms));if(tap){const b=el('button','',tap);b.onclick=end;c.append(b)}c.hidden=false;node.end=end;node.ts=ts})}
+/* Videolar önceden yüklenir. Oynatılamazsa aynı sahnenin fotoğrafı yakınlaşarak ve sesleriyle gösterilir, siyah ekran kalmaz. */
+const REEL={};
+function reel(n){if(REEL[n])return REEL[n];const v=el('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster='m/'+n+'.jpg';[['mp4','video/mp4'],['webm','video/webm']].forEach(([x,t])=>{const o=el('source');o.src='m/'+n+'.'+x;o.type=t;v.append(o)});v.lastChild.addEventListener('error',()=>{v.bad=1;v.fall&&v.fall()});v.load();return REEL[n]=v}
+function film(n){const v=reel(n);let cued=0;const cues=o=>{if(cued)return;cued=1;CUE[n].forEach(([t,k])=>o.ts.push(setTimeout(sfx,t*1000,k)))};
+ const photo=()=>{v.fall=null;const g=el('img','zoom');g.src='m/'+n+'.jpg';g.alt='';const w=cine('',g,4200,'Geç');cues(g);return w};
+ if(v.bad)return photo();
+ v.currentTime=0;const w=cine('',v,12000,'Geç');let swap=null;
+ v.fall=()=>{if(swap||cued||!v.end)return;swap=photo();v.end()};const slow=setTimeout(()=>v.fall&&v.fall(),2500);
+ v.onplaying=()=>{clearTimeout(slow);v.fall=null;cues(v)};v.onended=()=>setTimeout(v.end,300);const p=v.play();p&&p.catch(()=>v.fall&&v.fall());
+ return w.then(()=>{clearTimeout(slow);v.fall=null;v.pause();return swap})}
 function still(n,tap){const g=el('img','zoom');g.src='m/'+n+'.jpg';g.alt=PHOTO[n]||'Kapının önünde karanlık bir adam silüeti';if(!tap)sfx('low');return cine('',g,tap?6e5:3600,tap?'Kapat':'Geç')}
 function scare(n){if(!P.scare)return still(n);const g=el('img');g.src='m/'+n+'.jpg';g.alt='Karanlıkta sana bakan bir adam';sfx('scare');return cine('scare',g,1500)}
 function call(o){return new Promise(r=>{const c=$('call');$('cwho').textContent=o.who;$('cst').textContent='arıyor…';$('ccap').textContent='';$('cyes').hidden=false;$('cno').textContent='Reddet';c.classList.add('ring');c.hidden=false;
@@ -370,7 +378,7 @@ function menu(){sheet('Menü',[endList(),['b','Ses ve titreşim: '+(P.sound?'aç
 
 function lockUp(){save();$('lock').hidden=false;$('cont').hidden=!S.ready&&!S.back&&!S.end;$('ch2').textContent=P.ends.dolap||P.open2?'Bölüm 2: Üç nokta':'Bölüm 2 (kilitli)';mood()}
 /* başlangıç */
-['door','gap','misafir','icerde'].forEach(n=>{new Image().src='m/'+n+'.jpg'});
+['door','gap','misafir','icerde'].forEach(n=>{new Image().src='m/'+n+'.jpg'});Object.keys(CUE).forEach(reel);
 $('notif').onclick=()=>{wake();$('lock').hidden=true;restart(1)};
 $('ch2').onclick=()=>{wake();chap2(close_);if(P.ends.dolap||P.open2)$('lock').hidden=true};
 $('cont').onclick=()=>{wake();$('lock').hidden=true;draw();if(S.end)ending(S.end);else if(S.ready)ready();else if(!run)play()};
