@@ -7,6 +7,9 @@ Demo: https://claude.ai/artifact/RBc4TSoDZXDAaPU5pNvcrV (slug `c3d65f2c-c437-4e6
 ## Kural
 Önü açık yolcuya dokun. Rengi öndeki dolmuşla aynıysa biner, değilse durakta bekler (5 yer). 3 kişi dolunca dolmuş kalkar, durakta bekleyenlerden uyanlar kendiliğinden biner. Kurallar ekrandaki dolmuşa bağlıdır: yenisi yanaşana kadar dokunulan herkes durakta yer kaplar (`Mantik.bekliyor`, `ilerle`; kullanıcı hızlı basınca durağın atlandığını buldu, 1.0.6'da düzeldi). Durak dolu ve uyan yolcu yoksa kaybedilir. 4. bölümden itibaren engeller, 6. bölümden itibaren rengi gizli gazeteli yolcular gelir. 10'dan itibaren her 5 bölümde bir zor bölüm, her 10 bölümde yeni semt.
 
+## Dil (kullanıcı oyunu dünyaya açacak)
+Türkçe ve İngilizce. İlk açılışta sorulur (`dilSec`, `P.dil`), sonra ana ekrandaki TR/EN düğmesinden ve Ayarlar'dan değişir; eski kayıtlar Türkçe açılır. İngilizce adı "Dolmuş Driver", Türkçe adı "Dolmuş Kaptanı" (Android `values` ve `values-tr`; AdMob'daki ad Dolmuş Driver). Yazılar `dil.js` tablosunda, anahtar Türkçe yazının kendisi. Yeni yazı eklenince tabloya da ekle, `arac/test-dil.js` eksiği bulur. Play'de varsayılan dil İngilizce.
+
 ## Zorluk sırası (kullanıcı ilerledikçe eklensin istedi)
 12 örtülü dolmuş, 22 iki arkadaş, 32 pazar arabası (durakta 2 yer), 42 aceleci yolcu (hamle sayar), 52 yağmur (4 yer), 60'tan itibaren her 20 bölümde bir patron bölümü (hepsi birden, 5 kat ödül). Her yenilik ilk bölümünde tek başına gelir ve bir kez tanıtılır (`YENI`, `P.gor`), sonra en çok üçü karışır (`Mantik.ozel`). Önerilip eklenmeyenler: uyuyan yolcu, 2/4 kişilik dolmuş, iki şerit, turnike, kilitli kapı.
 İlk girişte 3 sayfalık anlatım açılır (`ogren`), sonra ana ekrandaki Yardım ve Ayarlar'dan açılır. Oyunda "joker" denir.
@@ -39,5 +42,5 @@ Demo: https://claude.ai/artifact/RBc4TSoDZXDAaPU5pNvcrV (slug `c3d65f2c-c437-4e6
 
 ## Kalan işler
 1. Kullanıcının yorumuna göre zorluk ve can ayarı.
-2. Android: AAB derlendi (`gradle bundleRelease`; Maven ara sıra yanlış 404 verir, tekrar dene), telefonda denenecek, AdMob kimlikleri girildi, gizlilik sayfası yayında (`main` dalı; sayfa değişirse oraya da gönder). 13 Kasım 2023'ten sonra açılan kişisel geliştirici hesabında önce 12 kişiyle 14 gün kapalı test gerekir.
+2. Android: 1.0.7 (iki dil) imzalı derlenecek, anahtar kullanıcıda; 1.0.6 AAB yalnız Türkçe. Derleme: AAB derlendi (`gradle bundleRelease`; Maven ara sıra yanlış 404 verir, tekrar dene), telefonda denenecek, AdMob kimlikleri girildi, gizlilik sayfası yayında (`main` dalı; sayfa değişirse oraya da gönder). 13 Kasım 2023'ten sonra açılan kişisel geliştirici hesabında önce 12 kişiyle 14 gün kapalı test gerekir.
 3. iPhone: yıllık 99 dolarlık Apple geliştirici hesabı ve Mac ya da bulutta derleme.

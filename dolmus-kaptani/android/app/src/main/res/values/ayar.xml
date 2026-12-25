@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="app_name">Dolmuş Kaptanı</string>
+  <string name="app_name">Dolmuş Driver</string>
   <!-- AdMob kimlikleri app/build.gradle dosyasında -->
   <string name="gizlilik_adresi" translatable="false">https://sayex24.github.io/sorunet/dolmus-kaptani/gizlilik.html</string>
 </resources>

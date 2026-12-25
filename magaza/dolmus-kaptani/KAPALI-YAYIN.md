@@ -2,11 +2,11 @@
 
 Metinler, form cevapları ve ürün listesi `PLAY-STORE.md` dosyasında, kopyalayıp yapıştır.
 
-1. **play.google.com/console** aç, **Uygulama oluştur**: ad "Dolmuş Kaptanı: Yolcu Bulmaca", dil Türkçe, Oyun, Ücretsiz.
+1. **play.google.com/console** aç, **Uygulama oluştur**: ad "Dolmuş Driver: Color Puzzle", varsayılan dil İngilizce (ABD), Oyun, Ücretsiz.
 2. **Uygulama içeriği**: gizlilik politikası adresi, reklam, hedef kitle, içerik derecelendirme, veri güvenliği, reklam kimliği formlarını doldur.
-3. **Mağaza girişi**: ad, açıklamalar, simge, kapak, ekran görüntüleri.
+3. **Mağaza girişi**: önce İngilizce (`en/` klasöründeki görseller), sonra "Çevirileri yönet" ile Türkçe (tr-TR) metin ve görseller.
 4. **Test ve yayınlama > Kapalı test > Kanal oluştur**: ülke Türkiye, test kullanıcıları için bir e-posta listesi yap.
-5. **Yeni sürüm oluştur**: Play Uygulama İmzalama'yı kabul et, `dolmus-kaptani-1.0.6.aab` dosyasını yükle, sürüm notunu yapıştır, incelemeye gönder.
+5. **Yeni sürüm oluştur**: Play Uygulama İmzalama'yı kabul et, `dolmus-kaptani-1.0.7.aab` (Türkçe ve İngilizce) dosyasını yükle, sürüm notunu yapıştır, incelemeye gönder.
 6. **Google Play ile para kazan > Ürünler**: 6 tek seferlik ürün ve 1 abonelik ekle, etkinleştir. Bunun için ödeme profili gerekir.
 7. **Ayarlar > Lisans testi**: kendi e-postanı ekle. Satın almalar sana ücretsiz deneme olarak açılır.
 8. Google onaylayınca katılım linkini arkadaşlarına gönder.

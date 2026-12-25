@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dolmuş Kaptanı</title>
-<meta name="claude:search" content="Türkçe bulmaca oyunu. Meydandaki renkli yolculara dokunup aynı renk dolmuşa bindirirsin; durak dolarsa kaybedersin. İstanbul silueti, renkli dolmuşlar, bölümler, can, altın, güçler ve mağaza vardır. Bus Jam, renk eşleştirme, yolcu bulmacası, dolmuş oyunu.">
+<meta name="claude:search" content="Türkçe ve İngilizce bulmaca oyunu (İngilizce adı Dolmuş Driver). Meydandaki renkli yolculara dokunup aynı renk dolmuşa bindirirsin; durak dolarsa kaybedersin. İstanbul silueti, renkli dolmuşlar, bölümler, can, altın, güçler ve mağaza vardır. Bus Jam, renk eşleştirme, yolcu bulmacası, dolmuş oyunu.">
 <style>
 @font-face{font-family:"Paytone One";font-weight:400;font-display:swap;src:url(f/paytone-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Paytone One";font-weight:400;font-display:swap;src:url(f/paytone-latin-ext.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
@@ -59,17 +59,17 @@ header{display:flex;align-items:center;gap:7px;padding:7px 10px;background:var(-
 <body>
 <main id="app">
   <header><div id="lv" class="d"><span></span><small></small></div>
-    <button id="can" class="pill" aria-label="Can"><svg viewBox="0 0 24 24"><path d="M12 21C-4 11 4 1 12 7c8-6 16 4 0 14z" fill="#e5322d"/></svg><span></span></button>
-    <button id="alt" class="pill" aria-label="Altın"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#d98a00"/><circle cx="11" cy="11" r="8.5" fill="#ffc61a"/><circle cx="11" cy="11" r="5" fill="none" stroke="#d98a00" stroke-width="1.8"/></svg><span></span></button>
-    <button id="shop" class="pill">Mağaza</button><button id="set" class="pill" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="#2b2140"><circle cx="4" cy="12" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="20" cy="12" r="2.6"/></svg></button></header>
-  <section id="stage"><canvas id="zemin" aria-hidden="true"></canvas><canvas id="halk" aria-hidden="true"></canvas><canvas id="game" tabindex="0" aria-label="Oyun alanı. Ok tuşlarıyla yolcu seç, boşlukla gönder."></canvas><div id="olcum" hidden></div><div id="tip" hidden><span></span></div></section>
+    <button id="can" class="pill" aria-label="Can" data-a="Can"><svg viewBox="0 0 24 24"><path d="M12 21C-4 11 4 1 12 7c8-6 16 4 0 14z" fill="#e5322d"/></svg><span></span></button>
+    <button id="alt" class="pill" aria-label="Altın" data-a="Altın"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#d98a00"/><circle cx="11" cy="11" r="8.5" fill="#ffc61a"/><circle cx="11" cy="11" r="5" fill="none" stroke="#d98a00" stroke-width="1.8"/></svg><span></span></button>
+    <button id="shop" class="pill" data-t="Mağaza">Mağaza</button><button id="set" class="pill" aria-label="Ayarlar" data-a="Ayarlar"><svg viewBox="0 0 24 24" fill="#2b2140"><circle cx="4" cy="12" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="20" cy="12" r="2.6"/></svg></button></header>
+  <section id="stage"><canvas id="zemin" aria-hidden="true"></canvas><canvas id="halk" aria-hidden="true"></canvas><canvas id="game" tabindex="0" aria-label="Oyun alanı. Ok tuşlarıyla yolcu seç, boşlukla gönder." data-a="Oyun alanı. Ok tuşlarıyla yolcu seç, boşlukla gönder."></canvas><div id="olcum" hidden></div><div id="tip" hidden><span></span></div></section>
   <nav id="pow">
-    <button data-p="geri"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12H9"/></svg><span>Geri al</span><i></i></button>
-    <button data-p="kar"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h4l9 12h5M3 18h4l3-4M13 9l3-3h5M18 3l3 3-3 3M18 15l3 3-3 3"/></svg><span>Karıştır</span><i></i></button>
-    <button data-p="yer"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2140" stroke-width="3" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span>Ek yer</span><i></i></button>
+    <button data-p="geri"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12H9"/></svg><span data-t="Geri al">Geri al</span><i></i></button>
+    <button data-p="kar"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h4l9 12h5M3 18h4l3-4M13 9l3-3h5M18 3l3 3-3 3M18 15l3 3-3 3"/></svg><span data-t="Karıştır">Karıştır</span><i></i></button>
+    <button data-p="yer"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2140" stroke-width="3" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span data-t="Ek yer">Ek yer</span><i></i></button>
   </nav>
   <div id="toast" role="status" hidden></div>
-  <section id="home"><div class="top"><button id="h1c" class="pill"></button><button id="h1y" class="pill">Yardım</button><button id="h1s" class="pill">Mağaza</button></div><h1>Dolmuş Kaptanı</h1><p>Aynı renk yolcuyu dolmuşa bindir, durağı doldurma.</p><canvas id="art" aria-hidden="true"></canvas><button id="play" class="b main d">Oyna</button></section>
+  <section id="home"><div class="top"><button id="h1c" class="pill"></button><button id="h1y" class="pill" data-t="Yardım">Yardım</button><button id="h1s" class="pill" data-t="Mağaza">Mağaza</button><button id="h1d" class="pill" aria-label="Dil / Language"></button></div><h1 data-t="Dolmuş Kaptanı">Dolmuş Kaptanı</h1><p data-t="Aynı renk yolcuyu dolmuşa bindir, durağı doldurma.">Aynı renk yolcuyu dolmuşa bindir, durağı doldurma.</p><canvas id="art" aria-hidden="true"></canvas><button id="play" class="b main d">Oyna</button></section>
   <div id="veil" hidden><section id="sheet" role="dialog" aria-modal="true"></section></div>
 </main>
 <script>
@@ -80,6 +80,7 @@ if(!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function
 <script src="mantik.js"></script>
 <script src="bolumler.js"></script>
 <script src="cizim.js"></script>
+<script src="dil.js"></script>
 <script src="oyun.js"></script>
 </body>
 </html>

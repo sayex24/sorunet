@@ -37,6 +37,47 @@
 
 **Dosyalar (bu klasörde):** simge-512.png, kapak-1024x500.png, ekran-1 … ekran-4.png. Tanıtım videosu: video/yatay.mp4 YouTube'a "Liste dışı" ya da "Herkese açık" yüklenir (para kazanma kapalı, yaş sınırı yok), linki "Tanıtım videosu" alanına yapıştırılır.
 
+## İngilizce mağaza girişi (varsayılan dil: en-US, Türkçe çeviri olarak eklenir)
+Yukarıdaki metinler Türkçe (tr-TR) çevirisine girer. Görseller `en/` klasöründe, simge iki dilde aynı.
+
+**App name**
+> Dolmuş Driver: Color Puzzle
+
+**Short description**
+> Match passengers to their ride and don't let the stop fill up. Next: Istanbul!
+
+**Full description**
+> All aboard! The dolmuş is leaving!
+>
+> A dolmuş is Istanbul's famous shared minibus, and today you run the line. The square is packed and the rides are lined up. Tap a passenger with a clear path to send them to the dolmuş in their color. Other colors wait at the stop, but there are only 5 spots. If the stop fills up, the ride is over!
+>
+> HOW TO PLAY
+> • Tap passengers to board the dolmuş in their color.
+> • It leaves with 3 passengers on board, then the next one pulls up.
+> • Check the colors of the next rides and plan ahead.
+> • Clear a path to see the color of passengers hiding behind a newspaper.
+>
+> WHAT'S INSIDE
+> • New surprises as you go: covered rides, friends holding hands, market carts, passengers in a hurry, rain and boss levels
+> • Hundreds of levels that start easy and get tougher
+> • Changing Istanbul views, starting in Kadıköy
+> • Undo, Shuffle and Extra spot boosters
+> • Decorations and different horns for your dolmuş
+> • A daily gift that grows every day
+> • One-finger play, works offline too
+> • Play in English or Turkish
+>
+> The game is free to play. It contains ads and optional in-app purchases. The Driver Premium subscription renews automatically every month and can be canceled anytime in Google Play.
+>
+> The wheel is yours, driver. Safe travels!
+
+**Sürüm notu (en-US)**
+> First ride! Pick up passengers, keep the stop clear and see Istanbul.
+
+**Ürün adları (en-US):** kurtarma: Rescue pack; baslangic: Driver starter pack; reklamsiz: Remove ads; altin500: 500 gold; altin1800: 1,800 gold; altin5000: 5,000 gold; premium: Driver Premium.
+
+**Ülkeler:** kapalı testte test edenlerin olduğu ülkeler, herkese açık sürümde hepsi. Google öbür ülkelerin fiyatını kurdan hesaplar.
+
 ## Uygulama içeriği formları
 - **Reklam:** Evet, reklam içeriyor.
 - **Uygulama erişimi:** Bütün özellikler özel erişim olmadan kullanılabilir.

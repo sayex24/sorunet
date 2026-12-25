@@ -8,7 +8,7 @@ logger.lifecycle(yayin?'REKLAM: GERÇEK (herkese açık sürüm)':'REKLAM: DENEM
 android{
   namespace 'com.dolmuskaptani.oyun'
   compileSdk 36
-  defaultConfig{applicationId 'com.dolmuskaptani.oyun';minSdk 24;targetSdk 36;versionCode 7;versionName '1.0.6'
+  defaultConfig{applicationId 'com.dolmuskaptani.oyun';minSdk 24;targetSdk 36;versionCode 8;versionName '1.0.7'
     admob.each{k,v->resValue 'string','admob_'+k,v}}
   signingConfigs{yukleme{if(f.exists()){storeFile rootProject.file(imza.dosya);storePassword imza.sifre;keyAlias imza.ad;keyPassword imza.sifre}}}
   buildTypes{release{minifyEnabled true;shrinkResources true;proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),'proguard-rules.pro';if(f.exists())signingConfig signingConfigs.yukleme}}
@@ -17,7 +17,7 @@ android{
   sourceSets.main.assets.srcDirs=[layout.buildDirectory.dir('oyun')]
 }
 /* oyunun web dosyaları iki klasör yukarıdan kopyalanır, elle taşımaya gerek yok */
-def oyun=tasks.register('oyunuKopyala',Sync){from(rootProject.file('..')){include 'index.html','mantik.js','bolumler.js','cizim.js','oyun.js','f/*.woff2'};into layout.buildDirectory.dir('oyun/oyun')}
+def oyun=tasks.register('oyunuKopyala',Sync){from(rootProject.file('..')){include 'index.html','mantik.js','bolumler.js','cizim.js','dil.js','oyun.js','f/*.woff2'};into layout.buildDirectory.dir('oyun/oyun')}
 tasks.named('preBuild'){dependsOn oyun}
 dependencies{
   implementation 'androidx.webkit:webkit:1.14.0'
