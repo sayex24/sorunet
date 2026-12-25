@@ -7,6 +7,10 @@ Demo: https://claude.ai/artifact/RBc4TSoDZXDAaPU5pNvcrV (slug `c3d65f2c-c437-4e6
 ## Kural
 Önü açık yolcuya dokun. Rengi öndeki dolmuşla aynıysa biner, değilse durakta bekler (5 yer). 3 kişi dolunca dolmuş kalkar, durakta bekleyenlerden uyanlar kendiliğinden biner. Durak dolu ve uyan yolcu yoksa kaybedilir. 4. bölümden itibaren engeller, 6. bölümden itibaren rengi gizli gazeteli yolcular gelir. 10'dan itibaren her 5 bölümde bir zor bölüm, her 10 bölümde yeni semt.
 
+## Zorluk sırası (kullanıcı ilerledikçe eklensin istedi)
+12 örtülü dolmuş, 22 iki arkadaş, 32 pazar arabası (durakta 2 yer), 42 aceleci yolcu (hamle sayar), 52 yağmur (4 yer), 60'tan itibaren her 20 bölümde bir patron bölümü (hepsi birden, 5 kat ödül). Her yenilik ilk bölümünde tek başına gelir ve bir kez tanıtılır (`YENI`, `P.gor`), sonra en çok üçü karışır (`Mantik.ozel`). Önerilip eklenmeyenler: uyuyan yolcu, 2/4 kişilik dolmuş, iki şerit, turnike, kilitli kapı.
+İlk girişte 3 sayfalık anlatım açılır (`ogren`), sonra ana ekrandaki Yardım ve Ayarlar'dan açılır. Oyunda "joker" denir.
+
 ## Dosyalar
 - `mantik.js`: kurallar ve bölüm üretici. Her bölüm gizli bir çözümle kurulur, çözülebilir olması garantidir.
 - `bolumler.js`: 1-120. bölümlerin tohumları. Sonrası 21-120'nin aynalanmış ve renkleri değişmiş hali (`Mantik.level`).
@@ -26,7 +30,7 @@ Demo: https://claude.ai/artifact/RBc4TSoDZXDAaPU5pNvcrV (slug `c3d65f2c-c437-4e6
 - Altınla: devam 150 (sonra 300, 450), Geri al 90, Karıştır 150, Ek yer 120, canlar 150, süsler 600-2.500, kornalar 300-1.200.
 
 ## Ölçülenler
-- Kullanıcı iki kez daha zor istedi. 400 bölüm denendi, hepsi çözülebilir. Tohumlar `usta` robotuna göre seçildi (hamle başına devam oyunları deneyen dikkatli oyuncu; gazeteli yolcuların rengini de bilir, yani gerçek oyuncudan avantajlı). Hedef kazanma oranı: 1-5 çok kolay, normal %75, zor bölüm %40. Dalgın robotta: 6-20 %40 / %5, 41 sonrası yaklaşık %11 / %2.
+- Kullanıcı iki kez daha zor istedi. 400 bölüm denendi, hepsi çözülebilir. Tohumlar `usta` robotuna göre seçildi (hamle başına devam oyunları deneyen dikkatli oyuncu; gazeteli yolcuların rengini bilir, örtülü ve uzaktaki dolmuşları bilmez). 12 sonrası hedef: normal %70, zor %35, patron %30; 24 bölümde ölçülen %73 / %40. Dalgın robotta 22 sonrası yaklaşık %13 / %4.
 - İlk 60 bölüm ile 100, 150, 200, 201, 250 ve 333 ekranda baştan sona oynatıldı; 320, 360, 390 ve 820 piksel genişlikte test edildi.
 - Denenmedi: gerçek telefon, seslerin kulağa nasıl geldiği.
 

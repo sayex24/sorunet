@@ -19,6 +19,7 @@
 > • Gazete okuyan yolcunun rengi, önü açılınca belli olur.
 >
 > NELER VAR?
+> • İlerledikçe gelen sürprizler: örtülü dolmuş, el ele iki arkadaş, pazar arabası, aceleci yolcu, yağmur ve patron bölümleri
 > • Kolay başlayan, gittikçe zorlaşan yüzlerce bölüm
 > • Kadıköy'den başlayan, değişen İstanbul manzaraları
 > • Geri al, Karıştır ve Ek yer jokerleri
