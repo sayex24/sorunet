@@ -3,7 +3,7 @@ def imza=new Properties();def f=rootProject.file('imza.properties');if(f.exists(
 android{
   namespace 'com.dolmuskaptani.oyun'
   compileSdk 36
-  defaultConfig{applicationId 'com.dolmuskaptani.oyun';minSdk 24;targetSdk 36;versionCode 6;versionName '1.0.5'}
+  defaultConfig{applicationId 'com.dolmuskaptani.oyun';minSdk 24;targetSdk 36;versionCode 7;versionName '1.0.6'}
   signingConfigs{yukleme{if(f.exists()){storeFile rootProject.file(imza.dosya);storePassword imza.sifre;keyAlias imza.ad;keyPassword imza.sifre}}}
   buildTypes{release{minifyEnabled true;shrinkResources true;proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),'proguard-rules.pro';if(f.exists())signingConfig signingConfigs.yukleme}}
   compileOptions{sourceCompatibility 17;targetCompatibility 17}

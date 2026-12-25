@@ -29,20 +29,22 @@ const slotX=k=>{const n=S.w.length+(S.yag?1:0),g=Math.min(58,372/n);return 200+(
 /* dokunulabilir hücreler hamle başına bir kez hesaplanır */
 let acS='',acK=null;const acik=()=>{const k=S.n+':'+S.g;if(k!==acS){acS=k;acK=new Set(M.open(S))}return acK};
 function kur(){V.length=0;CH=Math.max(49,Math.min(62,400/Math.ceil(S.g.length/S.C)));fx=[];vb=S.bi;bitis=0;sec=-1;S.g.forEach((id,i)=>{if(id>=0)V[id]={id,x:cellX(i),y:cellY(i),q:[],st:'g',ph:Math.random()*6}});S.w.forEach((id,k)=>{if(id>=0)V[id]={id,x:slotX(k),y:SY,q:[],st:'w',ph:0}});
- bus=S.bus.map((c,j)=>({c,x:BX+(j-vb)*ARA,on:[],n:0,ort:j>vb&&S.kap&&S.kap[j]?1:0}));/* binmiş koltuklar */for(let k=0;k<S.seat;k++)bus[vb].on[k]=S.bus[vb];if(bus[vb])bus[vb].n=S.seat;semt=((S.n-1)/10|0)%Z.SEMT.length;H=GY+Math.ceil(S.g.length/S.C)*CH+28;boyut();ui()}
+ bus=S.bus.map((c,j)=>({c,x:BX+(j-vb)*ARA,on:[],n:0,ort:j>vb&&S.kap&&S.kap[j]?1:0}));/* binmiş koltuklar */for(let k=0;k<S.seat;k++)bus[vb].on[k]=S.bus[vb];if(bus[vb]){bus[vb].n=S.seat;if(S.seat===3)bus[vb].t=.28}semt=((S.n-1)/10|0)%Z.SEMT.length;H=GY+Math.ceil(S.g.length/S.C)*CH+28;boyut();ui()}
 function basla(n){S=M.level(n,BOLUM);delete S.sol;hist=[];used={kar:0,yer:0};cont=0;kur();save();ipucu();if(M.YENI[n]&&!P.gor[n])yeni(n);else if(S.hard)toast(S.patron?'Patron bölümü! Ödül 5 kat':'Zor bölüm! Ödül 3 kat');konus(S.hard?'zor':'semt'+n%7,1)}
 const TIP={1:'Önü açık yolcuya dokun, dolmuşa binsin',2:'Rengi tutmayan durakta bekler, 5 yer var',4:'Yolcular tezgâhın yanından dolaşır',6:'Gazetelinin rengi, önü açılınca çıkar'};
 function ipucu(x=TIP[S.n]){$('tip').hidden=!x;if(x)$('tip').firstChild.textContent=x}
 let kayT=0;
 function dokun(i){if(!S||S.bitti||busy()||M.won(S))return;const id=S.g[i];if(id<0)return;const b4=JSON.stringify(S),ev=M.tap(S,i);
- if(!ev){shakeId=id;shakeT=.35;ses('olmaz');titre(20);toast(!M.path(S,i)?'Önü kapalı':(S.es||{})[id]!=null?'İki arkadaşa yer yok':(S.ag||{})[id]?'Arabaya 2 yer lazım':'Durakta yer kalmadı');return}
- hist.push(b4);if(hist.length>30)hist.shift();uygula(ev,i);ses('adim');titre(8);if(S.n>3)ipucu(null);ui();clearTimeout(kayT);kayT=setTimeout(save,500);if(!S.az&&S.w.filter(q=>q===-1).length===1){S.az=1;konus('az')}S.neden=M.lost(S);if(S.neden){S.bitti=1;bitis=1.1}}
+ if(!ev){shakeId=id;shakeT=.35;ses('olmaz');titre(20);toast(!M.path(S,i)?'Önü kapalı':(S.es||{})[id]!=null?'İki arkadaşa yer yok':(S.ag||{})[id]?'Arabaya 2 yer lazım':M.bekliyor(S)?'Dolmuş yanaşsın, sonra bin':'Durakta yer kalmadı');return}
+ hist.push(b4);if(hist.length>30)hist.shift();uygula(ev,i);ses('adim');titre(8);if(S.n>3)ipucu(null);ui();clearTimeout(kayT);kayT=setTimeout(save,500);if(!S.az&&S.w.filter(q=>q===-1).length===1){S.az=1;konus('az')}kontrol()}
+function kontrol(){S.neden=M.lost(S);if(S.neden){S.bitti=1;bitis=1.1}}
 function uygula(ev){for(const e of ev){const v=V[e.id];if(e.p)v.q=e.p.map(c=>[cellX(c),cellY(c)]).concat([[cellX(e.p[e.p.length-1]),GY]]);if('k'in e){v.q.push([slotX(e.k),SY]);v.st='w';v.k=e.k}else{v.st='b';v.b=e.b;v.seat=e.seat;v.tap=!!e.p}}}
 const varis=j=>j===vb&&bus[j]&&Math.abs(bus[j].x-BX)<4;
 function hareket(dt){now+=dt*1000;shakeT-=dt;if(!S)return;
  for(const v of V){if(!v||v.st==='s')continue;let r=dt*(v.st==='b'&&!v.tap?620:560);while(v.q.length&&r>0){const [x,y]=v.q[0],dx=x-v.x,dy=y-v.y,d=Math.hypot(dx,dy);if(d<=r){v.x=x;v.y=y;r-=d;v.q.shift();if(!v.q.length&&v.st==='w')ses('bekle')}else{v.x+=dx/d*r;v.y+=dy/d*r;r=0}v.yur=1}if(!v.q.length&&v.st!=='b')v.yur=0;
   if(v.st==='b'&&!v.q.length){if(varis(v.b)){const tx=bus[v.b].x-15+v.seat*34;if(!v.at){v.at=1;v.q=[[tx,DY+12]]}else{v.st='s';const B=bus[v.b];B.on[v.seat]=S.col[v.id];B.n++;B.zip=22;ses('bin',v.seat);if(B.n===3)B.t=.28;for(let i=0;i<5;i++)fx.push({x:tx,y:DY-60,vx:(Math.random()-.5)*160,vy:-60-Math.random()*90,t:.5,c:Z.RENK[B.c][2]})}}else if(v.tap&&!v.hold){v.hold=1;v.q=[[BX-15+v.seat*34,DY+32]]}else v.yur=0}}
  const B=bus[vb];if(B&&B.n===3&&(B.t-=dt)<=0&&varis(vb)){B.git=1;vb++;ses('kalk');titre(25);if(vb===bus.length-1)konus('son');else if(vb<bus.length&&vb%3===1)konus(vb%2?'git':'kalk');fx.push({txt:vb===bus.length?'Son sefer!':'Hareket!',x:BX,y:88,vx:0,vy:-24,t:.8})}
+ /* yeni dolmuş yanaşınca kurallar da ilerler; o ana kadar dokunulan yolcu durakta yer kaplar */if(!S.bitti&&S.bi<vb&&M.bekliyor(S)&&(vb>=bus.length||varis(vb))){uygula(M.ilerle(S));kontrol();ui();save()}
  bus.forEach((b,j)=>{if(b.ort>0&&j<=vb&&varis(j))b.ort=Math.max(0,b.ort-dt*3);if(b.zip>0)b.zip=Math.max(0,b.zip-dt*130);if(b.git){b.v=(b.v||60)+dt*1500;b.x-=b.v*dt;if(b.x>-160&&Math.random()<.4)fx.push({x:b.x+78,y:DY-14,vx:60,vy:-20,t:.4,c:'#ffffff99',r:7})}else{const t=BX+(j-vb)*ARA,d=b.x-t;b.ek=Math.min(.12,d/900);b.x=d<1?t:b.x-Math.max(d*dt*9,dt*60)}});
  for(let i=fx.length;i--;){const f=fx[i];f.t-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(!f.txt)f.vy+=260*dt;if(f.t<=0)fx.splice(i,1)}
  if(bitis>0&&(bitis-=dt)<=0){S.bitti===1&&!M.won(S)?doldu():0}

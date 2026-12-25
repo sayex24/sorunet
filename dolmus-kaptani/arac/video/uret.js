@@ -22,13 +22,13 @@ function kapak(u,son){isin();const s=Y?4.6:5.9,yy=Y?870:son?1500:1330;c.fillStyl
  if(son&&u>.6){c.save();c.translate(Y?470:W/2,Y?690:810);const k=pop(u-.6);c.scale(k,k);Z.RR(c,-340,-70,680,140,40,'#e5322d');yazi('Direksiyon sende!',0,0,640,68,{r:'#fff',sat:1});c.restore()}}
 const basla=n=>{G.basla(n);sol=M.level(n,BOLUM).sol;si=0;son=T-.15};
 const dokun=i=>{const y=G.yer(i);dok.push([y[0],y[1],T]);G.dokun(i)};
-const dogru=ar=>{if(T-son<ar||si>=sol.length)return;son=T;const S=G.S,a=M.open(S),bos=S.w.filter(x=>x<0).length;let i=a.find(i=>S.col[S.g[i]]===S.bus[S.bi]);if(i==null&&bos>2)i=sol.find(i=>a.includes(i));if(i!=null)dokun(i)};
+const dogru=ar=>{if(T-son<ar||si>=sol.length)return;son=T;const S=G.S;if(M.bekliyor(S))return;const a=M.open(S),bos=S.w.filter(x=>x<0).length;let i=a.find(i=>S.col[S.g[i]]===S.bus[S.bi]);if(i==null&&bos>2)i=sol.find(i=>a.includes(i));if(i!=null)dokun(i)};
 window.kare=n=>{T=n/FPS;const k=SH.findIndex((s,i)=>i===SH.length-1||T<SH[i+1].t0),s=SH[k],u=T-s.t0,[,,cap,tur,lv,ar]=s,ilk=k!==si0;si0=k;
  if(tur==='giris'||tur==='son'){kapak(u,tur==='son');if(ilk)asil.kalk&&olay.push([T,'kalk',[]]);return q.toDataURL('image/jpeg',.93)}
  if(ilk){if(tur==='oyna'||tur==='soru')basla(lv);if(tur==='dolu')olay.push([T,'kaybet',[]]);son=Math.max(son,T-.2)}
  if(tur==='gez'){const g=Math.min(2,u/(s.d/3)|0);if(ilk||g!==sec){sec=g;basla([14,24,34][g]);for(let j=0;j<5;j++){son=-9;dogru(0);for(let z=0;z<50;z++)G.hareket(.03)}olay.splice(0,1e4,...olay.filter(e=>e[0]<T||e[1]==='kalk'))}dogru(.42)}
  if(tur==='oyna'||tur==='devam')dogru(ar);
- if(tur==='yanlis'&&T-son>=ar&&G.S.w.filter(x=>x<0).length>(SH.length&&SH[k+1][3]==='dolu'?0:1)){son=T;const S=G.S,a=M.open(S).filter(i=>S.col[S.g[i]]!==S.bus[S.bi]);if(a.length)dokun(a[(n*7)%a.length])}
+ if(tur==='yanlis'&&T-son>=ar&&G.S.w.filter(x=>x<0).length>(SH.length&&SH[k+1][3]==='dolu'?0:1)){son=T;const S=G.S,a=M.bekliyor(S)?[]:M.open(S).filter(i=>S.col[S.g[i]]!==S.bus[S.bi]);if(a.length)dokun(a[(n*7)%a.length])}
  if(tur!=='dolu'&&tur!=='soru'||u<.1)G.hareket(1/FPS);else if(tur==='soru')G.hareket(1/FPS);
  G.sahne();const w=G.cv.width,h=G.cv.height,gx=Y?W-w:0,gy=H-h;c.fillStyle='#ffc61a';c.fillRect(0,0,W,H);c.save();if(tur==='dolu')c.translate(Math.sin(u*70)*14*Math.max(0,1-u*1.6),0);c.drawImage(G.zv,gx,gy);c.drawImage(G.hv,gx,gy);c.drawImage(G.cv,gx,gy);
  for(const d of dok){const a=T-d[2];if(a>.4)continue;c.globalAlpha=1-a/.4;c.strokeStyle='#fff';c.lineWidth=10;c.beginPath();c.arc(gx+d[0],gy+d[1],30+a*170,0,7);c.stroke();c.globalAlpha=1}

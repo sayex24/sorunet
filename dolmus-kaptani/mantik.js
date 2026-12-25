@@ -28,7 +28,7 @@ function make(n,seed){const P=params(n),F=ozel(n),pat=patron(n);if(F.yag)P.D=Mat
   const need=s.bus.map(()=>SEAT),erken=s.bus.map(()=>0);let cur=0,wait=0;for(const i of ord){while(cur<P.m&&!need[cur]){cur++;if(cur<P.m)wait-=erken[cur]}let j=cur;const yer=s.ag[s.g[i]]?2:1;if(wait+yer<=P.D&&R()<(n<3?.62:.78)){const f=[];for(let k=cur+1;k<Math.min(P.m,cur+5);k++)if(need[k])f.push(k);if(f.length){j=f[R()*f.length|0];wait+=yer;erken[j]+=yer}}need[j]--;s.col[s.g[i]]=s.bus[j]}
   s.col.forEach((_,i)=>{if(R()<P.hid&&!(i in s.es)&&!(i in s.ag))s.hid[i]=1});reveal(s);s.sol=ord;s.kap=F.kap?ortulu(n,seed,s.bus.length):null;
   /* çözümü oyna; aceleciler çözümdeki bekleme süresinden 2 hamle fazla süre alır */
-  const t=clone(s),ilk={},son={};let h=0;const oldu=ord.every(i=>{if(t.g[i]<0)return true;for(const k of open(t)){const q=t.g[k];if(!(q in ilk))ilk[q]=h}const ev=tap(t,i);if(!ev)return false;for(const e of ev)if('b'in e)son[e.id]=h;h++;return true});if(!oldu||!won(t))continue;
+  const t=clone(s),ilk={},son={};let h=0;const oldu=ord.every(i=>{if(t.g[i]<0)return true;for(const k of open(t)){const q=t.g[k];if(!(q in ilk))ilk[q]=h}const ev=oyna(t,i);if(!ev)return false;for(const e of ev)if('b'in e)son[e.id]=h;h++;return true});if(!oldu||!won(t))continue;
   if(F.ac){const A=[];for(let q=0;q<N;q++){const d=son[q]-ilk[q];if(d>=2&&d<=8&&!(q in s.es)&&!(q in s.ag))A.push([q,Math.max(5,d+2)])}if(!A.length)continue;for(let k=pat?3:1+(R()*2|0);k&&A.length;k--){const [q,d]=A.splice(R()*A.length|0,1)[0];s.ac[q]=d;s.hid[q]=0}const u=clone(s);if(!coz(u))continue}
   return s}
  return null}
@@ -38,21 +38,27 @@ const clone=s=>JSON.parse(JSON.stringify(s));
 const reveal=s=>{if(s.hid.includes(1))for(const i of open(s))s.hid[s.g[i]]=0};
 const won=s=>s.bi>=s.bus.length;
 /* s.sol çözümünü oynar; arkadaşı zaten gidenler atlanır */
-const coz=s=>s.sol.every(i=>s.g[i]<0||tap(s,i)&&lost(s)!==2)&&won(s);
+const coz=s=>s.sol.every(i=>s.g[i]<0||oyna(s,i)&&lost(s)!==2)&&won(s);
+/* Dolan dolmuş, yenisi yanaşıp ilerle() çağrılana kadar öndedir; o arada dokunulan herkes durağa gider. oyna(): dokunur ve yenisini bekler (üretici, robotlar) */
+const uyar=(s,id)=>s.seat<SEAT&&s.col[id]===s.bus[s.bi],bekliyor=s=>s.seat>=SEAT;
 const bos=s=>s.w.filter(q=>q===-1).length,var_=(s,k)=>s[k]||(s[k]={});
 /* dokunulabilir mi: rengi uyar ya da durakta yeterli yer vardır */
-function can(s,i){const id=s.g[i];return var_(s,'es')[id]!=null?!!ikisi(clone(s),i):s.col[id]===s.bus[s.bi]||bos(s)>=(var_(s,'ag')[id]?2:1)}
-function biri(s,i,ev){const id=s.g[i],p=path(s,i);if(!p||won(s))return false;if(s.col[id]===s.bus[s.bi]){s.g[i]=-1;board(s,ev,id,p);return true}const ag=s.ag[id];if(bos(s)<(ag?2:1))return false;s.g[i]=-1;const k=s.w.indexOf(-1);s.w[k]=id;ev.push({id,p,k});/* arabanın yeri: -(yolcu no)-10 */if(ag)s.w[s.w.indexOf(-1)]=-id-10;return true}
+function can(s,i){const id=s.g[i];return var_(s,'es')[id]!=null?!!ikisi(clone(s),i):uyar(s,id)||bos(s)>=(var_(s,'ag')[id]?2:1)}
+function biri(s,i,ev){const id=s.g[i],p=path(s,i);if(!p||won(s))return false;if(uyar(s,id)){s.g[i]=-1;board(s,ev,id,p);return true}const ag=s.ag[id];if(bos(s)<(ag?2:1))return false;s.g[i]=-1;const k=s.w.indexOf(-1);s.w[k]=id;ev.push({id,p,k});/* arabanın yeri: -(yolcu no)-10 */if(ag)s.w[s.w.indexOf(-1)]=-id-10;return true}
 function ikisi(s,i){const ev=[],e=s.es[s.g[i]];return biri(s,i,ev)&&biri(s,s.g.indexOf(e),ev)?ev:null}
 /* yolcuya dokunma. Olaylar: {id,p:yol,b,seat} dolmuşa, {id,p,k} durağa. Olmazsa null */
 function tap(s,i){const id=s.g[i];if(id<0||!path(s,i))return null;let ev=[];const es=var_(s,'es'),ac=var_(s,'ac');var_(s,'ag');const A=Object.keys(ac),o=A.length?open(s).map(k=>s.g[k]):0,say=A.filter(q=>o.includes(+q)||s.w.includes(+q));
  if(es[id]!=null){const t=clone(s);ev=ikisi(t,i);if(!ev)return null;Object.assign(s,t)}else if(!biri(s,i,ev))return null;
  for(const q of say)if(q in s.ac)s.ac[q]--;reveal(s);return ev}
-function board(s,ev,id,p){delete s.ac[id];ev.push({id,p,b:s.bi,seat:s.seat});if(++s.seat===SEAT){s.bi++;s.seat=0;for(let k=0;k<s.w.length;k++)if(!won(s)&&s.w[k]>=0&&s.col[s.w[k]]===s.bus[s.bi]){const q=s.w[k],r=s.w.indexOf(-q-10);s.w[k]=-1;if(r>=0)s.w[r]=-1;const b=s.bi;board(s,ev,q,null);if(s.bi!==b)break}}}
+function board(s,ev,id,p){delete s.ac[id];ev.push({id,p,b:s.bi,seat:s.seat});s.seat++}
+function gec(s,ev){s.bi++;s.seat=0;for(let k=0;k<s.w.length;k++)if(!won(s)&&s.w[k]>=0&&s.col[s.w[k]]===s.bus[s.bi]){const q=s.w[k],r=s.w.indexOf(-q-10);s.w[k]=-1;if(r>=0)s.w[r]=-1;const b=s.bi;board(s,ev,q,null);if(s.bi!==b||bekliyor(s))break}}
+/* yeni dolmuş yanaştı: duraktakiler biner */
+const ilerle=s=>{const ev=[];if(bekliyor(s))gec(s,ev);reveal(s);return ev};
+const oyna=(s,i)=>{const ev=tap(s,i);return ev&&ev.concat(ilerle(s),ilerle(s),ilerle(s))};
 /* 0 sürüyor, 1 durak doldu, 2 aceleci yolcunun süresi bitti */
-const lost=s=>won(s)?0:Object.values(var_(s,'ac')).some(q=>q<=0)?2:open(s).some(i=>can(s,i))?0:1;
+const lost=s=>won(s)?0:Object.values(var_(s,'ac')).some(q=>q<=0)?2:bekliyor(s)?0:open(s).some(i=>can(s,i))?0:1;
 /* kalan yolcuların renklerini, dolmuş sırasına uyan bir çıkış düzenine göre yeniden dağıtır: sonrası hep çözülebilir */
 function shuffle(s,R=Math.random){const cnt={};s.w.forEach(q=>{if(q>=0)cnt[s.col[q]]=(cnt[s.col[q]]||0)+1});const st=[];for(let j=s.bi;j<s.bus.length;j++)for(let k=j===s.bi?s.seat:0;k<SEAT;k++){const c=s.bus[j];if(cnt[c])cnt[c]--;else st.push(c)}const o=peel(s,R);o.forEach((i,k)=>{s.col[s.g[i]]=st[k]});s.ac={};reveal(s)}
-return{SEAT,CAP,MAXCAP,rng,near,path,open,params,make,level,clone,tap,can,coz,lost,won,shuffle,YENI,ozel,patron}
+return{SEAT,CAP,MAXCAP,rng,near,path,open,params,make,level,clone,tap,can,coz,bekliyor,ilerle,oyna,lost,won,shuffle,YENI,ozel,patron}
 })();
 if(typeof module!=='undefined')module.exports=Mantik;
