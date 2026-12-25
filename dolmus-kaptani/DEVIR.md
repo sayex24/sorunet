@@ -9,19 +9,20 @@ Demo: https://claude.ai/artifact/RBc4TSoDZXDAaPU5pNvcrV (slug `c3d65f2c-c437-4e6
 
 ## Dosyalar
 - `mantik.js`: kurallar ve bölüm üretici. Her bölüm gizli bir çözümle kurulur, çözülebilir olması garantidir.
-- `bolumler.js`: 1-200. bölümlerin tohumları. Sonrası 101-200'ün aynalanmış ve renkleri değişmiş hali (`Mantik.level`).
+- `bolumler.js`: 1-120. bölümlerin tohumları. Sonrası 21-120'nin aynalanmış ve renkleri değişmiş hali (`Mantik.level`).
 - `cizim.js`: bütün çizimler (8 kişi, dolmuş, semtler, engeller).
 - `oyun.js`: ekran, ses, can, mağaza, kayıt (`localStorage`, anahtar `dolmus-kaptani-1`, değiştirme).
 - `arac/denge.js`: zorluk ölçer ve tohum seçer. `arac/test.js`: tarayıcı testleri.
 
 ## Gelir düzeni (fiyatlar örnek, reklam ve ödeme deneme)
+- Kullanıcı altının az, satın almanın ön planda olmasını istedi. Başlangıç 60 altın; bölüm 5-8, zor bölüm 15-24; günlük hediye 15-45.
 - 5 can, 25 dakikada 1 can; kaybedince ya da bölümü bırakınca 1 can gider.
-- Ödüllü reklam: devam et, altını 3 katla, can, güç, 30 altın. Bölüm arası reklam: 6. bölümden sonra, en sık 2,5 dakikada bir.
-- Başlangıç paketi 39,99; Premium 79,99/ay (sınırsız can, reklamsız, günlük 100 altın); Reklamsız 99,99; altın 29,99 / 89,99 / 199,99 TL.
-- Altınla: Geri al 60, Karıştır 100, Ek yer 80, can 120, dolmuş süsleri, kornalar.
+- Ödüllü reklam: devam et (bölümde 1), altını 2 katla, günde 4 can, 3 güç, 3 kez 15 altın. Bölüm arası reklam: 6. bölümden sonra, en sık 2,5 dakikada bir.
+- Teklifler: durak dolunca Kurtarma paketi 19,99; ikinci kayıptan sonra Başlangıç 39,99; can bitince Premium 79,99/ay (sınırsız can, reklamsız, günlük 100 altın). Ayrıca Reklamsız 99,99; altın 29,99 / 89,99 / 199,99 TL. Hepsi `satin()` işlevinden geçer, gerçek ödeme oraya bağlanacak.
+- Altınla: devam 150 (sonra 300, 450), Geri al 90, Karıştır 150, Ek yer 120, canlar 150, süsler 600-2.500, kornalar 300-1.200.
 
 ## Ölçülenler
-- Kullanıcı oyunun daha zor olmasını istedi, bölümler buna göre yeniden seçildi. 400 bölüm denendi, hepsi çözülebilir. İnsana benzeyen robotun kazanma oranı (normal / zor bölüm): 1-5 yaklaşık %100; 6-20 %64 / %33; 21-40 %48 / %18; 41-60 %38 / %12; 61-400 %39 / %11.
+- Kullanıcı iki kez daha zor istedi. 400 bölüm denendi, hepsi çözülebilir. Tohumlar `usta` robotuna göre seçildi (hamle başına devam oyunları deneyen dikkatli oyuncu; gazeteli yolcuların rengini de bilir, yani gerçek oyuncudan avantajlı). Hedef kazanma oranı: 1-5 çok kolay, normal %75, zor bölüm %40. Dalgın robotta: 6-20 %40 / %5, 41 sonrası yaklaşık %11 / %2.
 - İlk 60 bölüm ile 100, 150, 200, 201, 250 ve 333 ekranda baştan sona oynatıldı; 320, 360, 390 ve 820 piksel genişlikte test edildi.
 - Denenmedi: gerçek telefon, seslerin kulağa nasıl geldiği.
 

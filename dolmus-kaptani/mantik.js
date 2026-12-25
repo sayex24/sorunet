@@ -8,7 +8,7 @@ const near=(s,i)=>{const x=i%s.C,r=[];if(i>=s.C)r.push(i-s.C);if(x>0)r.push(i-1)
 function path(s,i){const from={[i]:-1},q=[i];while(q.length){const a=q.shift();if(a<s.C){const p=[];for(let k=a;k!==-1;k=from[k])p.unshift(k);return p}for(const b of near(s,a))if(!(b in from)&&s.g[b]===-1){from[b]=a;q.push(b)}}return null}
 /* çıkışa ulaşabilen bütün yolcu hücreleri, tek taramada */
 function open(s){const seen=new Set,q=[],out=[];const add=i=>{if(seen.has(i)||s.g[i]===-2)return;seen.add(i);s.g[i]===-1?q.push(i):out.push(i)};for(let i=0;i<s.C;i++)add(i);while(q.length)near(s,q.pop()).forEach(add);return out}
-const params=n=>{const hard=n>=10&&n%5===0,m=n<2?3:n<3?5:Math.min(16,5+Math.floor(n*.55)+(hard?1:0));return{hard,m,k:n<2?2:n<3?3:Math.min(8,4+Math.floor((n-2)/3)),C:n<3?5:n<8?6:7,walls:n<4?0:Math.min(6,2+Math.floor(n/8)),hid:n<6?0:Math.min(.42,.18+n*.005),D:n<2?1:n<3?2:n<8?4:5}};
+const params=n=>{const hard=n>=10&&n%5===0,m=n<2?3:n<3?5:Math.min(16,6+Math.floor(n*.75)+(hard?1:0));return{hard,m,k:n<2?2:n<3?4:Math.min(8,5+Math.floor((n-3)/2)),C:n<8?5:7,walls:n<4?0:Math.min(6,2+Math.floor(n/8)),hid:n<6?0:Math.min(.5,.22+n*.007),D:n<2?1:n<3?3:5}};
 function peel(s,R){const t={C:s.C,g:[...s.g]},o=[];for(;;){const a=open(t);if(!a.length)break;const i=a[R()*a.length|0];o.push(i);t.g[i]=-1}return o}
 function make(n,seed){const P=params(n);for(let tr=0;tr<60;tr++){const R=rng(seed*1009+tr*7+n*31),N=P.m*SEAT,rows=Math.ceil((N+P.walls)/P.C),g=Array(P.C*rows).fill(-1);
   const wall=new Set;while(wall.size<P.walls)wall.add(P.C+(R()*(P.C*(rows-1))|0));wall.forEach(i=>g[i]=-2);
@@ -17,11 +17,11 @@ function make(n,seed){const P=params(n);for(let tr=0;tr<60;tr++){const R=rng(see
   const ord=peel(s,R);if(ord.length<N)continue;
   let last=-1;for(let j=0;j<P.m;j++){let c;do c=j<P.k?j:R()*P.k|0;while(c===last&&P.k>1);s.bus.push(c);last=c}for(let j=P.m-1;j>0;j--){const q=R()*(j+1)|0;[s.bus[j],s.bus[q]]=[s.bus[q],s.bus[j]]}
   /* renkleri, en çok D kişinin bekleyeceği gizli bir çözüme göre dağıt */
-  const need=s.bus.map(()=>SEAT);let cur=0,wait=0;for(const i of ord){while(cur<P.m&&!need[cur]){cur++;if(cur<P.m)wait-=SEAT-need[cur]}let j=cur;if(wait<P.D&&R()<.62){const f=[];for(let k=cur+1;k<Math.min(P.m,cur+5);k++)if(need[k])f.push(k);if(f.length){j=f[R()*f.length|0];wait++}}need[j]--;s.col[s.g[i]]=s.bus[j]}
+  const need=s.bus.map(()=>SEAT);let cur=0,wait=0;for(const i of ord){while(cur<P.m&&!need[cur]){cur++;if(cur<P.m)wait-=SEAT-need[cur]}let j=cur;if(wait<P.D&&R()<(n<3?.62:.78)){const f=[];for(let k=cur+1;k<Math.min(P.m,cur+5);k++)if(need[k])f.push(k);if(f.length){j=f[R()*f.length|0];wait++}}need[j]--;s.col[s.g[i]]=s.bus[j]}
   s.col.forEach((_,i)=>{if(R()<P.hid)s.hid[i]=1});reveal(s);s.sol=ord;
   const t=clone(s);if(ord.every(i=>tap(t,i))&&won(t))return s}
  return null}
-/* n. bölüm. 200'den sonrası 101-200'ün aynalanmış ve renkleri değişmiş hali: zorluk düşmez, görüntü değişir */
+/* n. bölüm. Tablodan sonrası son 100 bölümün aynalanmış ve renkleri değişmiş hali: zorluk düşmez, görüntü değişir */
 function level(n,T){const L=T.length;if(n<=L)return make(n,T[n-1]);const b=L-99+(n-L-1)%100,s=make(b,T[b-1]),R=rng(n*97),k=[0,1,2,3,4,5,6,7];for(let j=7;j>0;j--){const q=R()*(j+1)|0;[k[j],k[q]]=[k[q],k[j]]}const ay=((n-L-1)/100|0)%2?i=>i:i=>i-i%s.C+s.C-1-i%s.C;s.n=n;s.g=s.g.map((_,i)=>s.g[ay(i)]);s.sol=s.sol.map(ay);s.col=s.col.map(x=>k[x]);s.bus=s.bus.map(x=>k[x]);return s}
 const clone=s=>JSON.parse(JSON.stringify(s));
 const reveal=s=>{if(s.hid.includes(1))for(const i of open(s))s.hid[s.g[i]]=0};
