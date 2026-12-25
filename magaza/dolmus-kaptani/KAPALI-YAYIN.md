@@ -1,0 +1,18 @@
+# Dolmuş Kaptanı: kapalı yayın, sırayla
+
+Metinler, form cevapları ve ürün listesi `PLAY-STORE.md` dosyasında, kopyalayıp yapıştır.
+
+1. **play.google.com/console** aç, **Uygulama oluştur**: ad "Dolmuş Kaptanı: Yolcu Bulmaca", dil Türkçe, Oyun, Ücretsiz.
+2. **Uygulama içeriği**: gizlilik politikası adresi, reklam, hedef kitle, içerik derecelendirme, veri güvenliği, reklam kimliği formlarını doldur.
+3. **Mağaza girişi**: ad, açıklamalar, simge, kapak, ekran görüntüleri.
+4. **Test ve yayınlama > Kapalı test > Kanal oluştur**: ülke Türkiye, test kullanıcıları için bir e-posta listesi yap.
+5. **Yeni sürüm oluştur**: Play Uygulama İmzalama'yı kabul et, `dolmus-kaptani-1.0.0.aab` dosyasını yükle, sürüm notunu yapıştır, incelemeye gönder.
+6. **Google Play ile para kazan > Ürünler**: 6 tek seferlik ürün ve 1 abonelik ekle, etkinleştir. Bunun için ödeme profili gerekir.
+7. **Ayarlar > Lisans testi**: kendi e-postanı ekle. Satın almalar sana ücretsiz deneme olarak açılır.
+8. Google onaylayınca katılım linkini arkadaşlarına gönder.
+
+Kişisel hesap 13 Kasım 2023'ten sonra açıldıysa: en az 12 kişi 14 gün kesintisiz testte kalmalı, sonra üretim erişimi istenir.
+
+Bu sürümde Google'ın deneme reklamları var. Kapalı test için doğru olan bu: kendi reklamına tıklamak AdMob hesabını kapattırabilir. Herkese açık sürümden önce gerçek kimlikler girilir.
+
+**Anahtar dosyası:** `dolmus-yukleme.jks` ve şifresi (`imza.properties`) her güncellemede gerekir. İkisini de sakla, kimseye gönderme.
