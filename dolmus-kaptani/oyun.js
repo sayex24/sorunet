@@ -24,8 +24,8 @@ const cellX=i=>{const cw=Math.min(56,370/S.C);return 200+(i%S.C-(S.C-1)/2)*cw},c
 const slotX=k=>{const n=S.w.length,g=Math.min(58,372/n);return 200+(k-(n-1)/2)*g},SY=264;
 function kur(){V.length=0;CH=Math.max(49,Math.min(62,400/Math.ceil(S.g.length/S.C)));fx=[];vb=S.bi;bitis=0;sec=-1;S.g.forEach((id,i)=>{if(id>=0)V[id]={id,x:cellX(i),y:cellY(i),q:[],st:'g',ph:Math.random()*6}});S.w.forEach((id,k)=>{if(id>=0)V[id]={id,x:slotX(k),y:SY,q:[],st:'w',ph:0}});
  bus=S.bus.map((c,j)=>({c,x:BX+(j-vb)*ARA,on:[],n:0}));/* binmiş koltuklar */for(let k=0;k<S.seat;k++)bus[vb].on[k]=S.bus[vb];if(bus[vb])bus[vb].n=S.seat;semt=((S.n-1)/10|0)%Z.SEMT.length;H=GY+Math.ceil(S.g.length/S.C)*CH+28;boyut();ui()}
-function basla(n){S=M.make(n,BOLUM[n-1]||n);delete S.sol;hist=[];used={kar:0,yer:0};cont=0;kur();save();ipucu();if(S.hard)toast('Zor bölüm! Ödül 2 kat')}
-const TIP={1:'Önü açık yolculara dokun, kendi renginden dolmuşa binsin',2:'Rengi tutmayan yolcu durakta bekler. 5 yer var, doldurma',3:'Sıradaki dolmuşun rengine de bak',6:'Tezgâhların yanından dolaşmaları gerekiyor',8:'Gazete okuyanın rengi, önü açılınca belli olur'};
+function basla(n){S=M.level(n,BOLUM);delete S.sol;hist=[];used={kar:0,yer:0};cont=0;kur();save();ipucu();if(S.hard)toast('Zor bölüm! Ödül 2 kat')}
+const TIP={1:'Önü açık yolculara dokun, kendi renginden dolmuşa binsin',2:'Rengi tutmayan yolcu durakta bekler. 5 yer var, doldurma',3:'Sıradaki dolmuşun rengine de bak',4:'Tezgâhların yanından dolaşmaları gerekiyor',6:'Gazete okuyanın rengi, önü açılınca belli olur'};
 function ipucu(x=TIP[S.n]){$('tip').hidden=!x;if(x)$('tip').firstChild.textContent=x}
 function dokun(i){if(!S||S.bitti||busy()||M.won(S))return;const id=S.g[i];if(id<0)return;const b4=JSON.stringify(S),ev=M.tap(S,i);
  if(!ev){shakeId=id;shakeT=.35;ses('olmaz');titre(20);toast(M.path(S,i)?'Durakta yer kalmadı':'Önü kapalı');return}
