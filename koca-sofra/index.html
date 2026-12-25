@@ -53,6 +53,7 @@ header{display:flex;align-items:center;gap:8px;padding:8px 12px 0}
 #toast{position:absolute;z-index:10;left:50%;top:25%;box-shadow:0 4px 0 #b97c10;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-weight:800;border-radius:18px;padding:6px 18px;white-space:nowrap;animation:pop .3s}
 @keyframes pop{from{transform:translateX(-50%) scale(.6)}}
 @media(max-height:620px){#chain{display:none}#boost{padding-bottom:10px}#score{font-size:32px}}
+@media(max-width:350px){header{gap:5px;padding-inline:8px}.pill{padding:0 10px;font-size:15px}#score{font-size:28px}#boost{gap:5px;padding-inline:8px}#boost button{gap:4px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
