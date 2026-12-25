@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Dolmuş Kaptanı</string>
+  <!-- AdMob: şu an Google'ın TEST kimlikleri. Yayından önce kendi kimliklerinle değiştir. -->
+  <string name="admob_uygulama" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+  <string name="admob_odullu" translatable="false">ca-app-pub-3940256099942544/5224354917</string>
+  <string name="admob_gecis" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
+  <string name="gizlilik_adresi" translatable="false">https://sayex24.github.io/sorunet/dolmus-kaptani/gizlilik.html</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="sari">#FFC61A</color>
+  <style name="Tema" parent="android:Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/sari</item><item name="android:windowLightStatusBar">true</item></style>
+</resources>

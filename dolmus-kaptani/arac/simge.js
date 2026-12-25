@@ -1,0 +1,6 @@
+/* Android simgesi: node arac/simge.js (8123'te bu klasör açık olmalı) */
+const {launch}=require('./test-ortak.js'),R=require('path').join(__dirname,'../android/app/src/main/res/');
+(async()=>{const b=await launch(),p=await b.newPage({viewport:{width:432,height:432}});await p.goto('http://127.0.0.1:8123/index.html');await p.waitForTimeout(400);
+for(const [f,k] of [['drawable-nodpi/simge_arka.png',1],['drawable-nodpi/simge_on.png',2],['mipmap-xxhdpi/simge.png',3]]){await p.evaluate(k=>{const n=k===3?144:432;document.body.innerHTML='<canvas id=q width='+n+' height='+n+' style="position:fixed;left:0;top:0"></canvas>';document.documentElement.style.background=document.body.style.background='transparent';const c=q.getContext('2d'),Z=Cizim;if(k===3){c.scale(.5,.5);c.translate(-72,-72)}
+if(k&1){c.fillStyle='#ffc61a';c.fillRect(0,0,432,432);c.fillStyle='#ffd95e';for(let i=0;i<12;i++){c.beginPath();c.moveTo(216,250);c.arc(216,250,400,i*Math.PI/6,(i+.5)*Math.PI/6);c.fill()}c.fillStyle='#4b4363';c.fillRect(0,284,432,148);c.fillStyle='#fff';for(let i=-1;i<8;i++)c.fillRect(i*76+12,318,44,8)}
+if(k&2){c.save();c.translate(219,300);c.scale(1.62,1.62);Z.dolmus(c,0,[1,2,5],{yer:'DOLMUŞ'});c.restore()}},k);const n=k===3?144:432;await p.screenshot({path:R+f,omitBackground:true,clip:{x:0,y:0,width:n,height:n}})}await b.close()})();

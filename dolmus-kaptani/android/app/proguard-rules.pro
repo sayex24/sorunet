@@ -1,0 +1,1 @@
+-keepclassmembers class com.dolmuskaptani.oyun.** { @android.webkit.JavascriptInterface <methods>; }
