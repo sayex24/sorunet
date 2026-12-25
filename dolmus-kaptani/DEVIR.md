@@ -12,7 +12,7 @@ Demo: https://claude.ai/artifact/RBc4TSoDZXDAaPU5pNvcrV (slug `c3d65f2c-c437-4e6
 - `bolumler.js`: 1-120. bölümlerin tohumları. Sonrası 21-120'nin aynalanmış ve renkleri değişmiş hali (`Mantik.level`).
 - `cizim.js`: bütün çizimler (8 kişi, dolmuş, semtler, engeller).
 - `oyun.js`: ekran, ses, can, mağaza, kayıt (`localStorage`, anahtar `dolmus-kaptani-1`, değiştirme).
-- `s/`: kaptanın sesi (`arac/seslendir.py`, Chatterbox Multilingual modeli, MIT; modelin kendi sesi, kopya ses yok; ayarlarda yapay zekâ notu durmalı). `f/`: yazı tipleri (OFL).
+- `s/`: kaptanın sesi (`arac/seslendir.py`, Chatterbox Multilingual modeli, MIT; modelin kendi sesi, kopya ses yok). `f/`: yazı tipleri (OFL).
 - `android/`: Android projesi. WebView + AdMob + Google Play ödemesi; oyun `window.Android` köprüsünü kullanır. Paket adı `com.dolmuskaptani.oyun`, reklam kimlikleri `res/values/ayar.xml` içinde (şu an Google test kimlikleri). İmza anahtarı repoya KONMAZ, kullanıcıda durur.
 - `gizlilik.html`: gizlilik politikası. `../magaza/dolmus-kaptani/PLAY-STORE.md`: mağaza metinleri, formlar, ürün listesi, yayın sırası. `../magaza/dolmus-kaptani/video/`: tanıtım videoları (`arac/video/uret.js`).
 - `arac/test-kopru.js`: reklam ve satın alma köprüsünün testi.
