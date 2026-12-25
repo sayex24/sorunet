@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koca Sofra</title>
+<meta name="claude:search" content="Türkçe birleştirme oyunu. Bakır tencereye yüzlü yemekler bırakırsın; aynı iki yemek değince bir büyüğüne dönüşür, nohuttan künefeye uzanır. Turkuaz çini fon, bakır tencere, sipariş, altın, güçlendirici ve mağaza vardır. Suika, watermelon game, merge puzzle, düşür ve birleştir.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--teal:#0b6f78;--deep:#07464f;--cream:#fff3dc;--ink:#3a1710;--red:#e2412b;--gold:#ffc93d;--cop:#b9592b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--cream);font:500 17px/1.3 "Baloo 2",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+#app{position:relative;height:100%;max-width:520px;margin:auto;display:flex;flex-direction:column;overflow:hidden;background:var(--teal)}
+#tile{position:absolute;inset:0;width:100%;height:100%}
+header,#order,#boost,#chain{position:relative;z-index:2}
+header{display:flex;align-items:center;gap:8px;padding:8px 12px 0}
+#score{flex:1;font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+#score small{display:block;font-size:14px;font-weight:500;line-height:1.1;white-space:nowrap;color:#c9eceb}
+.pill{display:flex;align-items:center;gap:6px;padding:0 14px;border-radius:22px;background:var(--deep);font-weight:700;white-space:nowrap}
+.coin{width:20px;height:20px;border-radius:50%;background:var(--gold);box-shadow:inset -2px -3px 0 #d98f16,inset 2px 2px 0 #ffe9a3;flex:none}
+#shop{background:var(--red)}
+#order{display:flex;align-items:center;gap:10px;margin:6px 12px 0;padding:5px 12px 5px 6px;border-radius:16px;background:var(--cream);color:var(--ink);min-height:52px}
+#order canvas{width:42px;height:42px;flex:none}
+#order div{flex:1;line-height:1.15}#order b{display:block;font-weight:700}
+#order .bar{display:block;height:8px;border-radius:4px;background:#e9d2ab;margin-top:4px;overflow:hidden}#order .bar i{display:block;height:100%;background:var(--red);width:0;transition:width .25s}
+#order .pay{display:flex;gap:5px;align-items:center;font-weight:800}
+#stage{position:relative;z-index:1;flex:1;min-height:0;touch-action:none}
+#game{position:absolute;inset:0;width:100%;height:100%;display:block}
+#boost{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 12px}
+#boost button{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--cream);color:var(--ink);border-radius:16px;font-weight:700;min-height:50px;box-shadow:inset 0 -4px 0 #e6c893}
+#boost button.on{background:var(--gold)}
+#boost svg{width:24px;height:24px;flex:none}
+#boost i{font-style:normal;font-size:14px;background:var(--red);color:#fff;border-radius:11px;min-width:22px;padding:0 5px;text-align:center;line-height:22px}
+#chain{display:flex;justify-content:space-between;padding:7px 12px 9px}#chain canvas{flex:1;width:100%;max-width:38px;aspect-ratio:1}
+#hint{position:absolute;z-index:3;left:0;right:0;top:44%;text-align:center;font-weight:700;font-size:20px;pointer-events:none;color:#fff;text-shadow:0 2px 0 #5a2410}
+#veil{position:absolute;inset:0;z-index:9;background:#04282edd;display:flex;align-items:center;justify-content:center;padding:16px}
+#sheet{width:100%;max-width:400px;max-height:100%;overflow:auto;background:var(--cream);color:var(--ink);border-radius:26px;padding:22px 18px 18px;display:grid;gap:10px;box-shadow:inset 0 -7px 0 #e6c893}
+#sheet h2{margin:0;font-size:34px;line-height:1.05;font-weight:800;text-align:center}
+#sheet p{margin:0;text-align:center}#sheet .big{font-size:58px;font-weight:800;line-height:1}#sheet .note{font-size:14px;color:#7a5140}
+#sheet canvas.pic{width:128px;height:128px;margin:auto}
+.b{width:100%;border-radius:16px;font-weight:700;padding:8px 14px;background:#f3dcb3;color:var(--ink)}
+.b.main{background:var(--red);color:#fff;font-size:20px;box-shadow:inset 0 -5px 0 #a9281a;min-height:56px}
+.row{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 14px}.row div{flex:1;line-height:1.2}.row b{display:block}.row span{font-size:14px;font-weight:500}.row em{font-style:normal;font-weight:800;white-space:nowrap;display:flex;gap:5px;align-items:center}
+.row.star{background:var(--gold)}
+#home{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;padding:9vh 20px 5vh;background:linear-gradient(#0b6f78 26%,#0b6f7800 44%,#0b6f7800 80%,#0b6f78 87%)}
+#home h1{margin:0;font-size:clamp(52px,17vw,84px);line-height:.86;font-weight:800;text-align:center;color:var(--cream);text-shadow:0 5px 0 #07464f}
+#home p{margin:12px 0 auto;font-size:19px;text-align:center;max-width:17em}
+#home .b.main{max-width:300px;font-size:26px;min-height:68px;border-radius:24px}
+#toast{position:absolute;z-index:10;left:50%;top:25%;box-shadow:0 4px 0 #b97c10;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-weight:800;border-radius:18px;padding:6px 18px;white-space:nowrap;animation:pop .3s}
+@keyframes pop{from{transform:translateX(-50%) scale(.6)}}
+@media(max-height:620px){#chain{display:none}#boost{padding-bottom:10px}#score{font-size:32px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app">
+  <canvas id="tile" aria-hidden="true"></canvas>
+  <header><div id="score">0<small></small></div><button id="coins" class="pill" aria-label="Altın"><span class="coin"></span><span id="cn">0</span></button><button id="shop" class="pill">Mağaza</button><button id="set" class="pill" aria-label="Ayarlar">⋯</button></header>
+  <section id="order" aria-live="polite"><canvas width="96" height="96"></canvas><div><b></b><span class="bar"><i></i></span></div><span class="pay"><span class="coin"></span><span></span></span></section>
+  <section id="stage"><canvas id="game" aria-label="Oyun alanı. Ok tuşlarıyla kaydır, boşlukla bırak." tabindex="0"></canvas><div id="hint" hidden>Parmağını kaydır, sonra bırak</div></section>
+  <nav id="boost">
+    <button data-b="eat"><svg viewBox="0 0 24 24" fill="none" stroke="#3a1710" stroke-width="2.4" stroke-linecap="round"><path d="M7 3v6a4 4 0 0 0 8 0V3M11 3v18"/></svg><span>Ye</span><i></i></button>
+    <button data-b="shake"><svg viewBox="0 0 24 24" fill="none" stroke="#3a1710" stroke-width="2.4" stroke-linecap="round"><path d="M6 9h12v7a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4zM3 6v4M21 6v4M8 4l1 2M16 4l-1 2"/></svg><span>Salla</span><i></i></button>
+    <button data-b="sweep"><svg viewBox="0 0 24 24" fill="none" stroke="#3a1710" stroke-width="2.4" stroke-linecap="round"><circle cx="8" cy="8" r="4"/><circle cx="17" cy="16" r="3"/><path d="M4 21 21 4"/></svg><span>Süz</span><i></i></button>
+  </nav>
+  <div id="chain" aria-hidden="true"></div>
+  <div id="toast" hidden></div>
+  <section id="home"><h1>Koca Sofra</h1><p>Aynı yemekleri birleştir, nohuttan künefeye ulaş.</p><button id="play" class="b main">Oyna</button></section>
+  <div id="veil" hidden><section id="sheet" role="dialog" aria-modal="true"></section></div>
+</main>
+<script src="yemekler.js"></script>
+<script src="oyun.js"></script>
+</body>
+</html>
