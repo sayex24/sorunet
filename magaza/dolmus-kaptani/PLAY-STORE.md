@@ -21,7 +21,6 @@
 > NELER VAR?
 > • Kolay başlayan, gittikçe zorlaşan yüzlerce bölüm
 > • Kadıköy'den başlayan, değişen İstanbul manzaraları
-> • Yolcuları çağıran sesli kaptan
 > • Geri al, Karıştır ve Ek yer güçleri
 > • Dolmuşun için süsler, birbirinden farklı kornalar
 > • Her gün büyüyen günlük hediye

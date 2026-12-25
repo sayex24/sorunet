@@ -6,7 +6,7 @@ Metinler, form cevapları ve ürün listesi `PLAY-STORE.md` dosyasında, kopyala
 2. **Uygulama içeriği**: gizlilik politikası adresi, reklam, hedef kitle, içerik derecelendirme, veri güvenliği, reklam kimliği formlarını doldur.
 3. **Mağaza girişi**: ad, açıklamalar, simge, kapak, ekran görüntüleri.
 4. **Test ve yayınlama > Kapalı test > Kanal oluştur**: ülke Türkiye, test kullanıcıları için bir e-posta listesi yap.
-5. **Yeni sürüm oluştur**: Play Uygulama İmzalama'yı kabul et, `dolmus-kaptani-1.0.1.aab` dosyasını yükle, sürüm notunu yapıştır, incelemeye gönder.
+5. **Yeni sürüm oluştur**: Play Uygulama İmzalama'yı kabul et, `dolmus-kaptani-1.0.2.aab` dosyasını yükle, sürüm notunu yapıştır, incelemeye gönder.
 6. **Google Play ile para kazan > Ürünler**: 6 tek seferlik ürün ve 1 abonelik ekle, etkinleştir. Bunun için ödeme profili gerekir.
 7. **Ayarlar > Lisans testi**: kendi e-postanı ekle. Satın almalar sana ücretsiz deneme olarak açılır.
 8. Google onaylayınca katılım linkini arkadaşlarına gönder.
