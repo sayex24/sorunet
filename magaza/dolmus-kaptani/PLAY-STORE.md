@@ -21,7 +21,7 @@
 > NELER VAR?
 > • Kolay başlayan, gittikçe zorlaşan yüzlerce bölüm
 > • Kadıköy'den başlayan, değişen İstanbul manzaraları
-> • Geri al, Karıştır ve Ek yer güçleri
+> • Geri al, Karıştır ve Ek yer jokerleri
 > • Dolmuşun için süsler, birbirinden farklı kornalar
 > • Her gün büyüyen günlük hediye
 > • Tek parmakla oynanır, internet olmadan da açılır

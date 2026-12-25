@@ -10,6 +10,9 @@ function path(s,i){const from={[i]:-1},q=[i];while(q.length){const a=q.shift();i
 function open(s){const seen=new Set,q=[],out=[];const add=i=>{if(seen.has(i)||s.g[i]===-2)return;seen.add(i);s.g[i]===-1?q.push(i):out.push(i)};for(let i=0;i<s.C;i++)add(i);while(q.length)near(s,q.pop()).forEach(add);return out}
 const params=n=>{const hard=n>=10&&n%5===0,m=n<2?3:n<3?5:Math.min(16,6+Math.floor(n*.75)+(hard?1:0));return{hard,m,k:n<2?2:n<3?4:Math.min(8,5+Math.floor((n-3)/2)),C:n<8?5:7,walls:n<4?0:Math.min(6,2+Math.floor(n/8)),hid:n<6?0:Math.min(.5,.22+n*.007),D:n<2?1:n<3?3:5}};
 function peel(s,R){const t={C:s.C,g:[...s.g]},o=[];for(;;){const a=open(t);if(!a.length)break;const i=a[R()*a.length|0];o.push(i);t.g[i]=-1}return o}
+/* örtülü dolmuşlar: rengi ancak sırası gelince görünür. Ayrı rastgelelik kullanır, yolcu dizilişini değiştirmez */
+const KAPBAS=12;
+function ortulu(n,seed,m){const R=rng(seed*733+n*17),o=n<KAPBAS?0:Math.min(.45,.25+(n-KAPBAS)*.005)+(n%5===0?.1:0);return Array.from({length:m},(_,j)=>j&&(R()<o||(n===KAPBAS&&j===1))?1:0)}
 function make(n,seed){const P=params(n);for(let tr=0;tr<60;tr++){const R=rng(seed*1009+tr*7+n*31),N=P.m*SEAT,rows=Math.ceil((N+P.walls)/P.C),g=Array(P.C*rows).fill(-1);
   const wall=new Set;while(wall.size<P.walls)wall.add(P.C+(R()*(P.C*(rows-1))|0));wall.forEach(i=>g[i]=-2);
   let id=0;for(let i=0;i<g.length&&id<N;i++)if(g[i]===-1)g[i]=id++;if(id<N)continue;
@@ -18,7 +21,7 @@ function make(n,seed){const P=params(n);for(let tr=0;tr<60;tr++){const R=rng(see
   let last=-1;for(let j=0;j<P.m;j++){let c;do c=j<P.k?j:R()*P.k|0;while(c===last&&P.k>1);s.bus.push(c);last=c}for(let j=P.m-1;j>0;j--){const q=R()*(j+1)|0;[s.bus[j],s.bus[q]]=[s.bus[q],s.bus[j]]}
   /* renkleri, en çok D kişinin bekleyeceği gizli bir çözüme göre dağıt */
   const need=s.bus.map(()=>SEAT);let cur=0,wait=0;for(const i of ord){while(cur<P.m&&!need[cur]){cur++;if(cur<P.m)wait-=SEAT-need[cur]}let j=cur;if(wait<P.D&&R()<(n<3?.62:.78)){const f=[];for(let k=cur+1;k<Math.min(P.m,cur+5);k++)if(need[k])f.push(k);if(f.length){j=f[R()*f.length|0];wait++}}need[j]--;s.col[s.g[i]]=s.bus[j]}
-  s.col.forEach((_,i)=>{if(R()<P.hid)s.hid[i]=1});reveal(s);s.sol=ord;
+  s.col.forEach((_,i)=>{if(R()<P.hid)s.hid[i]=1});reveal(s);s.sol=ord;s.kap=ortulu(n,seed,s.bus.length);
   const t=clone(s);if(ord.every(i=>tap(t,i))&&won(t))return s}
  return null}
 /* n. bölüm. Tablodan sonrası son 100 bölümün aynalanmış ve renkleri değişmiş hali: zorluk düşmez, görüntü değişir */
