@@ -73,7 +73,7 @@ Hepsi "zorunlu" ve "kısa süreli işlenmiyor" olarak işaretlenir.
 ## AdMob
 1. admob.google.com: Uygulama ekle, Android, "Dolmuş Kaptanı".
 2. İki reklam birimi: **Ödüllü** ve **Geçiş**.
-3. Üç kimlik `dolmus-kaptani/android/app/src/main/res/values/ayar.xml` dosyasına girer: uygulama kimliği (`~` işaretli), ödüllü ve geçiş (`/` işaretli). Sonra AAB yeniden üretilir. Şu anki dosyada Google'ın test kimlikleri var, onlarla para kazanılmaz.
+3. Kimlikler girildi (`dolmus-kaptani/android/app/build.gradle`). Kapalı test dosyası deneme reklamı gösterir. Herkese açık sürüm `gradle bundleRelease -Pyayin` ile derlenir, gerçek reklam gösterir.
 4. Gizlilik ve mesajlaşma: Avrupa onay mesajını yayınla.
 
 ## Yayın sırası

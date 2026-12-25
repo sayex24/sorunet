@@ -17,7 +17,7 @@ Demo: https://claude.ai/artifact/RBc4TSoDZXDAaPU5pNvcrV (slug `c3d65f2c-c437-4e6
 - `cizim.js`: bütün çizimler (8 kişi, dolmuş, semtler, engeller).
 - `oyun.js`: ekran, ses, can, mağaza, kayıt (`localStorage`, anahtar `dolmus-kaptani-1`, değiştirme).
 - `s/`: kaptanın sesi. Kullanıcı yapay sesleri beğenmedi, `oyun.js` içinde `KAPTAN=0` ile kapalı ve AAB'ye konmuyor; ElevenLabs ödemesi çözülünce ya da gerçek kayıt gelince açılacak (`arac/seslendir.py`, Chatterbox Multilingual modeli, MIT; modelin kendi sesi, kopya ses yok). `f/`: yazı tipleri (OFL).
-- `android/`: Android projesi. WebView + AdMob + Google Play ödemesi; oyun `window.Android` köprüsünü kullanır. Paket adı `com.dolmuskaptani.oyun`, reklam kimlikleri `res/values/ayar.xml` içinde (şu an Google test kimlikleri). İmza anahtarı repoya KONMAZ, kullanıcıda durur.
+- `android/`: Android projesi. WebView + AdMob + Google Play ödemesi; oyun `window.Android` köprüsünü kullanır. Paket adı `com.dolmuskaptani.oyun`, reklam kimlikleri `app/build.gradle` içinde: normal derleme deneme reklamı, `gradle bundleRelease -Pyayin` gerçek reklam gösterir. Herkese açık sürüm mutlaka `-Pyayin` ile, `versionCode` artırılarak derlenir. İmza anahtarı repoya KONMAZ, kullanıcıda durur.
 - `gizlilik.html`: gizlilik politikası. `../magaza/dolmus-kaptani/PLAY-STORE.md`: mağaza metinleri, formlar, ürün listesi, yayın sırası. `../magaza/dolmus-kaptani/video/`: tanıtım videoları (`arac/video/uret.js`).
 - `arac/test-kopru.js`: reklam ve satın alma köprüsünün testi.
 - `arac/denge.js`: zorluk ölçer ve tohum seçer. `arac/test.js`: tarayıcı testleri.
@@ -39,5 +39,5 @@ Demo: https://claude.ai/artifact/RBc4TSoDZXDAaPU5pNvcrV (slug `c3d65f2c-c437-4e6
 
 ## Kalan işler
 1. Kullanıcının yorumuna göre zorluk ve can ayarı.
-2. Android: AAB derlendi (`gradle bundleRelease`; Maven ara sıra yanlış 404 verir, tekrar dene), telefonda denenecek, gerçek AdMob kimlikleri girilecek, gizlilik sayfası yayına alınacak. 13 Kasım 2023'ten sonra açılan kişisel geliştirici hesabında önce 12 kişiyle 14 gün kapalı test gerekir.
+2. Android: AAB derlendi (`gradle bundleRelease`; Maven ara sıra yanlış 404 verir, tekrar dene), telefonda denenecek, AdMob kimlikleri girildi, gizlilik sayfası yayında (`main` dalı; sayfa değişirse oraya da gönder). 13 Kasım 2023'ten sonra açılan kişisel geliştirici hesabında önce 12 kişiyle 14 gün kapalı test gerekir.
 3. iPhone: yıllık 99 dolarlık Apple geliştirici hesabı ve Mac ya da bulutta derleme.

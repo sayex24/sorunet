@@ -1,11 +1,18 @@
 plugins{id 'com.android.application' version '8.13.0'}
 def imza=new Properties();def f=rootProject.file('imza.properties');if(f.exists())f.withInputStream{imza.load(it)}
+/* AdMob kimlikleri: normal derlemede Google'ın deneme reklamları, herkese açık sürümde (-Pyayin) gerçek reklamlar */
+def yayin=project.hasProperty('yayin')
+def admob=yayin?[uygulama:'ca-app-pub-3292108831388789~1613040819',odullu:'ca-app-pub-3292108831388789/4905418569',gecis:'ca-app-pub-3292108831388789/2734550797']
+  :[uygulama:'ca-app-pub-3940256099942544~3347511713',odullu:'ca-app-pub-3940256099942544/5224354917',gecis:'ca-app-pub-3940256099942544/1033173712']
+logger.lifecycle(yayin?'REKLAM: GERÇEK (herkese açık sürüm)':'REKLAM: DENEME (kapalı test)')
 android{
   namespace 'com.dolmuskaptani.oyun'
   compileSdk 36
-  defaultConfig{applicationId 'com.dolmuskaptani.oyun';minSdk 24;targetSdk 36;versionCode 7;versionName '1.0.6'}
+  defaultConfig{applicationId 'com.dolmuskaptani.oyun';minSdk 24;targetSdk 36;versionCode 7;versionName '1.0.6'
+    admob.each{k,v->resValue 'string','admob_'+k,v}}
   signingConfigs{yukleme{if(f.exists()){storeFile rootProject.file(imza.dosya);storePassword imza.sifre;keyAlias imza.ad;keyPassword imza.sifre}}}
   buildTypes{release{minifyEnabled true;shrinkResources true;proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),'proguard-rules.pro';if(f.exists())signingConfig signingConfigs.yukleme}}
+  buildFeatures{resValues true}
   compileOptions{sourceCompatibility 17;targetCompatibility 17}
   sourceSets.main.assets.srcDirs=[layout.buildDirectory.dir('oyun')]
 }
