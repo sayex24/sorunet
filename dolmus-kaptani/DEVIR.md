@@ -23,7 +23,7 @@ Demo: https://claude.ai/artifact/RBc4TSoDZXDAaPU5pNvcrV (slug `c3d65f2c-c437-4e6
 - `arac/denge.js`: zorluk ölçer ve tohum seçer. `arac/test.js`: tarayıcı testleri.
 
 ## Hız (kullanıcı 1.0.3'ün telefonda kastığını söyledi, 1.0.4'te düzeltildi)
-`#zemin` tuvali sabit manzara, yalnız değişince çizilir. `#game` her karede hazır resim basar (`Cizim.bas`). Yeni bir şey çizerken her karede yol/şekil çizme, `Z.bas` kullan. Çözünürlük en çok 2 kat, yavaş telefonda 1.6 ve 1.25'e iner. 4 kat yavaşlatılmış işlemcide 60. bölüm karesi 97 ms'den 2,6 ms'ye indi.
+`#zemin` tuvali sabit manzara, yalnız değişince çizilir. `#game` her karede hazır resim basar (`Cizim.bas`). 1.0.5: kullanıcı dokununca kastığını söyledi; bekleyen yolcular `#halk` katmanına alındı (sadece hamlede çizilir), dolmuş resimleri boş karede hazırlanır (`hazirlik`), kayıt 0,5 sn sonra yapılır. Oyunda bölüm adına 5 kez hızlı dokununca kare hızı görünür. Yeni bir şey çizerken her karede yol/şekil çizme, `Z.bas` kullan. Çözünürlük en çok 2 kat, yavaş telefonda 1.6 ve 1.25'e iner. 4 kat yavaşlatılmış işlemcide 60. bölüm karesi 97 ms'den 2,6 ms'ye indi.
 
 ## Gelir düzeni (fiyatlar örnek, reklam ve ödeme deneme)
 - Kullanıcı altının az, satın almanın ön planda olmasını istedi. Başlangıç 60 altın; bölüm 5-8, zor bölüm 15-24; günlük hediye 15-45.

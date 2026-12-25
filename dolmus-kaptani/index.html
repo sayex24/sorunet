@@ -27,11 +27,12 @@ header{display:flex;align-items:center;gap:7px;padding:7px 10px;background:var(-
 .pill svg{width:20px;height:20px;flex:none}
 #shop{background:var(--red);color:#fff}
 #stage{position:relative;flex:1;min-height:0;touch-action:manipulation}
-#zemin,#game{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block}
+#zemin,#halk,#game{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block}
 #tip{position:absolute;left:12px;right:12px;top:8px;text-align:center;pointer-events:none}#tip span{display:inline-block;background:var(--ink);color:#fff;border-radius:12px;padding:5px 12px;font-size:15px}
 #pow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:9px 10px;background:var(--sun);z-index:2}
 #pow button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;border-radius:14px;background:#fff;font-weight:900;font-size:15px;line-height:1.05;box-shadow:inset 0 -4px 0 #dcd5ea}
 #pow svg{width:23px;height:23px;flex:none}#pow i{font-style:normal;font-size:14px;line-height:22px;min-width:22px;padding:0 5px;border-radius:11px;background:var(--red);color:#fff}
+#olcum{position:absolute;left:8px;bottom:8px;background:var(--ink);color:#fff;font-size:14px;padding:4px 8px;border-radius:8px;pointer-events:none}
 #toast{position:absolute;z-index:10;left:50%;top:11%;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:900;border-radius:14px;padding:8px 18px;white-space:nowrap;animation:pop .22s}
 @keyframes pop{from{transform:translateX(-50%) scale(.7)}}
 #home{position:absolute;top:0;right:0;bottom:0;left:0;z-index:8;display:flex;flex-direction:column;align-items:center;padding:5vh 18px 4vh;text-align:center;background:var(--sun)}
@@ -61,7 +62,7 @@ header{display:flex;align-items:center;gap:7px;padding:7px 10px;background:var(-
     <button id="can" class="pill" aria-label="Can"><svg viewBox="0 0 24 24"><path d="M12 21C-4 11 4 1 12 7c8-6 16 4 0 14z" fill="#e5322d"/></svg><span></span></button>
     <button id="alt" class="pill" aria-label="Altın"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#d98a00"/><circle cx="11" cy="11" r="8.5" fill="#ffc61a"/><circle cx="11" cy="11" r="5" fill="none" stroke="#d98a00" stroke-width="1.8"/></svg><span></span></button>
     <button id="shop" class="pill">Mağaza</button><button id="set" class="pill" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="#2b2140"><circle cx="4" cy="12" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="20" cy="12" r="2.6"/></svg></button></header>
-  <section id="stage"><canvas id="zemin" aria-hidden="true"></canvas><canvas id="game" tabindex="0" aria-label="Oyun alanı. Ok tuşlarıyla yolcu seç, boşlukla gönder."></canvas><div id="tip" hidden><span></span></div></section>
+  <section id="stage"><canvas id="zemin" aria-hidden="true"></canvas><canvas id="halk" aria-hidden="true"></canvas><canvas id="game" tabindex="0" aria-label="Oyun alanı. Ok tuşlarıyla yolcu seç, boşlukla gönder."></canvas><div id="olcum" hidden></div><div id="tip" hidden><span></span></div></section>
   <nav id="pow">
     <button data-p="geri"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12H9"/></svg><span>Geri al</span><i></i></button>
     <button data-p="kar"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h4l9 12h5M3 18h4l3-4M13 9l3-3h5M18 3l3 3-3 3M18 15l3 3-3 3"/></svg><span>Karıştır</span><i></i></button>

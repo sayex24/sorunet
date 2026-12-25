@@ -58,8 +58,8 @@ function manzara(c,t,y0,x0,x1,time,sabit){const [,a,b,far,nr,sea,wav]=SEMT[t],g=
 const vapurX=t=>((t/45)%1100)-300;
 function vapur(c){P(c,'#fff',c=>{c.moveTo(-40,-8);c.lineTo(44,-8);c.lineTo(36,5);c.lineTo(-34,5);c.closePath()});P(c,INK,c=>{c.moveTo(-36,1);c.lineTo(39,1);c.lineTo(36,5);c.lineTo(-34,5)});RR(c,-30,-17,58,9,2,'#fff');RR(c,-18,-24,34,7,2,'#ffe9b0');RR(c,-3,-37,10,13,1,'#ffc61a');c.fillStyle=INK;c.fillRect(-3,-37,10,4);for(let i=0;i<7;i++)c.fillRect(-26+i*7.6,-15,4.4,4)}
 /* hazır resim: bir çizimi bir kez yapıp saklar, sonra her karede sadece basar. kutu: x,y,en,boy */
-let RP=2;const depo=new Map;const bosalt=()=>depo.clear();
-function bas(c,ad,[x,y,w,h],fn,X,Y){let e=depo.get(ad);if(!e){if(depo.size>90)depo.clear();e=document.createElement('canvas');e.width=Math.ceil(w*RP);e.height=Math.ceil(h*RP);const q=e.getContext('2d');q.scale(RP,RP);q.translate(-x,-y);fn(q);depo.set(ad,e)}c.drawImage(e,X+x,Y+y,w,h)}
+let RP=2;const depo=new Map;const bosalt=()=>depo.clear(),hazirMi=k=>depo.has(k);
+function bas(c,ad,[x,y,w,h],fn,X,Y){let e=depo.get(ad);if(!e){if(depo.size>150)depo.clear();e=document.createElement('canvas');e.width=Math.ceil(w*RP);e.height=Math.ceil(h*RP);const q=e.getContext('2d');q.scale(RP,RP);q.translate(-x,-y);fn(q);depo.set(ad,e)}c.drawImage(e,X+x,Y+y,w,h)}
 /* yolcu resimleri önceden çizilir: [açık, önü kapalı] */
 let SP=[];function hazirla(px){RP=px;bosalt();const mk=(fn,dim)=>{const e=document.createElement('canvas');e.width=56*px;e.height=88*px;const c=e.getContext('2d');c.scale(px,px);c.translate(28,82);fn(c);if(dim){c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-atop';c.fillStyle='#3a2f5c70';c.fillRect(0,0,e.width,e.height)}return e};SP=RENK.map((_,k)=>[mk(c=>kisi(c,k)),mk(c=>kisi(c,k,{goz:0}),1),mk(c=>kisi(c,k,{goz:0}))]);SP.gaz=mk(gazete);SP.eng=[0,1,2].map(t=>mk(c=>engel(c,t)))}
 const koy=(c,im,x,y,sx=1,sy=1,a=0)=>{c.save();c.translate(x,y);if(a)c.rotate(a);c.scale(sx,sy);c.drawImage(im,-28,-82,56,88);c.restore()};
@@ -67,5 +67,5 @@ const koy=(c,im,x,y,sx=1,sy=1,a=0)=>{c.save();c.translate(x,y);if(a)c.rotate(a);
 function araba(c,x,y){O(c,x,y,12,4,'#2b214033');P(c,null,c=>{c.moveTo(x-9,y-34);c.lineTo(x-7,y-6)},3.4);P(c,null,c=>{c.moveTo(x-13,y-35);c.lineTo(x-8,y-35)},3.4);O(c,x-1,y-30,4.5,5,'#59b33c',2.4);O(c,x+6,y-29,4.5,4.5,'#ff8a2a',2.4);P(c,'#e8573f',c=>c.roundRect(x-8,y-28,19,22,4),3);P(c,'#fff',c=>c.rect(x-6.5,y-20,16,5));O(c,x-4,y-3,4,4,'#d9d4e6',2.6);O(c,x+7,y-3,4,4,'#d9d4e6',2.6)}
 function eller(c,x1,x2,y){P(c,null,c=>{c.moveTo(x1+12,y-20);c.quadraticCurveTo((x1+x2)/2,y-8,x2-12,y-20)},8);c.beginPath();c.moveTo(x1+12,y-20);c.quadraticCurveTo((x1+x2)/2,y-8,x2-12,y-20);c.strokeStyle='#ffd9b8';c.lineWidth=3.6;c.stroke();const x=(x1+x2)/2,h=y-24;P(c,'#ff4f7b',c=>{c.moveTo(x,h+8);c.bezierCurveTo(x-15,h-3,x-7,h-13,x,h-5);c.bezierCurveTo(x+7,h-13,x+15,h-3,x,h+8);c.closePath()},2.6)}
 function balon(c,x,y,n){const k=n<=3;P(c,k?'#e5322d':'#fff',c=>{c.roundRect(x-13,y-12,26,22,9)},3);c.fillStyle=k?'#fff':INK;c.font='15px "Paytone One",Nunito,sans-serif';c.textAlign='center';c.fillText(n,x,y+4.5)}
-return{araba,eller,balon,RENK,SEMT,ALAN,P,O,RR,INK,kisi,dolmus,manzara,vapur,vapurX,bas,bosalt,hazirla,koy,get SP(){return SP}}
+return{araba,eller,balon,RENK,SEMT,ALAN,P,O,RR,INK,kisi,dolmus,manzara,vapur,vapurX,bas,bosalt,var:hazirMi,hazirla,koy,get SP(){return SP}}
 })();
