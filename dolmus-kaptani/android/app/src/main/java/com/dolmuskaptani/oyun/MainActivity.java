@@ -43,6 +43,7 @@ public class MainActivity extends Activity implements PurchasesUpdatedListener {
       else v.setPadding(i.getSystemWindowInsetLeft(), i.getSystemWindowInsetTop(), i.getSystemWindowInsetRight(), i.getSystemWindowInsetBottom());
       return i;
     });
+    if ((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
     setContentView(kok); webKur();
     if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::geriBas);
     odeme = BillingClient.newBuilder(this).setListener(this).enableAutoServiceReconnection()
