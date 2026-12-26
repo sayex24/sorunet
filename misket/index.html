@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahalle Misketi</title>
+<meta name="claude:search" content="Türkçe misket (bilye) oyunu denemesi. Parmağını geri çekip bırakır, toprağa çizilmiş çemberdeki cam misketleri dışarı çıkarırsın. Beş sokak ve sonunda bir misket ustası var; aralarda bölünen, patlayan, mıknatıslı misket gibi güçler seçilir. Toprak sokak, cam misketler, koyu yeşil çerçeve. Marble shooter, physics roguelite.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap">
+<style>
+:root{color-scheme:dark;--yesil:#0d3b38;--koyu:#082826;--acik:#17574f;--tebesir:#f6f2e4;--turuncu:#ff8a2b;--soluk:#a9cfc4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--koyu);color:var(--tebesir);font:600 17px/1.35 Grandstander,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+#app{position:relative;height:100%;max-width:520px;margin:auto;display:flex;flex-direction:column;overflow:hidden;background:var(--yesil)}
+header{flex:none;display:flex;align-items:center;gap:10px;padding:8px 14px;height:62px}
+header>div{flex:1;line-height:1.15}#ad{display:block;font-weight:800;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#alt{font-size:15px;color:var(--soluk)}
+#hedef{font-weight:800;font-size:32px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+#hedef small{font-size:18px;color:var(--soluk)}
+header button,#ses{width:44px;flex:none;display:grid;place-items:center;border-radius:14px;background:var(--acik)}svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#sahne{position:relative;flex:1;min-height:0;touch-action:none;overflow:hidden;background:#5a4030}
+#sahne canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ipucu{position:absolute;left:16px;right:16px;bottom:23%;text-align:center;font-weight:800;font-size:20px;line-height:1.2;pointer-events:none;text-shadow:0 2px 0 #3a2415,0 0 14px #3a2415}
+#ipucu:empty{display:none}
+#torba{height:92px;flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 12px 12px}
+#torba button{position:relative;display:grid;justify-items:center;gap:1px;padding:5px 2px 5px;border-radius:16px;background:var(--koyu);font-size:14px;line-height:1.2}
+#torba canvas{width:38px;height:38px}
+#torba i{position:absolute;top:4px;right:5px;font-style:normal;font-weight:800;font-size:15px;min-width:24px;line-height:24px;padding:0 5px;border-radius:12px;background:var(--tebesir);color:var(--koyu)}
+#torba .sec{background:var(--turuncu);color:#2b1202}#torba :disabled{opacity:.42;cursor:default}
+#perde{position:absolute;inset:0;z-index:5;background:#06201ed9;display:grid;place-items:center;padding:16px;overflow:auto}
+#kutu{width:100%;max-width:390px;display:grid;gap:10px;text-align:center}
+#kutu h2{margin:0;font-size:38px;line-height:1.05;font-weight:800;text-wrap:balance}#kutu p{margin:0 0 4px;font-size:17px;text-wrap:balance}
+#kutu>canvas{width:150px;height:150px;margin:auto}
+.ana{background:var(--turuncu);color:#2b1202;font-weight:800;font-size:21px;border-radius:20px;min-height:60px;padding:8px 18px;box-shadow:inset 0 -5px 0 #d2620c}.ana:active{translate:0 2px}
+.iki{background:var(--acik);border-radius:18px;min-height:52px;padding:6px 16px}
+.kart{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;text-align:left;background:var(--acik);border-radius:20px;padding:12px 14px;line-height:1.25}
+.kart canvas{width:62px;height:62px}.kart b{display:block;font-weight:800;font-size:20px}.kart span{font-size:16px;color:#d5ebe3}.kart:active{background:#1f6c62}
+#ev{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;padding:7vh 22px 4vh;text-align:center}
+#ev canvas{position:absolute;inset:0;width:100%;height:100%}
+#ev>*{position:relative}#ev h1{margin:0;font-size:clamp(50px,16vw,78px);line-height:.92;font-weight:800;text-shadow:0 5px 0 #3a2415}
+#ev p{margin:12px 0 auto;font-size:19px;max-width:16em;text-shadow:0 2px 0 #3a2415}
+#ev .dug{display:grid;gap:10px;width:100%;max-width:310px}#ev .ana{font-size:26px;min-height:68px}#rekor{margin:0;font-size:16px}#ev #rekor{margin:0}
+#ev #ses{position:absolute;right:14px;top:14px;background:var(--yesil)}
+@media(max-height:600px){header{height:52px;padding-block:4px}#torba{height:72px;padding-block:6px}#torba canvas{width:28px;height:28px}#kutu>canvas{width:90px;height:90px}#kutu h2{font-size:30px}}
+</style>
+</head>
+<body>
+<div id="app">
+ <header>
+  <button id="cik" aria-label="Ana ekrana dön"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div><span id="ad"></span><span id="alt"></span></div>
+  <span id="hedef"></span>
+ </header>
+ <div id="sahne"><canvas id="zemin"></canvas><canvas id="oyun"></canvas><div id="ipucu" aria-live="polite"></div></div>
+ <div id="torba"></div>
+ <div id="perde" hidden><div id="kutu" role="dialog"></div></div>
+ <div id="ev"><canvas id="afis"></canvas>
+  <button id="ses" aria-label="Sesi aç ya da kapat"></button>
+  <h1>Mahalle Misketi</h1><p>Geri çek, bırak, çemberdeki misketleri kap.</p>
+  <div class="dug"><button class="ana" id="basla">Oyna</button><button class="iki" id="serbest">Serbest atış</button><p id="rekor"></p></div>
+ </div>
+</div>
+<script src="mantik.js"></script>
+<script src="cizim.js"></script>
+<script src="ses.js"></script>
+<script src="oyun.js"></script>
+</body>
+</html>
