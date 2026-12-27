@@ -6,6 +6,7 @@ const his=(f,s,v,tur='bandpass',q=1,f2=f)=>{const o=A.createBufferSource(),z=A.c
 const ara=(k,s)=>{const t=A.currentTime;if(t-(son[k]||0)<s)return true;son[k]=t};
 const L={ez(d){if(ara('ez',.035))return;const p=.85+Math.random()*.4;his(900*p,.16,.55,'lowpass',2,180);nota(150*p,.13,.5,0,'sine',46);his(2600*p,.05,.2);if(Math.random()<.25)nota(260*p,.3,.07,.03,'sawtooth',110);if(d)nota(80,.3,.6,0,'sine',36)},
  kir(){if(ara('kir',.05))return;his(1700,.12,.5,'bandpass',.7,500);nota(240,.06,.3,0,'square',90)},pat(){if(ara('pat',.08))return;his(700,.9,1,'lowpass',.6,70);nota(110,.6,.9,0,'sine',28);his(3000,.12,.3)},
+ ciglik(){nota(620,.7,.2,0,'sawtooth',1500);nota(640,.7,.14,.02,'square',1180);his(2600,.6,.16,'bandpass',4,3600)},kaygan(){his(500,.35,.7,'lowpass',3,120);nota(300,.3,.25,0,'sine',70)},benzin(){nota(440,.09,.16,0,'triangle',660);nota(880,.22,.16,.08,'triangle')},hop(){nota(260,.16,.16,0,'triangle',620)},
  ates(){his(2200,.05,.2,'bandpass',.6,700);nota(210,.045,.16,0,'square',80)},in(v){if(ara('in',.14))return;const g=Math.min(1,v/900);nota(95,.14,.6*g,0,'sine',40);his(380,.1,.4*g,'lowpass')},
  govde(v){if(ara('g',.12))return;his(1300,.13,Math.min(.5,v/900),'bandpass',3,600)},para(){nota(1180,.06,.1,0,'square');nota(1570,.16,.1,.06,'square')},al(){nota(330,.08,.16,0,'square',500);his(1800,.09,.24);nota(660,.2,.14,.1,'triangle')},tik(){nota(520,.05,.1,0,'triangle')},
  bit(){[0,1,2].forEach(i=>nota(200-i*38,.26,.15,i*.2,'sawtooth',150-i*30))},kazan(){[0,4,7,12,16,19].forEach((n,i)=>nota(330*2**(n/12),.5,.15,i*.1,'triangle'))}};
