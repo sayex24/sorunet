@@ -1,0 +1,86 @@
+/* Pocket Fairground: harita, ziyaretçiler, oyuncaklar, para. Ekran bilmez, node'da da çalışır (arac/denge.js). */
+const Mantik=(()=>{
+const N=14,KAPI={x:7,y:13};
+/* en/boy: kaç kare. kap: kişi, sure: sn, fiyat: kişi başı, mal: yapım, cek: çekicilik, lv: açıldığı seviye */
+const TIP={
+ atli:{tur:'oyun',en:2,boy:2,kap:6,sure:8,fiyat:2,mal:120,cek:10,lv:1},
+ misir:{tur:'yemek',en:1,boy:1,kap:1,sure:2.6,fiyat:2,mal:60,cek:3,lv:1},
+ wc:{tur:'wc',en:1,boy:1,kap:2,sure:3.5,fiyat:0,mal:80,cek:1,lv:2},
+ gemi:{tur:'oyun',en:2,boy:2,kap:8,sure:8,fiyat:4,mal:380,cek:16,lv:2},
+ dondurma:{tur:'yemek',en:1,boy:1,kap:1,sure:2.4,fiyat:4,mal:300,cek:4,lv:3},
+ donme:{tur:'oyun',en:2,boy:2,kap:12,sure:13,fiyat:6,mal:1600,cek:24,lv:3},
+ carpisan:{tur:'oyun',en:3,boy:2,kap:10,sure:10,fiyat:8,mal:4200,cek:28,lv:4},
+ korku:{tur:'oyun',en:2,boy:2,kap:8,sure:9,fiyat:13,mal:9500,cek:34,lv:5},
+ burger:{tur:'yemek',en:2,boy:1,kap:3,sure:3,fiyat:9,mal:3800,cek:6,lv:5},
+ salincak:{tur:'oyun',en:2,boy:2,kap:14,sure:10,fiyat:15,mal:19000,cek:42,lv:6},
+ kule:{tur:'oyun',en:2,boy:2,kap:12,sure:9,fiyat:24,mal:42000,cek:54,lv:7},
+ hizli:{tur:'oyun',en:4,boy:2,kap:20,sure:12,fiyat:32,mal:98000,cek:85,lv:8},
+ agac:{tur:'sus',en:1,boy:1,mal:20,guz:2,lv:1},cicek:{tur:'sus',en:1,boy:1,mal:45,guz:4,lv:1},lamba:{tur:'sus',en:1,boy:1,mal:90,guz:6,lv:2},havuz:{tur:'sus',en:2,boy:2,mal:900,guz:26,lv:4}};
+const ALAN=[{x:3,y:7,X:10,Y:13},{x:2,y:5,X:11,Y:13,mal:900,lv:3},{x:1,y:3,X:12,Y:13,mal:7500,lv:5},{x:0,y:0,X:13,Y:13,mal:36000,lv:7}];
+const YOLMAL=5,ENLV=5,xpGerek=l=>Math.round(40*Math.pow(2.1,l-1));
+const GOREV=[
+ {t:'kur',k:'atli',n:1,o:40},{t:'kur',k:'misir',n:1,o:40},{t:'binen',n:25,o:80},{t:'kur',k:'cicek',n:2,o:80},{t:'kur',k:'wc',n:1,o:100},{t:'kur',k:'gemi',n:1,o:200},{t:'yuk',n:3,o:220},{t:'kur',k:'donme',n:1,o:500},{t:'alan',n:1,o:400},{t:'binen',n:500,o:900},{t:'kur',k:'carpisan',n:1,o:1200},{t:'yildiz',n:4,o:1500},{t:'kur',k:'korku',n:1,o:2500},{t:'kur',k:'salincak',n:1,o:5000},{t:'alan',n:3,o:8000},{t:'kur',k:'kule',n:1,o:9000},{t:'kur',k:'hizli',n:1,o:30000}];
+const yeni=()=>{const S={para:260,lv:1,xp:0,alan:0,mem:65,bina:[],yol:{},no:0,binen:0,gorev:0,gec:0,t:0,yuk:0,m:[],sira:0,top:0};for(let y=9;y<=13;y++)S.yol[7+','+y]=1;for(let x=4;x<=10;x++)S.yol[x+',9']=1;return kur(S)};
+/* kayıttan sonra: ızgara ve uzaklıklar yeniden hesaplanır, ziyaretçiler baştan gelir */
+function kur(S){S.m=S.m||[];S.sira=0;hesap(S);return S}
+const yolMu=(S,x,y)=>!!S.yol[x+','+y];
+const YON=[[1,0],[-1,0],[0,1],[0,-1]];
+function uzaklik(S,bas){const d={},q=[];for(const[x,y]of bas){d[x+','+y]=0;q.push([x,y])}for(let i=0;i<q.length;i++){const[x,y]=q[i],u=d[x+','+y];for(const[a,b]of YON){const k=(x+a)+','+(y+b);if(S.yol[k]&&d[k]==null){d[k]=u+1;q.push([x+a,y+b])}}}return d}
+const cevre=(b,t=TIP[b.k])=>{const L=[];for(let i=0;i<t.en;i++)L.push([b.x+i,b.y-1],[b.x+i,b.y+t.boy]);for(let j=0;j<t.boy;j++)L.push([b.x-1,b.y+j],[b.x+t.en,b.y+j]);return L};
+function hesap(S){const g=S.g={};for(const b of S.bina){const t=TIP[b.k];for(let i=0;i<t.en;i++)for(let j=0;j<t.boy;j++)g[(b.x+i)+','+(b.y+j)]=b}
+ S.kd=uzaklik(S,[[KAPI.x,KAPI.y]]);S.guz=0;S.cek=0;for(const b of S.bina){const t=TIP[b.k];if(t.guz){S.guz+=t.guz;continue}
+  const y=cevre(b).filter(([x,y])=>S.kd[x+','+y]!=null).sort((p,q)=>q[0]+q[1]-p[0]-p[1])[0];b.gir=y||null;b.d=y?uzaklik(S,[y]):null;b.q=b.q||[];b.ic=b.ic||[];b.sr=b.sr||0;b.can=b.can==null?1:b.can;if(b.gir)S.cek+=t.cek*(1+.18*(b.lv-1))}}
+const icinde=(S,x,y)=>{const a=ALAN[S.alan];return x>=a.x&&x<=a.X&&y>=a.y&&y<=a.Y};
+/* koyulabilir mi: '' ya da neden */
+function engel(S,k,x,y,haric){const t=TIP[k];for(let i=0;i<t.en;i++)for(let j=0;j<t.boy;j++){const X=x+i,Y=y+j,b=S.g[X+','+Y];if(!icinde(S,X,Y))return'disari';if(yolMu(S,X,Y)||b&&b!==haric)return'dolu'}if(t.tur!='sus'&&!cevre({x,y},t).some(([X,Y])=>S.kd[X+','+Y]!=null))return'yolsuz';return''}
+const adet=(S,k)=>S.bina.filter(b=>b.k==k).length;
+const bedel=(S,k)=>{const t=TIP[k];return Math.round(t.mal*Math.pow(t.tur=='oyun'?1.7:t.tur=='sus'?1.06:1.45,adet(S,k))/(t.mal>400?10:1))*(t.mal>400?10:1)};
+const yukBedel=b=>{const t=TIP[b.k];return t.tur=='sus'||b.lv>=ENLV?0:Math.round(t.mal*.55*Math.pow(1.85,b.lv-1)/5)*5};
+const ucret=(S,b)=>TIP[b.k].fiyat*(1+.32*(b.lv-1))*(.75+S.mem/200)*(1+Math.min(.25,S.guz/600));
+const kapa=b=>Math.round(TIP[b.k].kap*(1+.15*(b.lv-1)));
+function koy(S,k,x,y){const m=bedel(S,k);if(S.lv<TIP[k].lv||S.para<m||engel(S,k,x,y))return null;S.para-=m;const b={id:++S.no,k,x,y,lv:1,can:1,od:m};S.bina.push(b);hesap(S);return b}
+function sil(S,b){for(const m of S.m)if(m.h==b){m.h=null;m.hal='dusun';m.gor=0}S.bina=S.bina.filter(c=>c!==b);S.para+=Math.round((b.od||0)*.5);hesap(S)}
+function tasi(S,b,x,y){if(engel(S,b.k,x,y,b))return false;for(const m of S.m)if(m.h==b){m.h=null;m.hal='dusun';m.gor=0}b.q=[];b.ic=[];b.sr=0;b.x=x;b.y=y;hesap(S);return true}
+function yukselt(S,b){const m=yukBedel(b);if(!m||S.para<m)return false;S.para-=m;b.od=(b.od||0)+m;b.lv++;S.yuk++;hesap(S);return true}
+function yolKoy(S,x,y){const k=x+','+y;if(!icinde(S,x,y)||S.g[k]||S.yol[k]||S.para<YOLMAL)return false;S.para-=YOLMAL;S.yol[k]=1;hesap(S);return true}
+function yolSil(S,x,y){const k=x+','+y;if(!S.yol[k]||x==KAPI.x&&y==KAPI.y)return false;delete S.yol[k];hesap(S);for(const m of S.m)if(S.kd[Math.round(m.x)+','+Math.round(m.y)]==null&&m.hal!='bin'){m.x=KAPI.x;m.y=KAPI.y;m.hal='dusun';if(m.h){m.h.q=m.h.q.filter(q=>q!==m);m.h=null}}return true}
+function buyut(S){const a=ALAN[S.alan+1];if(!a||S.lv<a.lv||S.para<a.mal)return false;S.para-=a.mal;S.alan++;hesap(S);return true}
+const tamir=b=>{b.boz=0;b.can=1};
+/* görev */
+const sayac=(S,g)=>g.t=='kur'?adet(S,g.k):g.t=='binen'?S.binen:g.t=='yuk'?S.yuk:g.t=='alan'?S.alan:yildiz(S);
+const yildiz=S=>Math.max(1,Math.min(5,Math.round(S.mem/20*2)/2));
+const gorevBitti=S=>{const g=GOREV[S.gorev];return!!g&&sayac(S,g)>=g.n};
+const gorevAl=S=>{if(!gorevBitti(S))return 0;const o=GOREV[S.gorev++].o;S.para+=o;return o};
+function xpVer(S,n,ol){S.xp+=n;while(S.xp>=xpGerek(S.lv)&&S.lv<20){S.xp-=xpGerek(S.lv);S.lv++;ol('seviye',S.lv)}}
+const enCok=S=>Math.min(70,Math.round(6+S.cek*.42));
+function sec(S,m){ /* bir sonraki hedef */
+ let en=null,to=0;const L=[];for(const b of S.bina){const t=TIP[b.k];if(!b.gir||b.boz||t.tur=='sus')continue;const u=b.d[Math.round(m.x)+','+Math.round(m.y)];if(u==null)continue;let w=0;
+  if(t.tur=='wc')w=m.cis>70?400:0;else if(t.tur=='yemek')w=m.ac>60&&m.para>=1?120+t.cek*8:0;else w=m.gez>0?t.cek*(m.bin[b.id]?.3:1)*(1+.12*(b.lv-1)):0;
+  w/=1+Math.max(0,b.q.length-kapa(b)*.6)/kapa(b)*2.2;w/=1+u*.05;if(b.q.length>kapa(b)*2+3)w=0;if(w>0){L.push([b,w]);to+=w}}
+ let r=S.rnd()*to;for(const[b,w]of L){r-=w;if(r<=0)return b}return L.length?L[0][0]:null}
+function yuru(S,m,h,d){ /* uzaklık haritasında bir adım; vardıysa true */
+ let k=h*m.hiz;while(k>0){if(m.hx==null){const x=Math.round(m.x),y=Math.round(m.y),u=d[x+','+y];if(u==null||u==0)return true;const L=YON.filter(([a,b])=>d[(x+a)+','+(y+b)]==u-1);const[a,b]=L[S.rnd()*L.length|0];m.hx=x+a;m.hy=y+b;m.yx=a;m.yy=b}
+  const dx=m.hx-m.x,dy=m.hy-m.y,u=Math.hypot(dx,dy);if(u<=k){m.x=m.hx;m.y=m.hy;m.hx=null;k-=u}else{m.x+=dx/u*k;m.y+=dy/u*k;k=0}}return false}
+function git(m){m.hal='git';m.h=null;m.hx=null}
+function adim(S,h,ol=()=>{}){S.rnd=S.rnd||Math.random;S.t+=h;S.sira-=h;
+ if(S.sira<=0&&S.m.length<enCok(S)&&S.cek>0){S.sira=(1.1+2.6*S.rnd())*Math.max(.32,1.5-S.mem/70)*(S.cek>60?.7:1);S.m.push({id:++S.no,x:KAPI.x,y:KAPI.y+1.2,hal:'gir',hiz:1.05+S.rnd()*.5,ac:S.rnd()*45,cis:S.rnd()*35,gez:3+(S.rnd()*4|0),para:1,mut:58+Math.min(14,S.guz*.12),bin:{},r:S.rnd()*24|0,dx:(S.rnd()-.5)*.5,dy:(S.rnd()-.5)*.5,bek:0,yok:0})}
+ for(const m of S.m){m.ac+=h*.85;m.cis+=h*.62;
+  if(m.hal=='gir'){m.y-=h*m.hiz;m.yx=0;m.yy=-1;if(m.y<=KAPI.y){m.y=KAPI.y;m.hal='dusun'}}
+  else if(m.hal=='dusun'){const b=sec(S,m);if(m.gez<=0&&m.cis<70&&m.ac<75||m.mut<18){git(m)}else if(b){m.h=b;m.hal='yol';m.hx=null}else{m.yok++;m.mut-=7;ol('dert',m,m.cis>70?'cis':m.ac>60?'ac':'sik');if(m.yok>1)git(m);else{m.hal='bak';m.bek=2.2;if(m.gez>0&&!S.bina.some(b=>TIP[b.k].tur=='oyun'&&b.gir))m.gez=0}}}
+  else if(m.hal=='bak'){m.bek-=h;if(m.bek<=0)m.hal='dusun'}
+  else if(m.hal=='yol'){const b=m.h;if(!b||!b.d||b.boz){m.hal='dusun';continue}if(yuru(S,m,h,b.d)){m.hal='kuyruk';m.bek=0;b.q.push(m)}}
+  else if(m.hal=='kuyruk'){m.bek+=h;if(m.bek>13)m.mut-=h*1.5;if(!m.h||m.h.boz||m.bek>40){if(m.h)m.h.q=m.h.q.filter(q=>q!==m);if(m.bek>40){m.mut-=8;ol('dert',m,'kuyruk')}m.h=null;m.hal='dusun'}}
+  else if(m.hal=='git'){if(yuru(S,m,h,S.kd)){m.hal='cik'}}
+  else if(m.hal=='cik'){m.y+=h*m.hiz;m.yx=0;m.yy=1;if(m.y>KAPI.y+1.6){m.son=1;S.mem+=(Math.max(0,Math.min(100,m.mut))-S.mem)*.05}}}
+ if(S.m.some(m=>m.son))S.m=S.m.filter(m=>!m.son);
+ for(const b of S.bina){const t=TIP[b.k];if(t.tur=='sus'||b.boz||!b.gir)continue;
+  if(b.ic.length){b.sr-=h;if(b.sr<=0){const u=ucret(S,b),kz=u*b.ic.length;S.para+=kz;S.top+=kz;b.kz=(b.kz||0)+kz;for(const m of b.ic){m.hal='dusun';m.yok=0;m.x=b.gir[0];m.y=b.gir[1];m.hx=null;m.h=null;if(t.tur=='wc'){m.cis=0;m.mut+=3}else if(t.tur=='yemek'){m.ac=0;m.mut+=5;m.cis+=14}else{m.gez--;m.mut+=m.bin[b.id]?3:5+t.cek*.12;m.bin[b.id]=1;S.binen++}m.mut=Math.min(100,m.mut)}xpVer(S,b.ic.length*(t.tur=='oyun'?1+Math.sqrt(t.cek/10):.5),ol);if(kz>0)ol('para',b,kz);b.ic=[];b.bk=0;
+    if(t.tur=='oyun'){b.can-=(.016+.010*S.rnd())*(S.lv<2?0:1);if(b.can<=0){b.boz=1;for(const m of b.q){m.h=null;m.hal='dusun';m.mut-=5}b.q=[];ol('bozul',b)}}}}
+  else if(b.q.length){b.bk=(b.bk||0)+h;const k=kapa(b);if(b.q.length>=k||b.bk>(t.tur=='oyun'?3.2:.1)){b.ic=b.q.splice(0,k);for(const m of b.ic){m.hal='bin'}b.sr=t.sure*(1-.05*(b.lv-1));ol('basla',b)}}}}
+/* kapalıyken kazanç: son ortalama gelirin bir kısmı, en çok 2 saat */
+const hiz=S=>{let u=0;for(const b of S.bina){const t=TIP[b.k];if(t.fiyat&&b.gir&&!b.boz)u+=ucret(S,b)*kapa(b)/(t.sure+5)}return Math.min(u,enCok(S)*.09*Math.max(1,u/Math.max(1,S.bina.length)*.35))};
+const uzakta=(S,sn)=>sn<120?0:Math.round(hiz(S)*Math.min(7200,sn)*.12);
+/* kayda yazılacak sade hâl */
+const paket=S=>({para:Math.round(S.para),lv:S.lv,xp:S.xp,alan:S.alan,mem:S.mem,yol:S.yol,no:S.no,binen:S.binen,gorev:S.gorev,yuk:S.yuk,t:S.t,top:S.top,bina:S.bina.map(({id,k,x,y,lv,can,od,boz})=>({id,k,x,y,lv,can,od,boz}))});
+return{N,KAPI,TIP,ALAN,YOLMAL,ENLV,GOREV,xpGerek,yeni,kur,hesap,engel,icinde,yolMu,cevre,adet,bedel,yukBedel,ucret,kapa,koy,sil,tasi,yukselt,yolKoy,yolSil,buyut,tamir,sayac,yildiz,gorevBitti,gorevAl,enCok,adim,hiz,uzakta,paket}})();
+if(typeof module!='undefined')module.exports=Mantik;
