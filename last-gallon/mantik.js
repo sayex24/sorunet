@@ -3,6 +3,7 @@
 const Mantik=(()=>{
 const G=720,ADIM=20,METRE=38,T=Math.PI*2;
 const CARP=1.6; /* zombiye çarpınca yavaşlama: büyüdükçe daha çok */
+const VARIL=.7; /* varilden gelen benzin, saniye */
 const YOLPARA=.38; /* metre başına */
 const rastgele=s=>()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 /* w: ağırlık, h: boy, hp, hiz, para */
@@ -101,6 +102,8 @@ function oldur(S,z,ol,vx,vy,nasil){if(z.oldu)return;z.oldu=1;const p=TUR[z.t].pa
  if(z.t=='bidon'){const e=Math.min(.9,S.depo-S.yakit);if(!S.bitti){S.yakit+=e;ol('benzin',z)}}
  if(z.t=='buz'){if(nasil=='ez')S.kaygan=Math.max(S.kaygan,.7);ol('buz',z)}
  if(z.t=='bomba'&&nasil=='ez'){S.vx*=.72;S.vy-=60}
+ /* yoldaki varile çarpınca içindeki benzinin birazı depoya girer */
+ if(z.t=='varil'&&nasil=='ez'&&!z.atik&&!S.bitti&&S.yakit<S.depo){S.yakit=Math.min(S.depo,S.yakit+VARIL);ol('benzin',z)}
  if(z.t=='varil'||z.t=='bomba'){ol('patla',z.x,z.y-22);for(const q of S.z)if(!q.oldu&&Math.hypot(q.x-z.x,q.y-z.y)<185){const d=(q.x-z.x)||1;q.hp-=q.t=='patron'?1.5:4;if(q.hp<=0)oldur(S,q,ol,Math.sign(d)*420,-420,'patla')}
   const dx=S.x-z.x,dy=S.y-z.y,d=Math.hypot(dx,dy)||1;if(z.atik){if(d<190){S.vx=S.vx*.6-50;S.vy-=110}}else if(d<210){S.vy-=150;S.vx+=70;S.w-=.2}}}
 /* patron: önünü keser, varil fırlatır; her hızlı çarpış canını götürür ve seni geri iter */
