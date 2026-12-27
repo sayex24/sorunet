@@ -11,11 +11,11 @@ const BOLUM=[{ad:'desert',uz:520,tohum:11,zor:1,arac:0},{ad:'city',uz:540,tohum:
 /* araçlar: gövde köşeleri, tekerlek yerleri, güçlendirme değerleri (0-3) ve fiyatları */
 const ARAC=[
  {ad:'sedan',I:3300,r:[21,22,23,25],tek:[[-54,14],[56,14]],kose:[[-88,-6],[-82,18],[86,18],[90,-4],[44,-14],[20,-42],[-38,-42],[-66,-14]],on:90,arka:-88,ust:-42,
-  motor:[400,520,660,830],hiz:[430,520,620,740],tut:[.75,1,1.3,1.6],depo:[7,10.5,15,21],bicak:[.72,.6,.48,.38],mermi:[0,14,28,50],roket:[0,1.1,2,3.2],
+  motor:[400,520,660,830],hiz:[430,520,620,740],tut:[.75,1,1.3,1.6],depo:[7,10.5,15,21],bicak:[1,.84,.68,.55],mermi:[0,14,28,50],roket:[0,1.1,2,3.2],
   fiyat:{motor:[90,320,800],tek:[70,240,600],depo:[80,280,750],bicak:[110,350,850],silah:[160,420,900],roket:[200,480,1000]}},
  {ad:'van',I:4600,r:[25,26,28,30],tek:[[-62,20],[62,20]],kose:[[-98,-8],[-96,24],[94,24],[98,2],[80,-16],[58,-56],[-92,-58]],on:98,arka:-98,ust:-58,
-  motor:[430,560,710,900],hiz:[450,550,660,790],tut:[.85,1.1,1.4,1.7],depo:[9.5,15,22,31],bicak:[.66,.55,.44,.34],mermi:[0,20,40,75],roket:[0,1.4,2.5,4],
-  fiyat:{motor:[210,640,1480],tek:[160,480,1110],depo:[180,600,1400],bicak:[240,700,1580],silah:[300,800,1680],roket:[360,880,1860]}}];
+  motor:[460,600,750,920],hiz:[450,550,660,790],tut:[.85,1.1,1.4,1.7],depo:[10.5,16.5,24,33],bicak:[.92,.78,.64,.5],mermi:[0,20,40,75],roket:[0,1.4,2.5,4],
+  fiyat:{motor:[180,540,1260],tek:[140,410,940],depo:[150,510,1190],bicak:[200,600,1340],silah:[260,680,1430],roket:[310,750,1580]}}];
 const PARCA=['motor','tek','depo','bicak','silah','roket'];
 const SEV0=()=>({motor:0,tek:0,depo:0,bicak:0,silah:0,roket:0});
 /* ---- yol: düzlük, tepe, rampa, kasis parçaları art arda dizilir ---- */
@@ -23,10 +23,10 @@ function yol(b){const B=BOLUM[b],rnd=rastgele(B.tohum),N=Math.ceil((B.uz*METRE+3
  const koy=v=>{if(i<N)y[i++]=v};for(;i<45;)koy(0);
  const son=B.uz*METRE/ADIM;let n=0;
  while(i<son-20){const p=i/son,z=B.zor*(.35+p*.9),t=n++%5,bas=i;
-  if(t==0||t==3){const L=34+rnd()*22|0;for(let k=0;k<L;k++)koy(Y+Math.sin(k*.5)*2.2*Math.min(1,k/8,(L-k)/8));yer.push({t:'duz',a:bas,b:i,p})}
-  else if(t==1){const L=30+rnd()*16|0,h=(70+rnd()*70)*Math.min(1.2,z);for(let k=0;k<L;k++)koy(Y-h*(1-Math.cos(k/L*T))/2);yer.push({t:'tepe',a:bas,b:i,p})}
+  if(t==0||t==3){const L=34+rnd()*22|0,f1=rnd()*T,f2=rnd()*T;for(let k=0;k<L;k++)koy(Y+(Math.sin(k*.52+f1)*4+Math.sin(k*.23+f2)*8)*Math.min(1,.65+z*.3)*Math.min(1,k/8,(L-k)/8));yer.push({t:'duz',a:bas,b:i,p})}
+  else if(t==1){const L=30+rnd()*16|0,h=(70+rnd()*70)*Math.min(1.2,z);for(let k=0;k<L;k++)koy(Y-h*(1-Math.cos(k/L*T))/2-Math.sin(k*.6)*4.5*Math.min(1,k/6,(L-k)/6));yer.push({t:'tepe',a:bas,b:i,p})}
   else if(t==2){const u=13+rnd()*4|0,h=(46+rnd()*28)*Math.min(1.35,.8+z*.4),d=5;for(let k=0;k<u;k++)koy(Y-h*Math.pow(k/u,1.7));for(let k=0;k<d;k++){const q=k/d;koy(Y-h*(1-q)*(1-q))}const L=22;for(let k=0;k<L;k++)koy(Y);yer.push({t:'rampa',a:bas,b:i,p})}
-  else{const L=40,h=(9+rnd()*7)*Math.min(1.5,z+.3);for(let k=0;k<L;k++)koy(Y-Math.max(0,Math.sin(k/L*T*4))*h*1.5);const yeni=Y+(rnd()-.5)*150*Math.min(1.25,z),M=24;for(let k=0;k<M;k++)koy(Y+(yeni-Y)*(1-Math.cos(k/M*Math.PI))/2);Y=yeni;yer.push({t:'kasis',a:bas,b:i,p})}}
+  else{const L=40,h=(13+rnd()*9)*Math.min(1.5,z+.3);for(let k=0;k<L;k++)koy(Y-Math.max(0,Math.sin(k/L*T*4))*h*1.5);const yeni=Y+(rnd()-.5)*150*Math.min(1.25,z),M=24;for(let k=0;k<M;k++)koy(Y+(yeni-Y)*(1-Math.cos(k/M*Math.PI))/2);Y=yeni;yer.push({t:'kasis',a:bas,b:i,p})}}
  while(i<N)koy(Y);
  for(let k=2;k<N-2;k++)y[k]=(y[k-1]+2*y[k]+y[k+1])/4;
  return{y,N,yer,uz:B.uz*METRE}}
@@ -49,12 +49,14 @@ function basla(b,sev,gun){const A=ARAC[BOLUM[b].arac],Y=yol(b),r=A.r[sev.tek];
  S.y=yuk(Y,0)-r-14-A.tek[0][1]+4;return S}
 const E=26,K=36,IW=15;
 function adim(S,h,ol=()=>{}){const A=S.A,Y=S.Y,sv=S.sev;S.t+=h;
+ /* yola göre yatıklık: eksi değer burun havada demek */
+ const ey=Math.atan(egim(Y,S.x)),yat=Math.atan2(Math.sin(S.a-ey),Math.cos(S.a-ey)),sah=yat<-.3?Math.max(.25,1+(yat+.3)*1.5):1;
  const gaz=S.gaz&&S.yakit>0,c=Math.cos(S.a),s=Math.sin(S.a),r=S.r;let yerde=0;
  if(gaz)S.yakit=Math.max(0,S.yakit-h);S.vy+=G*h;S.vx*=1-.05*h;
  for(const q of S.tek){const ax=c*q.lx-s*q.ly,ay=s*q.lx+c*q.ly,wx=S.x+ax-s*E,wy=S.y+ay+c*E,e=egim(Y,wx),n=Math.hypot(1,e),nx=e/n,ny=-1/n,pen=r-(yuk(Y,wx)-wy)/n;
   q.yer=0;let k=0;
   /* motor ve fren tekerleği döndürür */
-  const mx=A.hiz[sv.motor]/r;if(gaz&&q.om<mx){const t=A.motor[sv.motor]*.5*r*(1-.55*Math.max(0,q.om/mx));q.om+=t/IW*h;if(pen>0)S.w-=t*.22/A.I*h}
+  const mx=A.hiz[sv.motor]/r;if(gaz&&q.om<mx){const t=A.motor[sv.motor]*.5*r*(1-.55*Math.max(0,q.om/mx))*sah;q.om+=t/IW*h;if(pen>0)S.w-=t*.22/A.I*h}
   if(S.fren){if(q.om>2)q.om=Math.max(0,q.om-190*h);else if(q.om>-9)q.om-=30*h}else if(!gaz)q.om*=1-.5*h;
   if(pen>0){const d=Math.max(.4,s*nx-c*ny);k=Math.min(E+10,pen/d);const px=wx-S.x-nx*(r-pen),py=wy-S.y-ny*(r-pen),vx=S.vx-S.w*py,vy=S.vy+S.w*px,vn=-(vx*nx+vy*ny);
    let N=Math.max(0,K*k+5.4*vn+(k>E?K*9*(k-E):0));N=Math.min(N,9000);S.vx+=N*nx*h;S.vy+=N*ny*h;S.w+=(px*ny-py*nx)*N/A.I*h;
@@ -66,13 +68,15 @@ function adim(S,h,ol=()=>{}){const A=S.A,Y=S.Y,sv=S.sev;S.t+=h;
   if(vn<0){const kn=px*ny-py*nx,J=-1.12*vn/(1+kn*kn/A.I);S.vx+=J*nx;S.vy+=J*ny;S.w+=kn*J/A.I;const tx=1/n,ty=e/n,vt=vx*tx+vy*ty,kt=px*ty-py*tx,F=Math.max(-.3*J,Math.min(.3*J,-vt/(1+kt*kt/A.I)));S.vx+=F*tx;S.vy+=F*ty;S.w+=kt*F/A.I;if(vn<-160)ol('govde',-vn,X,yuk(Y,X))}
   S.x-=nx*g*.25;S.y-=ny*g*.25}
  S.yerde=yerde;S.surt=surt;
- if(!yerde&&!surt){S.hava+=h;S.don+=S.w*h;if(gaz)S.w-=6.5*h;if(S.fren)S.w+=6.5*h;S.w=Math.max(-4.6,Math.min(4.6,S.w*(1-.5*h)))}
+ /* şahlanınca ya da kuyruğunun üstünde kalınca kendini toparlar */
+ if((yerde||surt)&&Math.abs(yat)>.3&&Math.abs(yat)<1.75)S.w-=Math.sign(yat)*Math.min(1,(Math.abs(yat)-.3)*2)*(surt?9:5)*h;
+ if(!yerde&&!surt){S.hava+=h;S.don+=S.w*h;if(gaz)S.w-=6.5*h;if(S.fren)S.w+=6.5*h;S.w=Math.max(-4.6,Math.min(4.6,S.w*(1-(gaz||S.fren?.5:1.6)*h)))}
  else{if(yerde&&S.hava>.25){const t=Math.round(Math.abs(S.don)/T);if(t){S.takla+=t;const p=25*t;S.para+=p;ol('takla',t,p)}else if(S.hava>.9){const p=Math.round(S.hava*8);S.para+=p;ol('hava',S.hava,p)}}if(yerde||S.hava>.1){S.hava=0;S.don=0}}
  S.nit=0;if(S.nitro&&S.roket>0){S.roket=Math.max(0,S.roket-h);S.vx+=c*640*h;S.vy+=s*640*h;S.nit=1}
  S.x+=S.vx*h;S.y+=S.vy*h;S.a+=S.w*h;
  varliklar(S,h,ol,c,s);
  /* bitiş */
- if(!S.bitti){if(S.x>=Y.uz)S.bitti='vardi';else{const v=Math.hypot(S.vx,S.vy),ters=Math.cos(S.a)<.2&&surt;if(v<26&&S.t>1.5&&(S.yakit<=0||ters||S.gaz))S.dur+=h;else S.dur=Math.max(0,S.dur-h*3);if(S.dur>(S.yakit<=0?.8:2.4))S.bitti=S.yakit<=0?'yakit':ters?'ters':'sikis'}}}
+ if(!S.bitti){if(S.x>=Y.uz)S.bitti='vardi';else{const v=Math.hypot(S.vx,S.vy),ters=Math.abs(yat)>1&&(surt||yerde);if(v<26&&S.t>1.5&&(S.yakit<=0||ters||S.gaz))S.dur+=h;else S.dur=Math.max(0,S.dur-h*3);if(S.dur>(S.yakit<=0?.8:2.4))S.bitti=S.yakit<=0?'yakit':ters?'ters':'sikis'}}}
 function oldur(S,z,ol,vx,vy,nasil){if(z.oldu)return;z.oldu=1;const p=TUR[z.t].para;S.para+=p;if(!TUR[z.t].esya)S.olen++;ol('oldu',z,vx,vy,nasil,p);
  if(z.t=='varil'){ol('patla',z.x,z.y-22);for(const q of S.z)if(!q.oldu&&Math.hypot(q.x-z.x,q.y-z.y)<185){const d=(q.x-z.x)||1;q.hp-=4;if(q.hp<=0)oldur(S,q,ol,Math.sign(d)*420,-420,'patla')}
   const dx=S.x-z.x,dy=S.y-z.y,d=Math.hypot(dx,dy)||1;if(d<210){S.vy-=150;S.vx+=70;S.w-=.2}}}
