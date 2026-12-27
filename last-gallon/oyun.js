@@ -29,7 +29,7 @@ function olay(ad,a,b,c,d,p){
  if(ad=='oldu'){const z=a,k=M.TUR[z.t],X=z.x,Y=z.y-z.h*.5;if(z.t=='kasa'){Ses.cal('kir');for(let i=0;i<5;i++)uc(C.parcaR('tahta',0),X+rn(-16,16),Y+rn(-16,16),b*.6+rn(-90,130),c*.7+rn(-190,40),{yer:1});}
   else if(z.t!='varil'){Ses.cal('ez',z.t=='dev');Ses.titre(z.t=='dev'?30:9);const s=z.t=='dev'?1.4:1;uc(C.parcaR('kafa',z.ren),X,Y-16*s,b*.8+rn(-60,120),c*1.3+rn(-190,-30),{s});uc(C.parcaR('govde',z.ren),X,Y,b*.7+rn(-60,60),c+rn(-90,40),{s});for(let i=0;i<2;i++){uc(C.parcaR('kol',z.ren),X,Y-8,b*.7+rn(-140,160),c+rn(-190,60),{s});if(z.t!='surun')uc(C.parcaR('bacak',z.ren),X,Y+14,b*.6+rn(-90,130),c*.6+rn(-140,40),{s})}
    for(let i=0;i<(z.t=='dev'?20:11);i++)nok(X,Y,b*.6+rn(-190,190),c*.6+rn(-230,90),i%3?'#6fc62e':'#b4f25a',rn(2.5,6.5),rn(.4,.8));leke.push({x:X+rn(-10,40),i:Math.random()*3|0,s:rn(.8,1.4)*s});if(leke.length>60)leke.shift();if(d=='ez'&&hal=='surus')bulas(z);if(z.t=='dev'&&!sakin){sars=Math.max(sars,9);yavas=.05}else if(!sakin)sars=Math.max(sars,3)}
-  if(p>=9)yazi.push({x:X,y:Y-40,m:'+$'+p,t:.8,k:p>20?32:22})}
+  if(p>=6)yazi.push({x:X,y:Y-40,m:'+$'+p,t:.8,k:p>12?32:22})}
  else if(ad=='patla'){Ses.cal('pat');Ses.titre([40,20,60]);patlak.push({x:a,y:b,t:0});if(!sakin){sars=18;yavas=.06}for(let i=0;i<16;i++)nok(a,b,rn(-420,420),rn(-520,60),['#ffe14a','#ff8a1f','#4a3340'][i%3],rn(3,7),rn(.5,.9));for(let i=0;i<3;i++)uc(C.parcaR('sac',0),a,b,rn(-300,300),rn(-520,-200))}
  else if(ad=='ates'){Ses.cal('ates');ates=.05;R.hx=a.x;R.hy=a.y-a.h*.6;nok(a.x,a.y-a.h*.6,rn(20,120),rn(-90,20),'#b4f25a',4,.3)}
  else if(ad=='in'){Ses.cal('in',a);if(a>430){if(!sakin)sars=Math.max(sars,a/90);Ses.titre(14);for(const q of S.tek)for(let i=0;i<4;i++)toz(q.x,q.y+S.r)}}

@@ -2,19 +2,19 @@
    Birim: 38 = 1 metre. y aşağı doğru büyür. Yol x'e bağlı bir yükseklik dizisidir. */
 const Mantik=(()=>{
 const G=720,ADIM=20,METRE=38,T=Math.PI*2;
-const YOLPARA=.55; /* metre başına */
+const YOLPARA=.38; /* metre başına */
 const rastgele=s=>()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 /* w: ağırlık, h: boy, hp, hiz, para */
-const TUR={yuru:{w:.10,h:66,hp:1,hiz:22,para:6},kos:{w:.09,h:64,hp:1,hiz:95,para:9},surun:{w:.07,h:24,hp:1,hiz:16,para:5},dev:{w:.42,h:92,hp:4,hiz:15,para:30},
- kasa:{w:.13,h:44,hp:3,esya:1,para:2},varil:{w:.10,h:46,hp:1,esya:1,para:4}};
+const TUR={yuru:{w:.10,h:66,hp:1,hiz:22,para:4},kos:{w:.09,h:64,hp:1,hiz:95,para:6},surun:{w:.07,h:24,hp:1,hiz:16,para:3},dev:{w:.42,h:92,hp:4,hiz:15,para:18},
+ kasa:{w:.13,h:44,hp:3,esya:1,para:1},varil:{w:.10,h:46,hp:1,esya:1,para:3}};
 const BOLUM=[{ad:'desert',uz:520,tohum:11,zor:1,arac:0},{ad:'city',uz:540,tohum:29,zor:1.5,arac:1}];
 /* araçlar: gövde köşeleri, tekerlek yerleri, güçlendirme değerleri (0-3) ve fiyatları */
 const ARAC=[
  {ad:'sedan',I:3300,r:[21,22,23,25],tek:[[-54,14],[56,14]],kose:[[-88,-6],[-82,18],[86,18],[90,-4],[44,-14],[20,-42],[-38,-42],[-66,-14]],on:90,arka:-88,ust:-42,
-  motor:[400,520,660,830],hiz:[430,520,620,740],tut:[.75,1,1.3,1.6],depo:[7,10.5,15,21],bicak:[1,.62,.36,.18],mermi:[0,14,28,50],roket:[0,1.1,2,3.2],
+  motor:[400,520,660,830],hiz:[430,520,620,740],tut:[.75,1,1.3,1.6],depo:[7,10.5,15,21],bicak:[.72,.6,.48,.38],mermi:[0,14,28,50],roket:[0,1.1,2,3.2],
   fiyat:{motor:[90,320,800],tek:[70,240,600],depo:[80,280,750],bicak:[110,350,850],silah:[160,420,900],roket:[200,480,1000]}},
  {ad:'van',I:4600,r:[25,26,28,30],tek:[[-62,20],[62,20]],kose:[[-98,-8],[-96,24],[94,24],[98,2],[80,-16],[58,-56],[-92,-58]],on:98,arka:-98,ust:-58,
-  motor:[430,560,710,900],hiz:[450,550,660,790],tut:[.85,1.1,1.4,1.7],depo:[9.5,15,22,31],bicak:[.8,.48,.26,.12],mermi:[0,20,40,75],roket:[0,1.4,2.5,4],
+  motor:[430,560,710,900],hiz:[450,550,660,790],tut:[.85,1.1,1.4,1.7],depo:[9.5,15,22,31],bicak:[.66,.55,.44,.34],mermi:[0,20,40,75],roket:[0,1.4,2.5,4],
   fiyat:{motor:[140,430,990],tek:[110,320,740],depo:[120,400,930],bicak:[160,470,1050],silah:[200,530,1120],roket:[240,590,1240]}}];
 const PARCA=['motor','tek','depo','bicak','silah','roket'];
 const SEV0=()=>({motor:0,tek:0,depo:0,bicak:0,silah:0,roket:0});
@@ -67,7 +67,7 @@ function adim(S,h,ol=()=>{}){const A=S.A,Y=S.Y,sv=S.sev;S.t+=h;
   S.x-=nx*g*.25;S.y-=ny*g*.25}
  S.yerde=yerde;S.surt=surt;
  if(!yerde&&!surt){S.hava+=h;S.don+=S.w*h;if(gaz)S.w-=6.5*h;if(S.fren)S.w+=6.5*h;S.w=Math.max(-4.6,Math.min(4.6,S.w*(1-.5*h)))}
- else{if(yerde&&S.hava>.25){const t=Math.round(Math.abs(S.don)/T);if(t){S.takla+=t;const p=40*t;S.para+=p;ol('takla',t,p)}else if(S.hava>.9){const p=Math.round(S.hava*12);S.para+=p;ol('hava',S.hava,p)}}if(yerde||S.hava>.1){S.hava=0;S.don=0}}
+ else{if(yerde&&S.hava>.25){const t=Math.round(Math.abs(S.don)/T);if(t){S.takla+=t;const p=25*t;S.para+=p;ol('takla',t,p)}else if(S.hava>.9){const p=Math.round(S.hava*8);S.para+=p;ol('hava',S.hava,p)}}if(yerde||S.hava>.1){S.hava=0;S.don=0}}
  S.nit=0;if(S.nitro&&S.roket>0){S.roket=Math.max(0,S.roket-h);S.vx+=c*640*h;S.vy+=s*640*h;S.nit=1}
  S.x+=S.vx*h;S.y+=S.vy*h;S.a+=S.w*h;
  varliklar(S,h,ol,c,s);
