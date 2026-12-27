@@ -16,7 +16,7 @@ let t=DIL[P.dil],S=null,hal='ev',R={},parca=[],yazi=[],leke=[],patlak=[],iz=[],s
 const g=$('oyun'),x=g.getContext('2d');let en=0,boy=0,dpr=1,cam={x:0,y:0,s:1,ox:.3,oy:.55};
 /* ---------- ekran: telefon yetişemezse çözünürlük kendiliğinden düşer ---------- */
 const KALITE=[2,1.5,1.2,1];let kal=0,olcum=[];
-function hizBak(d){if(d>.2)return;olcum.push(d);if(olcum.length<45)return;const o=olcum.sort((a,b)=>a-b)[27];olcum=[];if(o>.0215&&kal<3){do kal++;while(kal<3&&KALITE[kal]>=(devicePixelRatio||1));boyut()}}
+function hizBak(d){if(d>.2)return;olcum.push(d);if(olcum.length<45)return;const o=olcum.sort((a,b)=>a-b)[27];olcum=[];if(o>.0215&&kal<3){do kal++;while(kal<3&&KALITE[kal]>=(devicePixelRatio||1));$('golge').hidden=kal>=2;boyut()}}
 function boyut(){dpr=Math.min(KALITE[kal],devicePixelRatio||1);g.width=en*dpr|0;g.height=boy*dpr|0}
 function olc(){const r=$('app').getBoundingClientRect();en=r.width;boy=r.height;if(!en)return;dpr=Math.min(KALITE[kal],devicePixelRatio||1);if(en*boy*dpr*dpr>1.9e6)dpr=Math.max(1,Math.sqrt(1.9e6/en/boy));g.width=en*dpr|0;g.height=boy*dpr|0;C.gok($('gok'),en*dpr|0,boy*dpr|0,P.bolum);kamera(1)}
 function hedefCam(){const yatay=en>boy,dar=boy<=620;if(hal=='garaj'){if(yatay&&dar)return{s:Math.min(en*.4/(R.n?380:330),1.1),ox:.2,oy:.62};const h=$('garaj').offsetHeight;return{s:Math.min(1.5,en/(R.n?380:310),(boy-h)/210),ox:.48,oy:(boy-h)*.66/boy}}
@@ -55,20 +55,24 @@ function ciz(){const s=cam.s*dpr,b=P.bolum,D=C.DUNYA[b],Y=S.Y,sx=sars>.4?rn(-sar
  /* süsler */const SU=C.SUS[b],a0=Math.floor(sol/330)-1;for(let i=a0;i*330<sag+150;i++){const h=((i*7919)%97+97)%97,X=i*330+h*2;if(h%5==4||X>-190&&X<230||X>Y.uz-200)continue;C.bas(x,SU[h%SU.length],X,M.yuk(Y,X)+5)}
  C.bas(x,kap,Y.uz,M.yuk(Y,Y.uz)+4);
  /* yol */const i0=Math.floor(sol/20)*20;x.beginPath();x.moveTo(i0,alt);for(let X=i0;X<=sag+20;X+=20)x.lineTo(X,M.yuk(Y,X));x.lineTo(sag+20,alt);x.closePath();const gr=x.createLinearGradient(0,cam.y,0,cam.y+420);gr.addColorStop(0,D.toprak[0]);gr.addColorStop(1,D.toprak[1]);x.fillStyle=gr;x.fill();
- x.fillStyle=D.tas;for(let i=Math.floor(sol/90);i*90<sag;i++){const h=((i*7331)%89+89)%89,X=i*90+h;x.beginPath();x.ellipse(X,M.yuk(Y,X)+38+h*2.6,9+h%13,6+h%6,h,0,TAU);x.fill()}
- x.lineJoin='round';x.lineCap='butt';const cizgi=(d,w,f)=>{x.beginPath();for(let X=i0;X<=sag+20;X+=20)x[X==i0?'moveTo':'lineTo'](X,M.yuk(Y,X)+d);x.strokeStyle=f;x.lineWidth=w;x.stroke()};cizgi(10,20,'#1d1020');cizgi(8,17,D.yol);cizgi(1.5,4,D.cizgi);
+ const sade=kal>=2;x.lineJoin='round';if(!sade)for(const[d,w,f]of[[62,26,'#ffffff0a'],[128,40,'#0000001c'],[215,30,'#ffffff08']]){x.beginPath();for(let X=i0;X<=sag+40;X+=40)x[X==i0?'moveTo':'lineTo'](X,M.yuk(Y,X)+d+Math.sin(X*.011+d)*9);x.strokeStyle=f;x.lineWidth=w;x.stroke()}
+ for(let i=Math.floor(sol/74)-1;i*74<sag;i++){const h=((i*7331)%89+89)%89,X=i*74+h;if(sade&&i&1)continue;C.bas(x,C.TAS[b][h%3],X,M.yuk(Y,X)+40+h*3.4,h*.4,.45+h%7*.09)}
+ for(let i=Math.floor(sol/760)-1;i*760<sag+200;i++){const h=((i*4271)%97+97)%97,X=i*760+h*4+240;C.bas(x,C.GOM[b][h%3],X,M.yuk(Y,X)+120+h,(h%7-3)*.07,.8)}
+ x.lineJoin='round';x.lineCap='butt';const cizgi=(d,w,f)=>{x.beginPath();for(let X=i0;X<=sag+20;X+=20)x[X==i0?'moveTo':'lineTo'](X,M.yuk(Y,X)+d);x.strokeStyle=f;x.lineWidth=w;x.stroke()};cizgi(10,20,'#1d1020');cizgi(8,17,D.yol);cizgi(1.5,4,D.cizgi);if(!sade){x.setLineDash([26,34]);cizgi(10,2.4,D.cizgi+'70');x.setLineDash([])}
+ for(let i=Math.floor(sol/118)-1;i*118<sag;i++){const h=((i*5147)%83+83)%83,X=i*118+h;if(h%4)C.bas(x,C.OT[b][h%3],X,M.yuk(Y,X)+3,Math.atan(M.egim(Y,X)),.7+h%5*.12)}
  for(const l of leke)if(l.x>sol&&l.x<sag)C.bas(x,C.leke[l.i],l.x,M.yuk(Y,l.x)+5,Math.atan(M.egim(Y,l.x)),l.s,l.s*.3);
- /* zombiler */for(let i=S.ilk;i<S.z.length;i++){const z=S.z[i];if(z.x>sag+40)break;if(z.oldu||z.x<sol-40)continue;if(M.OZEL[1][z.t]&&!P.gor[z.t]&&hal=='surus'&&z.x>S.x&&z.x<sag-30&&!(R.tan&&R.tan.b>zaman)){P.gor={...P.gor,[z.t]:1};R.tan={t:z.t,b:zaman+3.4};gos=''}if(z.tut)continue;const Yz=z.y||M.yuk(Y,z.x)-(z.kat?44:0);if(z.t=='kasa')C.bas(x,C.kasa,z.x,Yz+2,z.sik?Math.sin(zaman*40)*.04:0);else if(z.t=='varil')C.bas(x,C.varil,z.x,Yz+2);else{const h=z.t=='bidon'?100:M.TUR[z.t].hiz*(z.kiz?2:1);if(z.cig&&z.cz<1.1){z.cz+=.016;x.strokeStyle='#ffffffaa';x.lineWidth=4;for(let q=0;q<3;q++){const u=(z.cz*1.6+q/3)%1;x.globalAlpha=1-u;x.beginPath();x.arc(z.x+z.yon*8,Yz-52,14+u*75,0,TAU);x.stroke()}x.globalAlpha=1}C.bas(x,C.zombiR(z.t,z.ren,(z.ad||0)*(.6+h/70)*(z.sik?2.5:1)+z.s),z.x,Yz+3,0,z.yon,1)}}
+ /* zombiler */x.fillStyle='#1d10204d';for(let i=S.ilk;i<S.z.length;i++){const z=S.z[i];if(z.x>sag+40)break;if(z.oldu||z.tut||z.kat||z.x<sol-40)continue;x.beginPath();x.ellipse(z.x-3,M.yuk(Y,z.x)+4,z.t=='dev'?30:z.t=='kasa'?26:19,4.5,Math.atan(M.egim(Y,z.x)),0,TAU);x.fill()}
+ for(let i=S.ilk;i<S.z.length;i++){const z=S.z[i];if(z.x>sag+40)break;if(z.oldu||z.x<sol-40)continue;if(M.OZEL[1][z.t]&&!P.gor[z.t]&&hal=='surus'&&z.x>S.x&&z.x<sag-30&&!(R.tan&&R.tan.b>zaman)){P.gor={...P.gor,[z.t]:1};R.tan={t:z.t,b:zaman+3.4};gos=''}if(z.tut)continue;const Yz=z.y||M.yuk(Y,z.x)-(z.kat?44:0);if(z.t=='kasa')C.bas(x,C.kasa,z.x,Yz+2,z.sik?Math.sin(zaman*40)*.04:0);else if(z.t=='varil')C.bas(x,C.varil,z.x,Yz+2);else{const h=z.t=='bidon'?100:M.TUR[z.t].hiz*(z.kiz?2:1);if(z.cig&&z.cz<1.1){z.cz+=.016;x.strokeStyle='#ffffffaa';x.lineWidth=4;for(let q=0;q<3;q++){const u=(z.cz*1.6+q/3)%1;x.globalAlpha=1-u;x.beginPath();x.arc(z.x+z.yon*8,Yz-52,14+u*75,0,TAU);x.stroke()}x.globalAlpha=1}C.bas(x,C.zombiR(z.t,z.ren,(z.ad||0)*(.6+h/70)*(z.sik?2.5:1)+z.s),z.x,Yz+3,0,z.yon,1)}}
  for(const p of parca)if(p.yer)parcaCiz(p);
  /* araç */const c=Math.cos(S.a),q=Math.sin(S.a);
  if(S.nit){const kk=P.sev.roket>2?2:1,l=S.A.arka-22-P.sev.roket*7;for(let i=0;i<kk;i++){const ly=(R.n?1:3)-i*17;C.bas(x,C.alev[zaman*30&1],S.x+c*l-q*ly,S.y+q*l+c*ly,S.a,rn(.9,1.15))}}
  x.fillStyle='#1d102055';const gy=M.yuk(Y,S.x);x.beginPath();x.ellipse(S.x,gy+4,Math.max(30,92-(gy-S.y)*.18),6,Math.atan(M.egim(Y,S.x)),0,TAU);x.fill();
  if(R.s){const lx=R.n?0:4,ly=S.A.ust-14,X=S.x+c*lx-q*ly,Y2=S.y+q*lx+c*ly;const h=S.mermi>0&&S.hedef&&hal=='surus'?Math.atan2(S.hedef.y-S.hedef.h*.6-Y2,S.hedef.x-X):S.a-.05;nisanA+=(h-nisanA)*.3;C.bas(x,R.s,X,Y2,nisanA);if(ates>0){const u=38+P.sev.silah*4,U=X+Math.cos(nisanA)*u,V=Y2+Math.sin(nisanA)*u;x.strokeStyle='#fff6b0';x.lineWidth=2.5;x.beginPath();x.moveTo(U,V);x.lineTo(R.hx,R.hy);x.stroke();x.fillStyle='#ffe14a';x.beginPath();x.arc(U,V,8,0,TAU);x.fill()}}
- C.bas(x,R.a,S.x,S.y,S.a);for(const w of S.tek)C.bas(x,R.t,w.x,w.y,w.rot);
+ if(b&&!sade)C.bas(x,C.FAR,S.x+c*98+q*0,S.y+q*98-c*1,S.a+.05);C.bas(x,R.a,S.x,S.y,S.a);for(const w of S.tek)C.bas(x,R.t,w.x,w.y,w.rot);
  if(S.asili)for(const z of S.z)if(z.tut&&!z.oldu)C.bas(x,C.zombiR('zipla',z.ren,zaman*3+z.s),z.x,z.y+6,S.a+Math.sin(zaman*14+z.s*9)*.1,-1,1);
  for(const p of parca)if(!p.yer)parcaCiz(p);
  for(const p of iz){const u=p.t/p.T;x.globalAlpha=p.buyu?u*.55:Math.min(1,u*2);x.fillStyle=p.f;x.beginPath();x.arc(p.x,p.y,p.buyu?p.b*(1.9-u):p.b*(.4+.6*u),0,TAU);x.fill()}x.globalAlpha=1;
- for(const p of patlak)C.bas(x,C.patlama[Math.min(5,p.t/.075|0)],p.x,p.y-20,p.x%6);
+ for(const p of patlak){if(sade)break;x.globalAlpha=Math.max(0,1-p.t/.45);C.bas(x,C.PAR,p.x,p.y-20,0,1.3);x.globalAlpha=1}for(const p of patlak)C.bas(x,C.patlama[Math.min(5,p.t/.075|0)],p.x,p.y-20,p.x%6);
  x.textAlign='center';x.lineJoin='round';for(const y of yazi){x.globalAlpha=Math.min(1,y.t*3);x.font=`800 ${y.k}px "Saira Extra Condensed",sans-serif`;x.lineWidth=7;x.strokeStyle='#1d1020';x.strokeText(y.m,y.x,y.y);x.fillStyle=y.f||'#fff4e2';x.fillText(y.m,y.x,y.y)}x.globalAlpha=1}
 const parcaCiz=p=>{x.globalAlpha=Math.min(1,p.t*2.5);C.bas(x,p.r,p.x,p.y,p.a,p.s||1);x.globalAlpha=1};
 function efekt(dt){ates-=dt;if(sars>0){sars*=Math.pow(.86,dt*60);if(sars<.4)sars=0}
@@ -81,6 +85,8 @@ function kare(n){requestAnimationFrame(kare);const ham=(n-onc)/1000||0;let dt=Ma
  if(hal=='surus'){bir+=dt;while(bir>=FA){bir-=FA;M.adim(S,FA,olay);if(S.bitti&&!bitT){bitT=1e-6;R.son=S.bitti;R.m=S.x;if(S.bitti!='vardi'){S.gaz=S.fren=S.nitro=0}else{Ses.cal('kazan');S.nitro=0}}}
   if(bitT){bitT+=G;if(bitT>(R.son=='vardi'?1.4:.55))sonuc()}
   for(const w of S.tek)if(w.yer&&w.kay>150&&Math.random()<.5)toz(w.x-8,w.y+S.r-3);
+  /* egzoz dumanı ve havada uçuşan toz */if((S.gaz&&S.yakit>0&&Math.random()<.35)&&iz.length<120){const c=Math.cos(S.a),q=Math.sin(S.a),l=S.A.arka-4;nok(S.x+c*l-q*10,S.y+q*l+c*10,S.vx*.45+rn(-60,-10),rn(-40,-10),P.bolum?'#27525a':'#5b3a56',rn(4,8),rn(.4,.8),{g:0,buyu:1})}
+  if(kal<2&&Math.random()<.22&&iz.length<120)nok(cam.x+rn(-200,900),cam.y+rn(-330,60),rn(-60,-10)+S.vx*.35,rn(-26,10),P.bolum?'#d6ec86':'#ffd9a0',rn(1.2,2.6),rn(1.2,2.4),{g:0});
   gosterge()}
  else{for(let i=0;i<S.z.length;i++){const z=S.z[i];if(z.x>1300)break;if(!M.TUR[z.t].esya){z.ad=(z.ad||0)+dt;z.yon=-1;if(z.x>330)z.x-=M.TUR[z.t].hiz*.5*dt}}}
  efekt(dt);kamera(Math.min(1,G*(hal=='surus'?4:7)));ciz();Ses.motor(hal=='surus'&&!bitT?Math.max(0,S.tek[0].om*S.r/S.A.hiz[3]):-1,S.gaz&&S.yakit>0?1:0,S.nit)}

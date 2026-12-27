@@ -15,6 +15,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}[hidden]{display:
 #app{position:relative;height:100%;overflow:hidden}
 canvas#gok,canvas#oyun{position:absolute;inset:0;width:100%;height:100%}
 svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#golge{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#1d102000 55%,#1d10208c)}
 #ust{position:absolute;inset:0 0 auto;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;pointer-events:none}
 #ust button{pointer-events:auto;width:44px;display:grid;place-items:center;border-radius:12px;background:#1d1020c9}
 .gos{display:grid;gap:5px;max-width:420px}
@@ -50,7 +51,7 @@ svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke
 </head>
 <body>
 <div id="app">
- <canvas id="gok"></canvas><canvas id="oyun"></canvas>
+ <canvas id="gok"></canvas><canvas id="oyun"></canvas><div id="golge"></div>
  <div id="surus" hidden>
   <div id="ust"><button id="dur"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
    <div class="gos"><div class="cub" id="yakit"><i></i><b></b></div><div class="cub" id="yolc"><i></i><u></u></div></div><span id="para"></span></div>
