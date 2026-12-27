@@ -15,7 +15,7 @@ const ARAC=[
   fiyat:{motor:[90,320,800],tek:[70,240,600],depo:[80,280,750],bicak:[110,350,850],silah:[160,420,900],roket:[200,480,1000]}},
  {ad:'van',I:4600,r:[25,26,28,30],tek:[[-62,20],[62,20]],kose:[[-98,-8],[-96,24],[94,24],[98,2],[80,-16],[58,-56],[-92,-58]],on:98,arka:-98,ust:-58,
   motor:[430,560,710,900],hiz:[450,550,660,790],tut:[.85,1.1,1.4,1.7],depo:[9.5,15,22,31],bicak:[.66,.55,.44,.34],mermi:[0,20,40,75],roket:[0,1.4,2.5,4],
-  fiyat:{motor:[140,430,990],tek:[110,320,740],depo:[120,400,930],bicak:[160,470,1050],silah:[200,530,1120],roket:[240,590,1240]}}];
+  fiyat:{motor:[210,640,1480],tek:[160,480,1110],depo:[180,600,1400],bicak:[240,700,1580],silah:[300,800,1680],roket:[360,880,1860]}}];
 const PARCA=['motor','tek','depo','bicak','silah','roket'];
 const SEV0=()=>({motor:0,tek:0,depo:0,bicak:0,silah:0,roket:0});
 /* ---- yol: düzlük, tepe, rampa, kasis parçaları art arda dizilir ---- */
