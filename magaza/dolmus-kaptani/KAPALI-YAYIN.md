@@ -13,6 +13,6 @@ Metinler, form cevapları ve ürün listesi `PLAY-STORE.md` dosyasında, kopyala
 
 Kişisel hesap 13 Kasım 2023'ten sonra açıldıysa: en az 12 kişi 14 gün kesintisiz testte kalmalı, sonra üretim erişimi istenir.
 
-Bu sürümde Google'ın deneme reklamları var. Kapalı test için doğru olan bu: kendi reklamına tıklamak AdMob hesabını kapattırabilir. Herkese açık sürümden önce gerçek kimlikler girilir.
+1.0.7'de Google'ın deneme reklamları var. 1.0.8'de kullanıcının isteğiyle gerçek reklamlar var (`-Pyayin`). Kendi reklamına tıklamak AdMob hesabını kapattırabilir: kendi telefonunu AdMob > Ayarlar > Test cihazları'na ekle.
 
 **Anahtar dosyası:** `dolmus-yukleme.jks` ve şifresi (`imza.properties`) her güncellemede gerekir. İkisini de sakla, kimseye gönderme.

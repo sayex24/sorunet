@@ -42,5 +42,5 @@ Türkçe ve İngilizce. İlk açılışta sorulur (`dilSec`, `P.dil`), sonra ana
 
 ## Kalan işler
 1. Kullanıcının yorumuna göre zorluk ve can ayarı.
-2. Android: 1.0.7 (iki dil) imzalı derlenecek, anahtar kullanıcıda; 1.0.6 AAB yalnız Türkçe. Derleme: AAB derlendi (`gradle bundleRelease`; Maven ara sıra yanlış 404 verir, tekrar dene), telefonda denenecek, AdMob kimlikleri girildi, gizlilik sayfası yayında (`main` dalı; sayfa değişirse oraya da gönder). 13 Kasım 2023'ten sonra açılan kişisel geliştirici hesabında önce 12 kişiyle 14 gün kapalı test gerekir.
+2. Android: 1.0.7 kapalı testte (deneme reklamı). Kullanıcı kapalı testte de gerçek reklam istedi: 1.0.8 `-Pyayin` ile derlenir, kullanıcı ve testçiler AdMob'da test cihazı olarak eklenmeli. İmza anahtarı ilk sohbette. Derleme: AAB derlendi (`gradle bundleRelease`; Maven ara sıra yanlış 404 verir, tekrar dene), telefonda denenecek, AdMob kimlikleri girildi, gizlilik sayfası yayında (`main` dalı; sayfa değişirse oraya da gönder). 13 Kasım 2023'ten sonra açılan kişisel geliştirici hesabında önce 12 kişiyle 14 gün kapalı test gerekir.
 3. iPhone: yıllık 99 dolarlık Apple geliştirici hesabı ve Mac ya da bulutta derleme.
