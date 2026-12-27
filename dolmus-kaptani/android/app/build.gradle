@@ -8,7 +8,7 @@ logger.lifecycle(yayin?'REKLAM: GERÇEK (herkese açık sürüm)':'REKLAM: DENEM
 android{
   namespace 'com.dolmuskaptani.oyun'
   compileSdk 36
-  defaultConfig{applicationId 'com.dolmuskaptani.oyun';minSdk 24;targetSdk 36;versionCode 9;versionName '1.0.8'
+  defaultConfig{applicationId 'com.dolmuskaptani.oyun';minSdk 24;targetSdk 36;versionCode 10;versionName '1.0.9'
     admob.each{k,v->resValue 'string','admob_'+k,v}}
   signingConfigs{yukleme{if(f.exists()){storeFile rootProject.file(imza.dosya);storePassword imza.sifre;keyAlias imza.ad;keyPassword imza.sifre}}}
   buildTypes{release{minifyEnabled true;shrinkResources true;proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),'proguard-rules.pro';if(f.exists())signingConfig signingConfigs.yukleme}}
