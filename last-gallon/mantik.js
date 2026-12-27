@@ -2,6 +2,7 @@
    Birim: 38 = 1 metre. y aşağı doğru büyür. Yol x'e bağlı bir yükseklik dizisidir. */
 const Mantik=(()=>{
 const G=720,ADIM=20,METRE=38,T=Math.PI*2;
+const CARP=1.6; /* zombiye çarpınca yavaşlama: büyüdükçe daha çok */
 const YOLPARA=.38; /* metre başına */
 const rastgele=s=>()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 /* w: ağırlık, h: boy, hp, hiz, para */
@@ -11,10 +12,10 @@ const BOLUM=[{ad:'desert',uz:520,tohum:11,zor:1,arac:0},{ad:'city',uz:540,tohum:
 /* araçlar: gövde köşeleri, tekerlek yerleri, güçlendirme değerleri (0-3) ve fiyatları */
 const ARAC=[
  {ad:'sedan',I:3300,r:[21,22,23,25],tek:[[-54,14],[56,14]],kose:[[-88,-6],[-82,18],[86,18],[90,-4],[44,-14],[20,-42],[-38,-42],[-66,-14]],on:90,arka:-88,ust:-42,
-  motor:[400,520,660,830],hiz:[430,520,620,740],tut:[.75,1,1.3,1.6],depo:[7,10.5,15,21],bicak:[1,.84,.68,.55],mermi:[0,14,28,50],roket:[0,1.1,2,3.2],
+  motor:[400,520,660,830],hiz:[430,520,620,740],tut:[.75,1,1.3,1.6],depo:[7,11,16.5,24],bicak:[1,.84,.68,.55],mermi:[0,14,28,50],roket:[0,1.1,2,3.2],
   fiyat:{motor:[90,320,800],tek:[70,240,600],depo:[80,280,750],bicak:[110,350,850],silah:[160,420,900],roket:[200,480,1000]}},
  {ad:'van',I:4600,r:[25,26,28,30],tek:[[-62,20],[62,20]],kose:[[-98,-8],[-96,24],[94,24],[98,2],[80,-16],[58,-56],[-92,-58]],on:98,arka:-98,ust:-58,
-  motor:[460,600,750,920],hiz:[450,550,660,790],tut:[.85,1.1,1.4,1.7],depo:[10.5,16.5,24,33],bicak:[.92,.78,.64,.5],mermi:[0,20,40,75],roket:[0,1.4,2.5,4],
+  motor:[460,600,750,920],hiz:[450,550,660,790],tut:[.85,1.1,1.4,1.7],depo:[10.5,17.5,26.5,38],bicak:[.92,.78,.64,.5],mermi:[0,20,40,75],roket:[0,1.4,2.5,4],
   fiyat:{motor:[180,540,1260],tek:[140,410,940],depo:[150,510,1190],bicak:[200,600,1340],silah:[260,680,1430],roket:[310,750,1580]}}];
 const PARCA=['motor','tek','depo','bicak','silah','roket'];
 const SEV0=()=>({motor:0,tek:0,depo:0,bicak:0,silah:0,roket:0});
@@ -90,7 +91,7 @@ function varliklar(S,h,ol,c,s){const A=S.A,Y=S.Y,b=A.bicak[S.sev.bicak],L=S.z;
   /* araçla temas: boyun üç noktası araç kutusunun içinde mi */
   let deg=0;for(const f of[.12,.55,.95]){const X=z.x-S.x,Z=z.y-z.h*f-S.y,lx=c*X+s*Z,ly=-s*X+c*Z,gen=k.esya?18:z.t=='dev'?16:9;if(lx>A.arka-gen&&lx<A.on+(S.sev.bicak?14:0)+gen&&ly>A.ust+(lx>A.on*.55?26:0)&&ly<A.tek[0][1]+34){deg=lx>0?1:-1;break}}
   if(deg){const v=Math.hypot(S.vx,S.vy),yon=Math.sign(z.x-S.x)||1,cv=S.vx*yon,esik=(z.t=='dev'?330:z.t=='kasa'?190:105)*(.45+.55*b);
-   if(cv>esik||S.vy>230||S.nit&&cv>40){const kay=z.w*b*(z.t=='dev'?1.25:1);S.vx*=1-Math.min(.6,kay);if(S.yerde&&z.h>30)S.vy-=16+z.w*60;S.w-=.12*deg*z.w;oldur(S,z,ol,S.vx*1.15+90*yon,-160-v*.45,'ez')}
+   if(cv>esik||S.vy>230||S.nit&&cv>40){const kay=z.w*CARP*(.25+.75*b)*(z.t=='dev'?.9:1);S.vx*=1-Math.min(.6,kay);if(S.yerde&&z.h>30)S.vy-=16+z.w*60;S.w-=.12*deg*z.w;oldur(S,z,ol,S.vx*1.15+90*yon,-160-v*.45,'ez')}
    else{z.sik+=h;const g=z.w*b*2300*h;S.vx-=Math.sign(S.vx)*Math.min(Math.abs(S.vx),g);if(yon*S.vx>0)z.x+=S.vx*h;z.hp-=h*(z.t=='dev'?1.5:2.4)*(S.gaz&&S.yakit>0?1:.25)*(1.3-b*.6);if(z.hp<=0)oldur(S,z,ol,60*yon,-190,'ez')}}
   else z.sik=0;
   if(!hedef&&!k.esya&&z.x>S.x+70&&z.x<S.x+560)hedef=z}
