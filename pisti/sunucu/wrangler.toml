@@ -5,6 +5,7 @@ workers_dev = true
 
 [vars]
 GOOGLE_MASA = "0"
+SATIS = "0"
 GID = "783767253508-h0iglvid115aussaguuakdjcptr9rfiv.apps.googleusercontent.com"
 PROJE = "pisti-ocagi-47323"
 VT = "https://pisti-ocagi-47323-default-rtdb.europe-west1.firebasedatabase.app"
@@ -19,6 +20,17 @@ class_name = "Masa"
 name = "SIRA"
 class_name = "Sira"
 
+[[durable_objects.bindings]]
+name = "SATIN"
+class_name = "Satin"
+
+[triggers]
+crons = ["17 */4 * * *"]
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Oyuncu", "Masa", "Sira"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Satin"]

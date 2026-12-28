@@ -96,7 +96,9 @@ public class MainActivity extends Activity implements PurchasesUpdatedListener {
   /** Oyundan çağrılan işlevler */
   class Kopru {
     @JavascriptInterface public void reklam(boolean g) { ui.post(() -> reklamGoster(g)); }
-    @JavascriptInterface public void al(String id) { ui.post(() -> satinAl(id)); }
+    @JavascriptInterface public void al(String id) { ui.post(() -> satinAl(id, null)); }
+    /** hesap: oyuncu numarasının özeti; sunucu ödemenin o hesaba ait olduğuna bakar */
+    @JavascriptInterface public void al(String id, String hesap) { ui.post(() -> satinAl(id, hesap)); }
     @JavascriptInterface public void onayla(String id, String jeton) { ui.post(() -> onayVer(id, jeton)); }
     @JavascriptInterface public void geriYukle() { ui.post(() -> alimlariOku(true)); }
     @JavascriptInterface public void gizlilik() { ui.post(() -> ac(getString(R.string.gizlilik_adresi))); }
@@ -199,12 +201,14 @@ public class MainActivity extends Activity implements PurchasesUpdatedListener {
       });
     });
   }
-  void satinAl(String id) {
+  void satinAl(String id, String hesap) {
     ProductDetails p = urun.get(id);
     if (p == null) { mesaj("baglanti"); odemeBaglan(); return; }
     BillingFlowParams.ProductDetailsParams.Builder b = BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(p);
     if (p.getSubscriptionOfferDetails() != null && !p.getSubscriptionOfferDetails().isEmpty()) b.setOfferToken(p.getSubscriptionOfferDetails().get(0).getOfferToken());
-    BillingResult r = odeme.launchBillingFlow(this, BillingFlowParams.newBuilder().setProductDetailsParamsList(Collections.singletonList(b.build())).build());
+    BillingFlowParams.Builder f = BillingFlowParams.newBuilder().setProductDetailsParamsList(Collections.singletonList(b.build()));
+    if (hesap != null && hesap.length() == 64) f.setObfuscatedAccountId(hesap);
+    BillingResult r = odeme.launchBillingFlow(this, f.build());
     if (!tamam(r)) { mesaj("ekran"); odemeBaglan(); }
   }
   @Override public void onPurchasesUpdated(BillingResult r, List<Purchase> l) {

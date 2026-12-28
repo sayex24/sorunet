@@ -1,0 +1,17 @@
+﻿Pişti'nin gold satışında ödemeleri kontrol edebilmesi için Google'da bir hizmet hesabı açacağız. İki ayrı Google hesabı kullanılıyor, hangisinde olduğunu her bölümde kontrol et.
+
+KURALLAR
+- Yalnız aşağıdakileri yap. Başka projeye, uygulamaya, kullanıcıya dokunma. Kart ya da ödeme isteyen ekran çıkarsa dur.
+- Anahtar dosyasını açma, içini okuma, kopyalama, sohbete yazma.
+- Sözleşme çıkarsa dur, ben onaylayayım.
+
+A) GAMESYX1 HESABI: console.cloud.google.com, proje "Pisti Ocagi" (pisti-ocagi-47323)
+1) APIs & Services > Library: "Google Play Android Developer API"yi bul, Enable.
+2) IAM & Admin > Service Accounts > Create service account. Ad: pisti-odeme. Proje rolü VERME, boş geç, Done.
+3) Oluşan hesabın e-posta adresini bana yaz (…@pisti-ocagi-47323.iam.gserviceaccount.com).
+4) Hesabın Keys sekmesini aç ve DUR. Add key > Create new key > JSON > Create adımını ben yapacağım.
+
+B) PLAY CONSOLE HESABI (diğer hesap): Kullanıcılar ve izinler > Yeni kullanıcı davet et
+1) E-posta: A bölümünde yazdığın hizmet hesabı adresi.
+2) Hesap izinlerinin hepsi BOŞ kalsın. Uygulama izinlerinde yalnız Pişti Ocağı'nı ekle ve yalnız şunları seç: "Finansal verileri, siparişleri ve iptal anketi yanıtlarını görüntüleme" ile "Siparişleri ve abonelikleri yönetme". (Uygulama bilgilerini görüntüleme kendiliğinden gelirse kalsın.)
+3) Göndermeden önce dur, seçili izinleri bana göster. Ben onaylayınca davet et.

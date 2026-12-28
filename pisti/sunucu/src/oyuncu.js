@@ -18,6 +18,10 @@ export class Oyuncu extends DurableObject{
  /* masa bedeli: aynı anda tek masa; ödeme yalnız o masadan ve bir kez */
  async yatir(kod,b){const k=this.k;if(!k)return'profil';if(k.masa)return k.masa.kod===kod?'':'mesgul';if(k.g<b)return'az';k.g-=b;k.masa={kod,b,t:Date.now()};await this.yaz();return''}
  async ode(kod,n,f){const k=this.k;if(!k||!k.masa||k.masa.kod!==kod)return null;k.g+=n;k.masa=null;if(f!=null){k.mac++;if(f>0){k.gal++;k.lp+=25}else if(f<0)k.lp=Math.max(0,k.lp-10)}await this.yaz();return{g:k.g,lp:k.lp}}
+ /* satın alınan gold: h jetonun özeti, aynı jeton iki kez yazılmaz */
+ async satinAl(h,n){const k=this.k;if(!k)return 0;k.sa=k.sa||[];if(!k.sa.includes(h)){k.sa=[h,...k.sa].slice(0,200);k.g+=n;await this.yaz()}return 1}
+ async geriAl(h,n){const k=this.k;if(!k||!(k.sa||[]).includes(h))return;k.sa=k.sa.filter(x=>x!==h);k.g=Math.max(0,k.g-n);await this.yaz()}
+ async izin(){return!!this.k&&!this.hizli()}
  async coz(kod){const k=this.k;if(k&&k.masa&&k.masa.kod===kod&&Date.now()-k.masa.t>20000)await this.ode(kod,k.masa.b,null)}
  async kim(){const k=this.k;return k?{ad:k.ad,av:k.av,no:k.no,lp:k.lp,masa:k.masa?k.masa.kod:null,g:k.g}:null}
  /* hesap silme: masada bedeli olan önce kalkmalı */
