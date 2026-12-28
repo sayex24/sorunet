@@ -1,0 +1,38 @@
+﻿UYGULAMA ADI
+Pişti Ocağı: Canlı Kart Oyunu
+
+KISA AÇIKLAMA
+Arkadaşınla ya da gerçek rakiple canlı pişti. Kartları say, eli topla!
+
+TAM AÇIKLAMA
+Kahvehanenin en sevilen oyunu artık cebinde. Kuralını bir dakikada öğrenirsin, ustası olmak yıllar sürer.
+
+Masadaki kartın eşini at, eli topla. Tek kalan kartı eşiyle yakala, "Pişti!" de, bonus puanı al. Aklında tuttuğun her kart seni öne geçirir.
+
+CANLI OYNA
+• Canlı masaya otur, gerçek rakiple karşılaş
+• Arkadaşına oda kodu yolla, bedava oyna
+• Her hamleye 15 saniye, oyun hiç uzamaz
+• Emoji ve hazır mesaj gönder
+• Bağlantın kopsa da dön, kaldığın yerden devam et
+
+ADİL KART
+• Kartları sunucu karıştırıp dağıtır, elini kimse göremez
+• Son alınan kart ekranda kalır, kart sayanlar için
+
+BOTLARLA ÇALIŞ
+• Kolay, orta ve zor rakipler
+• Bot ile internetsiz de oynanır
+
+MASANI SÜSLE
+• 8 kart arkası, 6 masa örtüsü, emoji paketleri
+• Günlük hediye ve isteğe bağlı ödüllü reklam
+• Canlı maç kazan, Çırak'tan Efsane'ye yüksel
+• Google ile giriş yap, yeni telefonda goldun geri gelsin
+
+Pişti bilmiyor musun? Kurallar oyunun içinde anlatılıyor. Türkçe ve İngilizce.
+
+Pişti Ocağı ücretsizdir ve reklam içerir. Yetişkinler içindir. Gold sanaldır: para değeri yoktur, satın alınamaz, paraya ya da ödüle çevrilemez.
+
+SÜRÜM NOTU
+Pişti Ocağı açıldı! Canlı masalar, arkadaşınla özel oda ve antrenman için üç bot seni bekliyor.

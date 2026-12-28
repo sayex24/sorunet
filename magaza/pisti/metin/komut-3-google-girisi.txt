@@ -1,0 +1,8 @@
+﻿Bu komut GAMESYX1 Google hesabında çalışır. Firebase Console > "Pisti Ocagi" (pisti-ocagi-47323) projesi.
+
+SHA-1: BURAYA_YAPISTIR
+
+1) Project settings > General > Your apps > Android uygulaması com.pistiocagi.game.
+2) "Add fingerprint" ile yukarıdaki SHA-1 değerini ekle ve kaydet. SHA-1 yerinde hâlâ BURAYA_YAPISTIR yazıyorsa dur ve bana sor.
+3) Var olan SHA-1'i SİLME, ikisi birlikte duracak.
+4) Başka hiçbir ayara dokunma, Spark paketinde kal. Bitince kayıtlı SHA-1 değerlerini bana yaz.

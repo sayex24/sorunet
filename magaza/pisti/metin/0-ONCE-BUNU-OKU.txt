@@ -1,0 +1,19 @@
+﻿PİŞTİ OCAĞI: GOOGLE PLAY PAKETİ (1.0.0)
+
+1  Telefon denemesi: APK, içinde deneme reklamları var.
+2  Google Play dosyası: AAB, içinde gerçek reklamlar var.
+3  Görseller: simge, iki dilde kapak ve 6 ekran görüntüsü.
+4  Metinler: mağaza yazıları ve dört komut.
+5  İmza anahtarı: jks ve imza.properties GİZLİ. Yedekle, kimseye gönderme.
+
+SIRA
+1. APK'yı iki telefonda dene: 100 gold masası, Google girişi, reklam.
+2. Sorunsuzsa firebase-komut-5.txt metnini gamesyx1 hesabında panele yapıştır.
+3. Play Console hesabında komut-1-magaza.txt metnini yapıştır.
+4. Sonra komut-2-kapali-test.txt. Panel sana bir SHA-1 değeri verecek.
+5. O değeri komut-3-google-girisi.txt içindeki BURAYA_YAPISTIR yerine koy, gamesyx1 hesabında yapıştır. Bu yapılmazsa mağazadan indirenler Google ile giremez.
+6. Bana yaz, son kontrolden sonra incelemeye gönder.
+7. 12 testçi bağlantıdan katılıp 14 gün kalmalı. Üretime ondan sonra başvurulur.
+
+Kendi gerçek reklamlarına tıklama. Telefonunu AdMob > Ayarlar > Test cihazları'na ekle.
+AdMob > Engelleme denetimleri'nde kumar ve bahis reklamlarının kapalı olduğunu kontrol et.

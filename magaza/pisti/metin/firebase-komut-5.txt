@@ -1,0 +1,18 @@
+Firebase Console'da "Pisti Ocagi" (pisti-ocagi-47323) projesindeyiz. Oyun artık kendi sunucusunu kullanıyor, bu veritabanına yazmasına gerek kalmadı. Veritabanını kapatıyoruz.
+
+- Yalnızca Realtime Database > Rules bölümünde çalış. Veriye, Authentication'a ve diğer ayarlara dokunma, Spark paketinde kal.
+- Oradaki kuralların hepsini aşağıdakilerle değiştir ve Publish'e bas, buna izin veriyorum. Hata verirse düzeltme, bana yaz.
+- Sayfayı yenile, yayınlanan metnin bununla birebir aynı olduğunu kontrol et ve bana "yayınlandı" yaz.
+
+{
+ "rules": {
+  ".read": false,
+  ".write": false,
+  "k": {
+   "$uid": {
+    ".read": "auth!=null && auth.uid===$uid",
+    ".write": "auth!=null && auth.uid===$uid && !newData.exists()"
+   }
+  }
+ }
+}

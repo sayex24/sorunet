@@ -1,0 +1,27 @@
+﻿Google Play Console'da "Pişti Ocağı" (com.pistiocagi.game) uygulamasının kapalı testini hazırlayacaksın.
+
+KURALLAR (hepsine uy):
+- Yalnız Pişti Ocağı uygulamasında çalış. Hesaptaki başka uygulamalara dokunma, hiçbir şeyi silme.
+- Ödeme, banka, vergi, kimlik ekranlarına girme. Hiçbir sözleşmeyi ya da yasal beyanı benim yerime kabul etme: dur, ne yazdığını kısaca söyle, ben işaretleyeyim.
+- Dosya seçme bende: dur, hangi dosyayı seçeceğimi yaz.
+- "İncelemeye gönder", "Yayınla", "Kullanıma sun" düğmelerine basma, taslağı kaydet.
+- Burada cevabı olmayan soru çıkarsa tahmin etme, soruyu aynen bana yaz. Bitince yapılanları ve eksikleri listele.
+
+1) Test ve yayınlama > Kapalı test > Alpha. Ülkeler/bölgeler: hepsini ekle, kaydet.
+2) Test kullanıcıları: Plum Hollow için kullandığım e-posta listelerini bu kanal için de seç, kaydet. Geri bildirim adresi: sirinb2434@gmail.com
+3) Yeni sürüm oluştur. İmzalamada Google'ın önerdiği ayar kalsın. AAB'yi ben seçeceğim: pisti-ocagi-1.0.0.aab. Paket com.pistiocagi.game, sürüm 1.0.0, sürüm kodu 8 olmalı, kontrol et.
+4) Sürüm notları:
+<en-US>
+Pişti Ocağı opens its doors! Live tables, private rooms with friends and three bots to practise with.
+</en-US>
+<tr-TR>
+Pişti Ocağı açıldı! Canlı masalar, arkadaşınla özel oda ve antrenman için üç bot seni bekliyor.
+</tr-TR>
+5) PC Üzerinde Google Play Games açıksa kapat.
+6) ÜRÜN: Para kazanma > Tek seferlik ürünler. Yalnız bir ürün ekle, bütün ülkelerde sun, etkinleştir:
+   Kimlik: reklamsiz (harfi harfine) | 2.99 USD
+   EN: No ads between games | Removes ads between games. Optional reward ads stay.
+   TR: Oyun arası reklam yok | Oyun arasındaki reklamı kaldırır. Ödüllü reklam kalır.
+   Başka ürün ekleme, gold satışı şimdilik yok.
+7) AAB yüklendikten sonra Uygulama bütünlüğü > Play Uygulama İmzalama sayfasında "Uygulama imzalama anahtarı sertifikası" bölümündeki SHA-1 değerini bana aynen yaz. "Yükleme anahtarı"nınkini değil. Anahtar değiştirme ya da yükseltme düğmelerine dokunma.
+8) Taslağı kaydet, hataları ve uyarıları listele. İncelemeye ben göndereceğim.

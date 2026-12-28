@@ -1,0 +1,123 @@
+﻿Google Play Console'da "Pişti Ocağı" oyununu hazırlayacaksın. Tek uygulama: varsayılan dil İngilizce, Türkçe çeviri olarak eklenecek, bütün dünyada yayınlanacak.
+
+KURALLAR (hepsine uy):
+- Yalnız Pişti Ocağı uygulamasında çalış. Hesaptaki başka uygulamalara dokunma, hiçbir şeyi silme.
+- Ödeme, banka, vergi, kimlik ekranlarına girme. Hiçbir sözleşmeyi ya da yasal beyanı benim yerime kabul etme: dur, ne yazdığını kısaca söyle, ben işaretleyeyim.
+- Dosya seçme bende: dur, hangi dosyayı seçeceğimi yaz.
+- "İncelemeye gönder", "Yayınla", "Kullanıma sun" düğmelerine basma, taslağı kaydet.
+- Burada cevabı olmayan soru çıkarsa tahmin etme, soruyu aynen bana yaz. Bitince yapılanları ve eksikleri listele.
+
+1) UYGULAMAYI OLUŞTUR
+- Aynı adlı uygulama varsa yenisini açma, onunla devam et.
+- Ad: Pişti Ocağı: Live Card Game
+- Paket adı sorulursa: com.pistiocagi.game
+- Varsayılan dil: İngilizce (ABD) en-US. Tür: Oyun. Ücretsiz.
+
+2) MAĞAZA
+- Kategori: Oyun > Kart. E-posta: sirinb2434@gmail.com. Web sitesi ve telefon boş kalsın.
+- İngilizce (ABD):
+[AD]
+Pişti Ocağı: Live Card Game
+[KISA AÇIKLAMA]
+Play Pişti live with a friend or a real opponent. Count cards, take the pile!
+[TAM AÇIKLAMA]
+Pişti is the card game every Turkish coffee house knows. Learn it in a minute, then spend years getting better at it.
+
+Match the card on the table and take the whole pile. Catch a single card with its match and shout "Pişti!" for bonus points. Every card you remember gives you an edge.
+
+PLAY LIVE
+• Sit down at a live table and meet a real opponent
+• Send a room code to a friend and play for free
+• 15 seconds a move, so the game never drags
+• React with emojis and ready-made phrases
+• Lose your connection? Come back and carry on
+
+FAIR CARDS
+• The server shuffles and deals, so nobody can see your hand
+• The last capture stays on screen for card counters
+
+PRACTISE WITH BOTS
+• Easy, medium and hard opponents
+• Bot games work offline
+
+MAKE IT YOURS
+• 8 card backs, 6 table cloths and emoji packs
+• Daily gift and optional reward ads
+• Win live games to climb from Apprentice to Legend
+• Sign in with Google to keep your gold on a new phone
+
+New to Pişti? The rules are explained in the game. Available in English and Turkish.
+
+Pişti Ocağı is free to play and contains ads. It is meant for adults. Gold is virtual: it has no cash value, cannot be bought and cannot be exchanged for money or prizes.
+[BİTTİ]
+- Kendi çevirini ekle > Türkçe (tr-TR):
+[AD]
+Pişti Ocağı: Canlı Kart Oyunu
+[KISA AÇIKLAMA]
+Arkadaşınla ya da gerçek rakiple canlı pişti. Kartları say, eli topla!
+[TAM AÇIKLAMA]
+Kahvehanenin en sevilen oyunu artık cebinde. Kuralını bir dakikada öğrenirsin, ustası olmak yıllar sürer.
+
+Masadaki kartın eşini at, eli topla. Tek kalan kartı eşiyle yakala, "Pişti!" de, bonus puanı al. Aklında tuttuğun her kart seni öne geçirir.
+
+CANLI OYNA
+• Canlı masaya otur, gerçek rakiple karşılaş
+• Arkadaşına oda kodu yolla, bedava oyna
+• Her hamleye 15 saniye, oyun hiç uzamaz
+• Emoji ve hazır mesaj gönder
+• Bağlantın kopsa da dön, kaldığın yerden devam et
+
+ADİL KART
+• Kartları sunucu karıştırıp dağıtır, elini kimse göremez
+• Son alınan kart ekranda kalır, kart sayanlar için
+
+BOTLARLA ÇALIŞ
+• Kolay, orta ve zor rakipler
+• Bot ile internetsiz de oynanır
+
+MASANI SÜSLE
+• 8 kart arkası, 6 masa örtüsü, emoji paketleri
+• Günlük hediye ve isteğe bağlı ödüllü reklam
+• Canlı maç kazan, Çırak'tan Efsane'ye yüksel
+• Google ile giriş yap, yeni telefonda goldun geri gelsin
+
+Pişti bilmiyor musun? Kurallar oyunun içinde anlatılıyor. Türkçe ve İngilizce.
+
+Pişti Ocağı ücretsizdir ve reklam içerir. Yetişkinler içindir. Gold sanaldır: para değeri yoktur, satın alınamaz, paraya ya da ödüle çevrilemez.
+[BİTTİ]
+- Görselleri "3-Gorseller" klasöründen ben seçeceğim: simge-512.png; İngilizcede Ingilizce klasöründeki kapak ve 6 ekran; Türkçede Turkce klasöründeki kapak ve 6 ekran. Tablet zorunlu değilse boş kalsın.
+- Yapay zeka sorusu çıkarsa: Evet, görseller yapay zekayla üretildi. Hepsini etiketle.
+
+3) UYGULAMA İÇERİĞİ
+- Gizlilik politikası: https://sayex24.github.io/sorunet/pisti/gizlilik.html
+- Reklamlar: Evet.
+- Uygulama erişimi: Bütün işlevler özel erişim olmadan kullanılabilir (misafir olarak oynanıyor).
+- Hedef kitle: YALNIZ 18 ve üzeri. Çocuklara yönelik değil.
+- Reklam kimliği: Evet. Amaç: Reklam veya pazarlama, Analiz, Sahtekârlığı önleme.
+- Haber, sağlık, finansal özellik, devlet uygulaması: Hayır.
+- Tacirlik sorulursa: Evet, hesaptaki diğer oyunla aynı.
+
+4) İÇERİK DERECELENDİRME
+IARC şartlarını kabul etmeyi bana bırak. E-posta: sirinb2434@gmail.com. Kategori: Oyun.
+- Şiddet, korku, cinsellik, küfür, kaba mizah, uyuşturucu, alkol, tütün, yasaklı semboller, terör: Hayır.
+- Kumar: Oyunda gerçek para, para ödülü ya da nakde çevirme YOK. Ama canlı masalara sanal gold ile giriliyor ve kazanan iki katını alıyor. Gold satın alınamıyor.
+  Soru "simüle kumar" ya da "sanal para ile bahis" ise: Evet. Soru "gerçek para" ya da "nakit ödül" ise: Hayır. Farklı sorulursa işaretlemeden soruyu bana yaz.
+- Kullanıcılar etkileşime girebiliyor mu: Evet. Yalnız emoji ve hazır mesajlar, serbest yazışma ya da sesli sohbet yok. Kullanıcı içeriği, fotoğraf, konum paylaşma: Hayır.
+- Oyuncular arası öğe takası: Hayır.
+- Dijital ürün satın alma: Evet (yalnız "reklamsız"). Rastgele ödül kutusu: Hayır.
+
+5) VERİ GÜVENLİĞİ
+- Veri topluyor veya paylaşıyor: Evet. Aktarımda şifreli: Evet.
+- Hesap oluşturma: Evet, dış hesapla giriş (OAuth, Google). Misafir oyun da var.
+- Hesap silme bağlantısı: https://sayex24.github.io/sorunet/pisti/gizlilik.html#silme
+- Hesabı silmeden bazı verileri silme isteği: Evet, aynı bağlantı (e-postayla istenebilir).
+- YALNIZ TOPLANAN (paylaşılmıyor):
+  E-posta adresi: isteğe bağlı; Uygulama işlevi, Hesap yönetimi.
+  Ad: isteğe bağlı; Uygulama işlevi, Hesap yönetimi (Google girişi ve takma ad).
+  Kullanıcı kimlikleri: zorunlu; Uygulama işlevi, Hesap yönetimi, Sahtekârlığı önleme.
+  Diğer işlemler (oyun ilerlemesi ve hamleler): zorunlu; Uygulama işlevi, Sahtekârlığı önleme.
+- HEM TOPLANAN HEM PAYLAŞILAN (Google AdMob), zorunlu; Reklam, Analiz, Sahtekârlığı önleme:
+  Yaklaşık konum; Uygulama etkileşimleri; Kilitlenme kayıtları; Teşhis; Cihaz veya diğer kimlikler.
+- Hiçbiri geçici işlenmiyor. Başka veri işaretleme.
+
+Hepsini kaydet, incelemeye gönderme.
