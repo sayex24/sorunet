@@ -1,0 +1,3 @@
+/* Testler için küçük sunucu. file:// ile açınca Chromium yenilemede localStorage'ı bazen boş veriyor (oyun hatası değil); uygulama da https adresinden açılıyor. */
+const http=require('http'),fs=require('fs'),path=require('path'),R=path.join(__dirname,'..');
+module.exports=()=>new Promise(t=>{const s=http.createServer((q,r)=>{try{const f=path.join(R,q.url.split('?')[0]);r.setHeader('content-type',{'.html':'text/html','.js':'text/javascript','.woff2':'font/woff2'}[path.extname(f)]||'text/plain');r.end(fs.readFileSync(f))}catch(e){r.statusCode=404;r.end()}}).listen(0,'127.0.0.1',()=>{s.unref();t(`http://127.0.0.1:${s.address().port}/index.html`)})});
