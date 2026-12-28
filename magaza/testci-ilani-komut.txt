@@ -1,0 +1,74 @@
+İki Android uygulamam için test ekibi kuracağız: bir Google Grubu aç, iki uygulamanın kapalı testine bağla, sonra R10.net'te açık duran "Yeni Konu aç" sayfasına ilan yazısını yerleştir.
+
+GENEL KURALLAR
+- Yalnız SoruNet ve Pişti Ocağı uygulamalarında çalış. Hiçbir şeyi silme, var olan e-posta listelerini kaldırma.
+- İncelemeye bir şey gönderme. Sözleşme, telefon doğrulama ya da ödeme ekranı çıkarsa dur ve bana sor.
+- Konuyu SEN AÇMA. "KONUYU AÇ" düğmesine ben basacağım.
+- Burada cevabı olmayan soru çıkarsa tahmin etme, bana yaz.
+
+1) BİLGİ TOPLA (Play Console)
+- SoruNet: paket adını, kapalı testin durumunu (onaylı mı, incelemede mi), testçilerin katılım bağlantısını ve mağaza açıklamasını oku.
+- Pişti Ocağı (com.pistiocagi.game): kapalı testin durumunu ve katılım bağlantısını oku. Bağlantı https://play.google.com/apps/testing/com.pistiocagi.game olmalı.
+
+2) GOOGLE GRUBU AÇ (groups.google.com, Play Console ile aynı hesap)
+- Ad: SoruNet ve Pişti Test Ekibi
+- Grup e-postası: sorunet-pisti-test (doluysa sonuna sayı ekle)
+- Açıklama: SoruNet ve Pişti Ocağı uygulamalarının Android test ekibi.
+- Gruba kimler katılabilir: İnternetteki herkes.
+- Üyeleri kimler görebilir: yalnız grup sahipleri. Konuşmaları görme ve gönderi yazma: yalnız grup sahipleri ya da yöneticiler. Testçilerin e-postası birbirine görünmesin.
+- Katılım sayfasının bağlantısını not al.
+
+3) GRUBU TESTLERE BAĞLA (Play Console, iki uygulamada da Kapalı test > Test kullanıcıları)
+- Grubun e-posta adresini Google Grupları alanına ekle ve kaydet.
+- DİKKAT: Google Grupları'nı seçmek var olan e-posta listelerini devre dışı bırakacaksa ya da test yeniden başlayacaksa KAYDETME, dur ve bana sor.
+
+4) İLANI YAZ (R10.net sekmesi: Mobil Dünyası > Uygulama Tanıtımı > Yeni Konu aç)
+- Sayfada bölümün kuralları varsa önce oku. Bu ilana aykırı bir kural varsa dur ve bana yaz.
+- Aşağıdaki metni yerleştir. Köşeli parantezleri 1. ve 2. adımda bulduğun gerçek bağlantılarla değiştir, hepsini tıklanabilir yap. "Ana başlık" ve uygulama adları kalın ve büyük olsun.
+- SoruNet bölümündeki özellikleri mağaza açıklamasıyla karşılaştır. Uygulamada olmayan bir şey varsa çıkar ve bana söyle.
+
+BAŞLIK:
+2 Android Uygulamam İçin Testçi Arıyorum: YKS Soru Uygulaması + Canlı Pişti
+
+METİN:
+YKS'ye çalışana soru, pişti sevene masa var!
+
+Merhaba arkadaşlar, iki Android uygulama geliştirdim: biri YKS'ye hazırlananlar için SoruNet, diğeri canlı kart oyunu Pişti Ocağı. İkisini de Google Play'de yayına hazırlıyorum ve gerçek kullanıcıların denemesine ihtiyacım var. Birine ya da ikisine birden katılabilirsiniz.
+
+1. SORUNET: YKS SORU ÇÖZME UYGULAMASI
+YKS'ye hazırlanan öğrenciler için. Hesap açmadan hemen başlıyorsunuz.
+• Soru çöz, yanlışların otomatik olarak yanlış defterine düşsün
+• Bilgi kartlarıyla tekrar yap
+• Deneme sonuçlarını kaydet, ilerlemeni gör
+• Rozet kazan, günlük hatırlatmayla seriyi bozma
+Kimler denesin: YKS'ye hazırlananlar, öğretmenler, sınava giren kardeşi olanlar.
+Teste katıl: [SORUNET KATILIM BAĞLANTISI]
+
+2. PİŞTİ OCAĞI: CANLI PİŞTİ (18+)
+Kahvehanenin pişti masası telefonunuzda. Gerçek rakiple ya da arkadaşınızla canlı oynuyorsunuz.
+• Canlı masalar ve arkadaşınla özel oda
+• Hamle başına 15 saniye, oyun uzamıyor
+• Kolay, orta ve zor üç bot
+• Kartları sunucu dağıtıyor, kimse elinizi göremiyor
+• Kart arkası, masa örtüsü ve emojiler
+Oyundaki gold sanaldır, para değeri yoktur ve paraya çevrilemez.
+Kimler denesin: 18 yaşından büyük, kart oyunu seven herkes.
+Teste katıl: [PİŞTİ KATILIM BAĞLANTISI]
+
+NASIL KATILIRIM? (2 dakika)
+1. Önce test grubuna katılın: [GRUP KATILIM BAĞLANTISI]
+2. Aynı Google hesabıyla istediğiniz uygulamanın "Teste katıl" bağlantısını açıp "Test kullanıcısı ol"a basın.
+3. Açılan sayfadan uygulamayı Google Play'den indirin.
+4. En az 14 gün testten çıkmayın, ara sıra açıp kullanın.
+
+Bağlantı "uygulama bulunamadı" derse gruba katıldığınız hesapla açtığınızdan emin olun, birkaç saat sonra yeniden deneyin.
+
+SİZDEN NE BEKLİYORUM?
+Takılan yeri, hatayı ya da "şöyle olsa daha iyi" dediğiniz şeyi bu konuya yazmanız yeterli. Telefon modelinizi de eklerseniz çok işime yarar. Test sürümlerinde reklam çıkabilir, yalnızca test için reklamlara tıklamayın lütfen.
+
+Şimdiden teşekkürler, yorumlarınızı bekliyorum!
+
+5) BİTİR
+- ÖNİZLEME'ye bas, bağlantıların ve biçimin düzgün göründüğünü kontrol et, dur.
+- Bana şunları yaz: grubun adresi ve katılım bağlantısı, iki uygulamanın test durumu ve bağlantısı, değiştirdiğin ya da emin olamadığın yerler.
+- Bir uygulamanın testi hâlâ incelemedeyse bunu açıkça söyle, çünkü o bağlantı onaydan önce çalışmaz.
