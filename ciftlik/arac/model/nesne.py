@@ -176,6 +176,7 @@ def agac(g,c='#8fd442',ic='#5fae34',n=2600,tohum=2,elma=0,s=1,x=.5,y=.5,yb=.17):
         for i in range(13):
             t=T[i%6];a=i*2.4;v=Vector((.35+math.cos(a)*.75,.35+math.sin(a)*.75,math.sin(i*1.7)*.45)).normalized()*t[3]*1.17;kure(t[0]+v.x,t[1]+v.y,t[2]+v.z,.085,.085,.08,mat('#ff4a48',.2),16);cubuk((t[0]+v.x,t[1]+v.y,t[2]+v.z+.07),(t[0]+v.x+.01,t[1]+v.y,t[2]+v.z+.12),.012,g.koyu)
 def elma(g):agac(g,elma=1,s=.9,tohum=5)
+def elma0(g):agac(g,s=.9,tohum=5)
 def cam_(g,s=1,tohum=1):
     """kat kat yumuşak çam"""
     x=y=.5;cubuk((x,y,0),(x,y,.5*s),.1*s,mat('#b27a4c',.9),.09*s);R=random.Random(tohum)
@@ -585,6 +586,32 @@ def i_hediye(g):
 def i_su(g):
     m=mat('#4f8fb0',.35,'gurultu','#3f7a99',3,.05,metal=.4);silindir(-.12,.12,-.5,.36,.66,m,.33,n=36);d=Vector((1,-1,0)).normalized();o=Vector((-.12,.12,-.3))+d*.3;u=o+d*.42+Vector((0,0,.62));cubuk(o,u,.09,m,.045,16);cubuk(u-Vector((0,0,.0)),u+d*.1+Vector((0,0,.09)),.07,m,.15,20)
     P=[Vector((-.12,.12,.12))-d*.28+Vector((0,0,0))]+[Vector((-.12,.12,.12))+d*(math.cos(a)*-.3)+Vector((0,0,math.sin(a)*.42)) for a in[i/10*math.pi for i in range(1,11)]];[cubuk(P[i],P[i+1],.035,m) for i in range(10)]
+def i_elma(g):
+    def e(x,y,z,s,c):
+        n=36;k=18;V=[]
+        for j in range(k+1):
+            p=math.pi*j/k
+            for i in range(n):q=i/n*TAU;w=math.sin(p)**.8*(1+.05*math.cos(5*q)*(p>2));V.append((x+math.cos(q)*w*s,y+math.sin(q)*w*s,z+s*.95*(math.cos(p)*(1-.3*math.exp(-(math.sin(p)/.35)**2)))))
+        ag(V,[(j*n+i,(j+1)*n+i,(j+1)*n+(i+1)%n,j*n+(i+1)%n) for j in range(k) for i in range(n)],mat(c,.18),duz=True);cubuk((x,y,z+s*.6),(x+.05,y,z+s*1.15),s*.07,g.koyu);coklu(YAPRAK,[(x+.03,y,z+s*.95,Matrix.Rotation(1.0,3,'Y'),s*.75)],mat('#7ccc44',.5))
+    e(.3,-.22,-.02,.34,'#b4e04a');e(-.16,.18,-.08,.44,'#ff4a48')
+def i_turta(g):
+    h=mat('#e8a04a',.6,'gurultu','#cf8230',6,.2);cevir([(.5,-.32),(.66,-.02),(.7,.02),(.62,.05)],mat('#e9f0f4',.3));kure(0,0,-.02,.6,.6,.2,mat('#ffb84a',.5),36)
+    for i in range(-3,4):
+        for y in(0,1):
+            w=math.sqrt(max(.02,.58**2-(i*.16)**2));P=[(t*w,i*.16) for t in(-1,-.6,-.2,.2,.6,1)];P=[(b,a) if y else (a,b) for a,b in P];z=lambda a,b:.2*math.sqrt(max(0,1-(a*a+b*b)/.36))+.0;[cubuk((*P[j],z(*P[j])+.015*y),(*P[j+1],z(*P[j+1])+.015*y),.042,h,n=8) for j in range(5)]
+    for i in range(26):a=i/26*TAU;kure(math.cos(a)*.63,math.sin(a)*.63,.04,.095,.095,.075,h,14)
+def i_orak(g):
+    m=mat('#c9d6de',.2,metal=.7);d=Vector((1,-1,0)).normalized();u=Vector((0,0,1));o=Vector((0,0,.12));V=[];n=26
+    for i in range(n+1):
+        t=i/n;a=-.6+t*3.6;R=.46;w=.13*math.sin(math.pi*min(1,t*.9+.1))**.6*(1-t*.55);c=d*math.cos(a)+u*math.sin(a)
+        for q in(R-w,R):p=o+c*q;V+=[tuple(p+Vector((.02,.02,0))),tuple(p-Vector((.02,.02,0)))]
+    F=[]
+    for i in range(n):k=i*4;F+=[(k,k+4,k+6,k+2),(k+1,k+3,k+7,k+5),(k+2,k+6,k+7,k+3),(k,k+1,k+5,k+4)]
+    ag(V,F,m,duz=False);p=o+d*math.cos(-.6)*.43+u*math.sin(-.6)*.43;cubuk(p,p-d*.12-u*.5,.075,mat('#ff7a5c',.4),.085,16);cubuk(p+u*.04,p-d*.02-u*.07,.085,g.sar,.085,16)
+def i_yildiz(g):
+    v=Vector((1,1,.6)).normalized();M=v.to_track_quat('Z','Y').to_matrix();V=[];n=10
+    for i in range(n):a=i/n*TAU+math.pi/2;q=.68 if i%2==0 else .4;V.append(tuple(M@Vector((math.cos(a)*q,math.sin(a)*q,0))))
+    V+=[tuple(M@Vector((0,0,.26))),tuple(M@Vector((0,0,-.2)))];ag(V,[(i,(i+1)%n,10) for i in range(n)]+[((i+1)%n,i,11) for i in range(n)],mat('#ffc62e',.25),pah=.07)
 # ---------- kayan zeminler: 6x6 karelik desen, kenarları birleşir ----------
 NP=6
 def dose(o,k=2):
@@ -617,7 +644,7 @@ def z_su(g):
 def boyut(en,boy,h,p=26):return((en+boy)*32+2*p+22,(en+boy)*16+h+p+10,boy*32+p,h+p)
 L={}
 def ekle(ad,f,en,boy,h,S=2,golge=1,p=26):L[ad]=(f,*boyut(en,boy,h,p),S,golge)
-for a,en,boy,h in(('ev',3,2,96),('ambar',2,2,84),('pano',2,1,66),('tezgah',2,1,70),('degirmen',2,2,100),('firin',2,2,88),('mandira',2,2,74),('mutfak',2,2,80),('dokuma',2,2,76),('kumes',3,2,46),('ahir',3,2,46),('agil',3,2,46),('cicek',1,1,20),('saman',1,1,34),('korkuluk',1,1,58),('elma',1,1,72),('golet',2,2,24),('cesme',3,2,52),('degirmenk',3,2,78),('saat',3,2,142),('sahne',3,2,104),('temel',3,2,44),('tarla',1,1,8),('agac1',1,1,84),('agac2',1,1,78),('agac3',1,1,90),('agac4',1,1,80),('cam1',1,1,90),('cam2',1,1,78),('cali',1,1,24)):ekle(a,globals()[a],en,boy,h,p=44 if a[:3] in('aga','cam','elm') else 26)
+for a,en,boy,h in(('ev',3,2,96),('ambar',2,2,84),('pano',2,1,66),('tezgah',2,1,70),('degirmen',2,2,100),('firin',2,2,88),('mandira',2,2,74),('mutfak',2,2,80),('dokuma',2,2,76),('kumes',3,2,46),('ahir',3,2,46),('agil',3,2,46),('cicek',1,1,20),('saman',1,1,34),('korkuluk',1,1,58),('elma',1,1,72),('elma0',1,1,72),('golet',2,2,24),('cesme',3,2,52),('degirmenk',3,2,78),('saat',3,2,142),('sahne',3,2,104),('temel',3,2,44),('tarla',1,1,8),('agac1',1,1,84),('agac2',1,1,78),('agac3',1,1,90),('agac4',1,1,80),('cam1',1,1,90),('cam2',1,1,78),('cali',1,1,24)):ekle(a,globals()[a],en,boy,h,p=44 if a[:3] in('aga','cam','elm') else 26)
 ekle('agil_on',agil_on,3,2,24,golge=0)
 for k in range(8):ekle(f'degirmen_kol{k}',lambda g,k=k:degirmen_kol(g,k),2,2,130,golge=0)
 for k in range(4):ekle(f'cark{k}',lambda g,k=k:carkk(g,k),3,2,60,golge=0)
@@ -635,7 +662,7 @@ L['kamyon_dolu']=(lambda g:kamyon(g,1),150,120,56,54,2,1);L['kamyon_bos']=(lambd
 L['citx']=(citx,60,60,12,34,2,1);L['city']=(city,60,60,42,34,2,1);L['kopru']=(kopru,260,160,80,34,2,1)
 for k in range(8):L[f'ot{k}']=(lambda g,k=k:ot(g,k),40,40,20,14,2,1)
 for k in range(3):L[f'tas{k}']=(lambda g,k=k:tasl(g,k),56,44,28,12,2,1)
-for a in('bugday','misir','havuc','cilek','domates','kabak','yumurta','sut','yun','un','ekmek','misirek','kek','yag','peynir','recel','sos','kazak','para','hediye','su'):L['i_'+a]=(globals()['i_'+a],72,72,36,36,2,0)
+for a in('bugday','misir','havuc','cilek','domates','kabak','yumurta','sut','yun','elma','turta','orak','yildiz','un','ekmek','misirek','kek','yag','peynir','recel','sos','kazak','para','hediye','su'):L['i_'+a]=(globals()['i_'+a],72,72,36,36,2,0)
 for a in('cim','orman','toprak','meydan','su'):L['z_'+a]=(globals()['z_'+a],NP*64,NP*32,NP*32,0,1.5,0)
 if __name__=='__main__':
     cik=sys.argv[1];ad=sys.argv[2:] or list(L);bilgi={}
