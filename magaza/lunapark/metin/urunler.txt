@@ -1,0 +1,25 @@
+ÜRÜNLER (hepsi tek seferlik ürün; kimlikler BİREBİR aynı olmalı)
+Fiyatlar öneridir, sen değiştirebilirsin. Oyundaki fiyat Google Play'den gelir.
+
+Kimlik      İngilizce ad       Türkçe ad                  Öneri
+baslangic   Starter gift       Başlangıç hediyesi         1,99 USD
+para1       Small cash pack    Küçük para paketi          0,99 USD
+para2       Medium cash pack   Orta para paketi           3,99 USD
+para3       Large cash pack    Büyük para paketi          9,99 USD
+kart        Park Pass          Park Kartı                 5,99 USD
+reklamsiz   No forced ads      Zorunlu reklam yok         2,99 USD
+
+Açıklama baslangic (EN): Cash and a mechanic for your park. One time only.
+Açıklama baslangic (TR): Parkın için para ve bir tamirci. Yalnızca bir kez.
+Açıklama para paketleri (EN): In-game cash for the park you are in.
+Açıklama para paketleri (TR): İçinde olduğun park için oyun parası.
+Açıklama kart (EN): 50% more ticket income, no forced ads and up to 8 hours of earnings while away.
+Açıklama kart (TR): Biletlerden %50 fazla kazanç, zorunlu reklam yok, sen yokken 8 saate kadar kazanç.
+Açıklama reklamsiz (EN): Removes the ad after every 2 levels. Optional reward ads stay.
+Açıklama reklamsiz (TR): Her 2 seviyede çıkan reklamı kaldırır. İsteğe bağlı ödüllü reklam kalır.
+
+ADMOB
+Uygulama: Pocket Fairground, Android
+Reklam birimi 1: Ödüllü (Rewarded)
+Reklam birimi 2: Geçiş (Interstitial), video açık
+Gizlilik ve mesajlaşma: Avrupa onay mesajını yayınla.

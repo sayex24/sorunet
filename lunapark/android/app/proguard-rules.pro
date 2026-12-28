@@ -1,0 +1,1 @@
+-keepclassmembers class com.pocketfairground.game.** { @android.webkit.JavascriptInterface <methods>; }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Pocket Fairground</string>
+  <!-- AdMob kimlikleri app/build.gradle dosyasında -->
+  <string name="gizlilik_adresi" translatable="false">https://sayex24.github.io/sorunet/lunapark/gizlilik.html</string>
+</resources>

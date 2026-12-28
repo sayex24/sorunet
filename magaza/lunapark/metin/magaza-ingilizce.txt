@@ -1,0 +1,34 @@
+UYGULAMA ADI (App name)
+Pocket Fairground: Theme Park
+
+KISA AÇIKLAMA (Short description)
+Build rides, lay paths and run your own funfair, from meadow to snowy hills.
+
+TAM AÇIKLAMA (Full description)
+An empty field, a small budget and a gate on a busy road. Turn it into a funfair people queue for.
+
+Place your first carousel, lay a path to it and watch the visitors arrive. They ride, they queue, they get hungry, and they tell you what they want. Keep them happy and the park grows.
+
+BUILD
+• 12 rides, from carousel and bouncy castle to Ferris wheel and roller coaster
+• Food stalls, toilets, flowers, lamps and fountains
+• Paths you draw with your finger
+• More land as your park grows
+
+RUN
+• Upgrade rides, repair breakdowns and set up shop where the crowds are
+• Hire a mechanic and a bear mascot
+• Tap any visitor to see what they need
+• Launch fireworks in the evening
+• Rain brings out the umbrellas and sends people to covered rides
+
+GROW
+• Every level brings three goals. Finish them to level up and unlock new rides
+• 3 parks: green meadow, sunny seaside and snowy hills
+• Your park earns a little while you are away
+• Play offline, in English or Turkish
+
+Pocket Fairground is free to play. It contains ads and optional in-app purchases.
+
+SÜRÜM NOTU (Release notes)
+Opening day! Three parks and twelve rides are waiting for visitors.

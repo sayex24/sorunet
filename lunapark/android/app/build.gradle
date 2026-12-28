@@ -1,0 +1,31 @@
+plugins{id 'com.android.application' version '8.13.0'}
+def imza=new Properties();def f=rootProject.file('imza.properties');if(f.exists())f.withInputStream{imza.load(it)}
+/* AdMob kimlikleri: normal derlemede Google'ın deneme reklamları, herkese açık sürümde (-Pyayin) gerçek reklamlar */
+def yayin=project.hasProperty('yayin')
+def admob=[uygulama:'ca-app-pub-3940256099942544~3347511713',odullu:'ca-app-pub-3940256099942544/5224354917',gecis:'ca-app-pub-3940256099942544/1033173712']
+/* Pocket Fairground'ın kendi AdMob kimlikleri açılınca buraya: yayin için gerçek, diğerlerinde deneme */
+if(yayin)throw new GradleException('Pocket Fairground için gerçek AdMob kimlikleri henüz girilmedi')
+/* -Ptest: ana ekranda "bölüm seç" düğmesi görünür. Mağaza dosyasında kullanılmaz */
+def testli=project.hasProperty('test')
+logger.lifecycle(yayin?'REKLAM: GERÇEK (herkese açık sürüm)':'REKLAM: DENEME (kapalı test)')
+android{
+  namespace 'com.pocketfairground.game'
+  compileSdk 36
+  defaultConfig{applicationId 'com.pocketfairground.game';minSdk 24;targetSdk 36;versionCode 1;versionName '1.0.0'
+    admob.each{k,v->resValue 'string','admob_'+k,v}
+    resValue 'bool','testli',testli.toString()}
+  signingConfigs{yukleme{if(f.exists()){storeFile rootProject.file(imza.dosya);storePassword imza.sifre;keyAlias imza.ad;keyPassword imza.sifre}}}
+  buildTypes{release{minifyEnabled true;shrinkResources true;proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),'proguard-rules.pro';if(f.exists())signingConfig signingConfigs.yukleme}}
+  buildFeatures{resValues true}
+  compileOptions{sourceCompatibility 17;targetCompatibility 17}
+  sourceSets.main.assets.srcDirs=[layout.buildDirectory.dir('oyun')]
+}
+/* oyunun web dosyaları iki klasör yukarıdan kopyalanır, elle taşımaya gerek yok */
+def oyun=tasks.register('oyunuKopyala',Sync){from(rootProject.file('..')){include 'index.html','mantik.js','cizim.js','ses.js','oyun.js','f/*.woff2'};into layout.buildDirectory.dir('oyun/oyun')}
+tasks.named('preBuild'){dependsOn oyun}
+dependencies{
+  implementation 'androidx.webkit:webkit:1.14.0'
+  implementation 'com.android.billingclient:billing:9.2.1'
+  implementation 'com.google.android.gms:play-services-ads:25.6.0'
+  implementation 'com.google.android.ump:user-messaging-platform:3.2.0'
+}

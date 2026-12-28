@@ -1,0 +1,5 @@
+/* Görseller ve simge için dolu park kaydı */
+const M=require('../mantik.js');
+exports.dolu=(park,ek={})=>{const S=M.yeni(park);S.lv=9;S.para=5e6;S.alan=3;S.mem=94;S.t=20;S.bulut=999;S.ekip={tamirci:1,maskot:1};M.hesap(S);for(const y of[12,8,4,1])for(let x=0;x<14;x++)M.yolKoy(S,x,y);for(let y=1;y<13;y++)M.yolKoy(S,7,y);
+for(const[k,x,y]of[['donme',5,6],['uzay',2,6],['zipzip',8,6],['kule',11,6],['hizli',3,2],['fincan',8,2],['carpisan',10,2],['gemi',5,10],['su',8,10],['misir',3,11],['korku',0,10],['burger',12,9],['wc',2,11],['havuz',0,2],['cicek',2,3],['lamba',13,7],['cicek',0,6],['cicek',0,7],['lamba',10,7],['dondurma',9,9],['cicek',3,10],['lamba',4,10],['cicek',10,6],['lamba',1,6],['cicek',4,7],['cicek',4,6],['agac',1,7],['cicek',13,6],['cicek',4,11],['lamba',2,10],['misir',11,9],['cicek',10,9],['agac',12,10],['cicek',13,10],['cicek',12,11],['cicek',13,2],['cicek',13,3]]){const o=M.koy(S,k,x,y);if(o&&M.TIP[k].tur!='sus')o.lv=2+(o.id%2)}
+for(let i=0;i<1500;i++)M.adim(S,.1);S.t=1020;S.para=48250;S.lv=ek.lv||8;S.al=[];S.tm={};Object.assign(S,ek);return M.paket(S)};

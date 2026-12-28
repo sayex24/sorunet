@@ -145,7 +145,7 @@ window.reklamBitti=k=>{const b=bek;bek=null;if(!b)return;sonR=Date.now();if(b.zo
 /* geçiş reklamı: her 2 seviyede bir, seviye kartı kapanınca; ödüllü reklamın hemen ardından gelmez */
 function gecis(f){if(++ayar.lvs<2||ayar.kart||ayar.rsiz||test||Date.now()-sonR<120e3)return f();ayar.lvs=0;yaz();reklam(1,f)}
 function ver(id){const u=URUN.find(u=>u.id==id);if(!u)return;if(u.n)S.para+=mik(u);if(id=='baslangic'){ayar.bas=1;S.ekip.tamirci=Math.max(1,S.ekip.tamirci)}if(id=='kart')ayar.kart=1;if(id=='reklamsiz')ayar.rsiz=1;carpan();gAn='';ui=0}
-window.alindi=(id,j,onayli)=>{const kalici=['baslangic','kart','reklamsiz'].includes(id);if(!ayar.jeton.includes(j)){if(!(kalici&&onayli&&ayar[{baslangic:'bas',kart:'kart',reklamsiz:'rsiz'}[id]]))ver(id);ayar.jeton=[...ayar.jeton,j].slice(-60);yaz()}if(!onayli&&A)A.onayla(id,j);if(alim){alim=null;Ses.cal('seviye');dukkan(t.alindi)}};
+window.alindi=(id,j,onayli)=>{const kalici=['baslangic','kart','reklamsiz'].includes(id);if(!ayar.jeton.includes(j)){if(!(kalici&&onayli&&ayar[{baslangic:'bas',kart:'kart',reklamsiz:'rsiz'}[id]]))ver(id);ayar.jeton=[...ayar.jeton,j].slice(-60);yaz()}/* kayıt diske insin, sonra onayla: arada kapanırsa alım sonraki açılışta yeniden gelir */if(!onayli&&A)setTimeout(()=>A.onayla(id,j),6000);if(alim){alim=null;Ses.cal('seviye');dukkan(t.alindi)}};
 window.alimOlmadi=y=>{if(alim||dkAcik){alim=null;dukkan(t.odeme[y]||'')}};window.fiyatlar=o=>{for(const u of URUN)if(o[u.id])u.f=o[u.id];if(dkAcik)dukkan()};window.haklar=(vip,rs)=>{if(rs&&!ayar.rsiz){ayar.rsiz=1;yaz()}};
 function satin(u,ad){if(A){alim=u;return A.al(u.id)}pencere(el('h2','',ad),el('p','bfiyat',u.f),el('p','',t.dene),dug(t.onay,()=>{ver(u.id);yaz();Ses.cal('seviye');dukkan(t.alindi)},'ana'),dug(t.vaz,()=>dukkan()))}
 const dkKapa=()=>{dkAcik=0;q('.kutu').classList.remove('dk');kapa();ui=0};
@@ -160,6 +160,7 @@ function dukkan(not=''){kapat();carpan();const o=M.bedava(S),h=kalan(),L=el('div
  const kp=dug(t.kapat,dkKapa,'ana');kp.id='dkapa';pencere(b,not?el('p','not',not):null,L,A?a:el('p','kucuk',t.demo),kp);dkAcik=1;q('.kutu').classList.add('dk')}
 const ikiKat=()=>reklam(0,()=>{ayar.bo=IKI;carpan();yaz();Ses.cal('seviye');dkKapa();toz(t.iki+' ×2!')},dukkan);
 $('dkn').onclick=$('para').onclick=()=>{Ses.uyan();Ses.cal('tik');dukkan()};$('ikib').onclick=()=>{Ses.uyan();Ses.cal('tik');if(ayar.bo>0)dukkan();else ikiKat()};
+window.kenar=(l,r,u)=>{const s=$('app').style;s.setProperty('--sl',l+'px');s.setProperty('--sr',r+'px');s.setProperty('--su',u+'px')};
 window.geri=()=>{if(bek)return;if(dkAcik)return dkKapa();if(!$('perde').hidden){if(ayar.dil&&S.bina.length)kapa();return}if(!$('alt').hidden){if(A)A.cik()}else kapat()};
 /* ---------- parmak: kaydır, yakınlaştır, dokun ---------- */
 const bul=(a,b)=>{const[p,r]=dunya(a,b);let e=null;for(const o of S.bina){const y=M.TIP[o.k],[ox,oy]=C.P(o.x,o.y),X=p-ox,Y=r-oy,w0=-y.boy*32,w1=y.en*32,alt=(y.en+y.boy)*16;if(X<w0||X>w1||Y>alt||Y<-C.BOY[o.k]*.86+alt*.35)continue;const u=(X<0?-X/2:X/2);const ust=y.tur=='oyun'?-C.BOY[o.k]*.8:-C.BOY[o.k]*.7;if(Y>alt-Math.abs(X-(w0+w1)/2)*.5+4||Y<ust)continue;const s=o.x+o.y+Math.min(y.en,y.boy);if(!e||s>e.s)e={o,s}}return e&&e.o};

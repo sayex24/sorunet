@@ -1,0 +1,32 @@
+MAĞAZA AYARLARI
+Kategori: Oyun > Simülasyon
+E-posta: sirinb2434@gmail.com  (Dolmuş Kaptanı'nda kullandığın adres)
+Gizlilik politikası: https://sayex24.github.io/sorunet/lunapark/gizlilik.html
+
+REKLAMLAR: Evet, reklam içeriyor.
+UYGULAMA ERİŞİMİ: Bütün özellikler özel erişim olmadan kullanılabilir.
+HEDEF KİTLE: 13-15, 16-17, 18 ve üzeri. 13 yaş altını seçme.
+Oyun sevimli göründüğü için Google "çocuklara da çekici gelebilir" uyarısı verebilir.
+Hedef kitle 13+ kalsın; soru gelirse bana ekran görüntüsünü at, birlikte cevaplayalım.
+
+İÇERİK DERECELENDİRME (dürüst cevapla, yanlış cevap uygulamayı kaldırtabilir)
+Kategori: Oyun
+Şiddet, parçalanma, kan: Hayır.
+Korku: Yok. Perili köşk yalnızca çizgi film tarzı bir oyuncak binası.
+Cinsellik, küfür, uyuşturucu, alkol, kumar: Hayır.
+Kullanıcılar arası iletişim, konum paylaşımı: Hayır.
+Dijital ürün satın alma: Evet. Rastgele ödül kutusu: Hayır.
+Çıkacak yaş derecesini Google belirler. Düşük çıkması hedef kitleyi değiştirmez.
+
+REKLAM KİMLİĞİ: Evet, kullanıyor. Amaç: Reklam, Analiz, Sahteciliği önleme.
+HABER, SAĞLIK, FİNANS, DEVLET UYGULAMASI: Hayır.
+
+VERİ GÜVENLİĞİ
+Veri topluyor veya paylaşıyor mu: Evet (Google AdMob nedeniyle)
+Aktarım sırasında şifreli: Evet
+Hesap oluşturma: Yok
+Toplanan ve paylaşılan, zorunlu, amaç Reklam + Analiz + Sahteciliği önleme:
+  - Yaklaşık konum (IP adresinden)
+  - Uygulama etkileşimleri
+  - Kilitlenme kayıtları ve teşhis
+  - Cihaz kimlikleri
