@@ -1,5 +1,5 @@
 """Play Console için Chrome'daki Claude'a verilecek komut sayfasını üretir: python3 komut.py <çıktı.html>"""
-import sys,html,json
+import sys,html,json,os
 KURAL='''KURALLAR (hepsine uy):
 - Yalnız {ad} uygulamasında çalış. Hesaptaki başka uygulamalara dokunma, hiçbir şeyi silme.
 - Ödeme, banka, vergi, kimlik doğrulama ekranlarına girme. Hiçbir sözleşmeyi, politika ya da ihracat beyanını benim yerime kabul etme: o kutulara gelince dur, ne yazdığını kısaca söyle, ben işaretleyeyim.
@@ -23,6 +23,7 @@ FORM='''3) UYGULAMA İÇERİĞİ (Politika > Uygulama içeriği):
   Hem toplanan hem paylaşılan veriler: Yaklaşık konum; Uygulama etkileşimleri; Kilitlenme kayıtları; Teşhis; Cihaz veya diğer kimlikler.
   Hepsi için: geçici işlenmiyor, toplanması zorunlu, amaç Reklam veya pazarlama + Analiz + Sahtekârlığı önleme.
   Bunların kaynağı Google AdMob. Başka veri işaretleme.'''
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 def oku(g,d):
     x=open(f'{g}/metin/magaza-{d}.txt',encoding='utf-8-sig').read().split('\n');i=[k for k,l in enumerate(x) if l.startswith(('TAM AÇIKLAMA','SÜRÜM NOTU'))]
     return x[1],x[4],'\n'.join(x[i[0]+1:i[1]]).strip(),x[i[1]+1]
