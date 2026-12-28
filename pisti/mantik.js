@@ -5,7 +5,7 @@ const T=k=>k/13|0,N=k=>k%13,VALE=10,deger=k=>k==40?2:k==35?3:N(k)==0||N(k)==VALE
 const rasgele=t=>()=>{t=t+0x6D2B79F5|0;let r=Math.imul(t^t>>>15,1|t);r=r+Math.imul(r^r>>>7,61|r)^r;return((r^r>>>14)>>>0)/4294967296};
 function dagit(S){for(const o of[1-S.dag,S.dag]){const L=S.d.splice(0,4);S.el[o]=L;S.gor[o].push(...L)}S.sira=1-S.dag}
 /* dag: dağıtan oyuncu; öbürü başlar */
-function yeni(tohum,dag=0){const r=rasgele(tohum),d=Array.from({length:52},(_,i)=>i);for(let i=51;i>0;i--){const j=r()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}
+function yeni(tohum,dag=0,deste=null){/* deste: sunucunun güvenli karıştırdığı 52 kart; 32 bitlik tohum canlı oyunda tahmin edilebilirdi */const d=deste?deste.slice():Array.from({length:52},(_,i)=>i);if(!deste){const r=rasgele(tohum);for(let i=51;i>0;i--){const j=r()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}}
  /* açık kart vale olmasın: desteden vale olmayan ilk kartla yer değiştirir */
  if(N(d[3])==VALE){const j=d.findIndex((k,i)=>i>3&&N(k)!=VALE);[d[3],d[j]]=[d[j],d[3]]}
  const S={d,m:d.splice(0,4),kap:3,el:[[],[]],al:[[],[]],ps:[[],[]],gor:[[],[]],son:-1,dag,sira:1-dag,bit:0};for(const g of S.gor)g.push(S.m[3]);dagit(S);return S}

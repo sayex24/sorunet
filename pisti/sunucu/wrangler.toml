@@ -1,0 +1,23 @@
+name = "pisti-ocagi"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[vars]
+GID = "783767253508-h0iglvid115aussaguuakdjcptr9rfiv.apps.googleusercontent.com"
+PROJE = "pisti-ocagi-47323"
+VT = "https://pisti-ocagi-47323-default-rtdb.europe-west1.firebasedatabase.app"
+
+[[durable_objects.bindings]]
+name = "OYUNCU"
+class_name = "Oyuncu"
+[[durable_objects.bindings]]
+name = "MASA"
+class_name = "Masa"
+[[durable_objects.bindings]]
+name = "SIRA"
+class_name = "Sira"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Oyuncu", "Masa", "Sira"]
