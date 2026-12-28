@@ -60,8 +60,17 @@ public class MainActivity extends Activity implements PurchasesUpdatedListener {
     if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::geriBas);
     odeme = BillingClient.newBuilder(this).setListener(this).enableAutoServiceReconnection()
         .enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build()).build();
-    izinAl();
+    izinAl(); if (b == null) davetAl(getIntent());
   }
+  /** Davet bağlantısı: /o/KOD. Kod, sayfa açılınca oyuna verilir */
+  String davet;
+  void davetAl(Intent i) {
+    if (i == null || !Intent.ACTION_VIEW.equals(i.getAction()) || i.getData() == null || i.getData().getPath() == null) return;
+    java.util.regex.Matcher m = java.util.regex.Pattern.compile("^/o/([A-Z2-9]{5})/?$").matcher(i.getData().getPath());
+    if (m.find()) { davet = m.group(1); davetVer(); }
+  }
+  void davetVer() { if (sayfa && davet != null) { js("davet(" + JSONObject.quote(davet) + ")"); davet = null; } }
+  @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); davetAl(i); }
 
   void kenar() { if (sayfa) js("kenar(" + sol + "," + sag + "," + ustu + ")"); }
   @SuppressWarnings("deprecation") void tamEkran() {
@@ -77,7 +86,7 @@ public class MainActivity extends Activity implements PurchasesUpdatedListener {
     web.setWebViewClient(new WebViewClient() {
       @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return yol.shouldInterceptRequest(r.getUrl()); }
       @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { if (r.getUrl().toString().startsWith("https://appassets.androidplatform.net/")) return false; ac(r.getUrl().toString()); return true; }
-      @Override public void onPageFinished(WebView v, String u) { if (!sayfa) { sayfa = true; kenar(); odemeBaglan(); } }
+      @Override public void onPageFinished(WebView v, String u) { if (!sayfa) { sayfa = true; kenar(); davetVer(); odemeBaglan(); } }
       @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { kok.removeView(v); v.destroy(); webKur(); return true; }
     });
     web.addJavascriptInterface(new Kopru(), "Android");

@@ -1,4 +1,4 @@
-import{DurableObject}from'cloudflare:workers';import{kimlik}from'./kimlik.js';import{Oyuncu}from'./oyuncu.js';import{Masa}from'./masa.js';import{Satin,URUN,iadeler}from'./satin.js';export{Oyuncu,Masa,Satin};
+import{DurableObject}from'cloudflare:workers';import{kimlik}from'./kimlik.js';import{Oyuncu}from'./oyuncu.js';import{Masa}from'./masa.js';import{davet}from'./davet.js';import{Satin,URUN,iadeler}from'./satin.js';export{Oyuncu,Masa,Satin};
 const HARF='ABCDEFGHJKMNPRSTUVYZ23456789',kodYap=()=>{let s='';while(s.length<5){const b=crypto.getRandomValues(new Uint8Array(1))[0];if(b<252)s+=HARF[b%28]}return s},BAHIS=[100,500,1000,5000];
 /* bekleme yeri: her bedel için bir tane */
 export class Sira extends DurableObject{
@@ -6,7 +6,7 @@ export class Sira extends DurableObject{
  async cik(kod){const b=await this.ctx.storage.get('b');if(b&&b.kod===kod)await this.ctx.storage.delete('b')}}
 const KOK=new Set(['https://appassets.androidplatform.net']),kokT=(r,e)=>{const o=r.headers.get('Origin');return o&&(KOK.has(o)||(e.DENEME==='1'&&/^http:\/\/127\.0\.0\.1:\d+$/.test(o)))?o:null};
 export default{async fetch(r,env){const u=new URL(r.url),kok=kokT(r,env),B={'Access-Control-Allow-Origin':kok||'null','Access-Control-Allow-Headers':'authorization,content-type','Access-Control-Max-Age':'86400',Vary:'Origin','Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'},don=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:B});
- if(r.method=='OPTIONS')return new Response(null,{status:kok?204:403,headers:B});if(u.pathname=='/')return new Response('Pişti Ocağı');if(!kok)return don({hata:'kok'},403);
+ if(r.method=='OPTIONS')return new Response(null,{status:kok?204:403,headers:B});if(r.method=='GET'){const d=davet(u,r);if(d)return d}if(u.pathname=='/')return new Response('Pişti Ocağı');if(!kok)return don({hata:'kok'},403);
  try{const m=/^\/masa\/([A-Z2-9]{5})$/.exec(u.pathname);if(m){if(r.headers.get('Upgrade')!='websocket')return don({hata:'ws'},426);const p=(r.headers.get('Sec-WebSocket-Protocol')||'').split(',').map(s=>s.trim()),k=p[0]=='pisti'&&await kimlik(p[1],env);if(!k)return don({hata:'kimlik'},401);const h=new Headers(r.headers);h.set('x-uid',k.uid);return env.MASA.get(env.MASA.idFromName(m[1])).fetch(new Request(r.url,{headers:h}))}
   const a=/^\/api\/([a-z]+)$/.exec(u.pathname);if(!a||r.method!='POST')return don({hata:'yol'},404);const t=(r.headers.get('Authorization')||'').replace(/^Bearer /,''),k=await kimlik(t,env);if(!k)return don({hata:'kimlik'},401);const g=await r.text();if(g.length>2000)return don({hata:'uzun'},413);let q={};try{q=JSON.parse(g||'{}')}catch(e){}if(!q||typeof q!='object')q={};const oy=env.OYUNCU.get(env.OYUNCU.idFromName(k.uid));
   switch(a[1]){

@@ -12,3 +12,8 @@
 ## Gold satışı (1.1.0, kapalı)
 - `sunucu/src/satin.js`: jeton Google Play'e sorulur, tek hesaba bir kez verilir, sunucu tüketir, 4 saatte bir iadeler geri alınır. Testler: `sunucu/satin-test.js`, `arac/satin.js` (8798, `.dev.vars.satin` içinde DENEME, SATIS=1, GP, GOOGLE_ANAHTAR).
 - Açmak için: Cloudflare gizli değişkeni GOOGLE_ANAHTAR (hizmet hesabı JSON), wrangler.toml SATIS=1 ve GOOGLE_MASA=1, Play'de gold1/2/3 etkin, mağaza yazısından "satın alınamaz" çıkar, IARC ve uygulama erişimi (test hesabı) yenilenir. Uygulama güncellemesi gerekmez.
+
+## Davet bağlantısı (1.1.0)
+- `sunucu/src/davet.js`: `/o/KOD` sayfası, WhatsApp önizlemesi ve `/.well-known/assetlinks.json`. Uygulama `/o/` bağlantılarını açar, kod `window.davet(kod)` ile oyuna gelir. Test: `arac/davet.js`.
+- Bedava odada iki telefon da oyunun başındayken başlar (`uz` iletisi).
+- Eksik: Google'ın ÖNCEKİ imza anahtarının SHA-256'sı `IZ` listesine eklenmeli (eski Android'de bağlantı doğrudan açılsın diye; yoksa web sayfasındaki "Oyunu aç" çalışır).

@@ -17,8 +17,10 @@ export class Masa extends DurableObject{
   if(o<0){if(D.faz!='bekle'||D.p.length>1)return don('dolu');if(!this.soket(0).length&&D.bahis)return don('bos');const k=await this.oy(uid).kim();if(!k)return don('profil');if(k.masa)return don('mesgul');if(D.p.length>1)return don('dolu');D.p.push(uid);o=1}
   for(const w of this.soket(o))try{w.close(4001,'yeni')}catch(e){}
   this.ctx.acceptWebSocket(b,[String(o)]);b.serializeAttachment({o,D});D.kop[o]=0;
-  if(D.faz=='bekle'){if(D.p.length==2&&!D.bas){D.bas=1;this.ctx.waitUntil(this.basla())}else b.send('{"t":"bekle"}')}else{b.send(JSON.stringify(this.kur(o,0)));if(D.faz=='bitti'&&D.sonuc)b.send(JSON.stringify(D.sonuc[o]));this.yolla(1-o,{t:'kop',v:0})}
+  if(D.faz=='bekle'){if(D.uz)D.uz[o]=0;if(!this.hazirsa())b.send('{"t":"bekle"}')}else{b.send(JSON.stringify(this.kur(o,0)));if(D.faz=='bitti'&&D.sonuc)b.send(JSON.stringify(D.sonuc[o]));this.yolla(1-o,{t:'kop',v:0})}
   await this.sakla();return new Response(null,{status:101,webSocket:a,headers:{'Sec-WebSocket-Protocol':'pisti'}})}
+ /* iki oyuncu da masada olunca başlar. Bedava odada kodu yollayan WhatsApp'tayken (uz) dönmesi beklenir */
+ hazirsa(){const D=this.D;if(D.faz!='bekle'||D.bas||D.p.length<2||(!D.bahis&&D.uz&&(D.uz[0]||D.uz[1]))||[0,1].some(o=>!this.soket(o).some(w=>w.readyState===1)))return false;D.bas=1;this.ctx.waitUntil(this.basla());return true}
  async basla(){const D=this.D;for(const o of[0,1])D.k[o]=D.bot&&o?{ad:'Usta Rıza',av:'a_riza',no:0,lp:0}:await this.oy(D.p[o]).kim();
   if(D.bahis){const h=[];for(const o of[0,1]){if(D.bot&&o)continue;h[o]=await this.oy(D.p[o]).yatir(D.kod,D.bahis)}if(h.some(x=>x)){for(const o of[0,1])if(!(D.bot&&o)&&!h[o])await this.oy(D.p[o]).ode(D.kod,D.bahis,null);for(const o of[0,1]){this.yolla(o,{t:'hata',h:h[o]||'bos'})}return this.kapat()}}
   D.faz='oyun';await this.elAc(1)}
@@ -29,10 +31,11 @@ export class Masa extends DurableObject{
  async webSocketMessage(w,m){const a=w.deserializeAttachment(),D=this.D;if(!a||!D||typeof m!='string'||m.length>200)return;let q;try{q=JSON.parse(m)}catch(e){return}const o=a.o;
   if(q.t=='h'){if(D.faz=='oyun'&&Number.isInteger(q.k))await this.hamle(o,q.k,w)}
   else if(q.t=='e'){const n=Date.now();if(Number.isInteger(q.e)&&q.e>=0&&q.e<60&&n-D.em[o]>1000){D.em[o]=n;this.yolla(1-o,{t:'e',e:q.e})}}
+  else if(q.t=='uz'){if(D.faz=='bekle'&&!D.bas){D.uz=D.uz||[0,0];D.uz[o]=q.v?1:0;if(!this.hazirsa())await this.sakla()}}
   else if(q.t=='dv'){if(D.faz=='oyun'&&this.S.bit){D.dv[o]=1;if(D.dv[1-o]||D.bot)await this.sonraki();else await this.sakla()}}
   else if(q.t=='bot'){if(D.faz=='bekle'&&!D.bas&&o==0&&D.p.length==1&&D.bahis&&D.bahis<=500&&Date.now()-D.t>(this.env.DENEME==='1'?1500:15000)){D.bas=1;D.bot=1;D.p[1]='';await this.env.SIRA.get(this.env.SIRA.idFromName('g'+D.bahis)).cik(D.kod);await this.basla()}}
   else if(q.t=='rov'){if(D.faz=='bitti'&&!D.bahis&&!D.kacti){D.rov[o]=1;if(D.rov[1-o]){D.faz='oyun';D.sk=[0,0];D.rov=[0,0];D.sonuc=null;D.el++;await this.elAc(1)}else{this.yolla(1-o,{t:'rov'});await this.sakla()}}}
-  else if(q.t=='ayril'){if(D.faz=='oyun')await this.bitir(1-o,'ayrildi');else if(D.faz=='bitti'){D.kacti=1;this.yolla(1-o,{t:'gitti'})}else if(o==0&&!D.bas)await this.vazgec();try{w.close(1000,'')}catch(e){}}}
+  else if(q.t=='ayril'){if(D.faz=='oyun')await this.bitir(1-o,'ayrildi');else if(D.faz=='bitti'){D.kacti=1;this.yolla(1-o,{t:'gitti'})}else if(!D.bas){if(o==0)await this.vazgec();else{D.p.length=1;await this.sakla(1)}}try{w.close(1000,'')}catch(e){}}}
  async hamle(o,k,w){const D=this.D,s=this.S;const e=s.bit?null:P.oyna(s,o,k);if(!e){if(w)w.send(JSON.stringify(this.kur(o,0)));return}D.hs.push([o,k]);const n=Date.now(),h=e.bit?P.hesap(s):null;if(e.bit)D.sk=D.sk.map((v,i)=>v+h[i].t);
   D.son=n+(e.bit?9000:SURE)+1000+(e.al?1700:0)+(e.p?1300:0)+(e.dag?800:0)+(e.bit?2500:0);const pu=e.bit?D.sk:this.puan();await this.sakla(e.bit);
   for(const i of[0,1])this.yolla(i,{t:'h',o,k,n:D.hs.length,al:e.al?1:0,p:e.p,dag:e.dag?s.el[i]:null,kalan:e.kalan?1:0,sira:s.sira,puan:pu,bit:e.bit,h,sk:e.bit?D.sk:null});
