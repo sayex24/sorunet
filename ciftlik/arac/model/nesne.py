@@ -783,9 +783,16 @@ def i_orak(g):
     for i in range(n):k=i*4;F+=[(k,k+4,k+6,k+2),(k+1,k+3,k+7,k+5),(k+2,k+6,k+7,k+3),(k,k+1,k+5,k+4)]
     ag(V,F,m,duz=False);p=o+d*math.cos(-.6)*.43+u*math.sin(-.6)*.43;cubuk(p,p-d*.12-u*.5,.075,mat('#ff7a5c',.4),.085,16);cubuk(p+u*.04,p-d*.02-u*.07,.085,g.sar,.085,16)
 def i_yildiz(g):
-    v=Vector((1,1,.6)).normalized();M=v.to_track_quat('Z','Y').to_matrix();V=[];n=10
-    for i in range(n):a=i/n*TAU+math.pi/2;q=.68 if i%2==0 else .4;V.append(tuple(M@Vector((math.cos(a)*q,math.sin(a)*q,0))))
-    V+=[tuple(M@Vector((0,0,.26))),tuple(M@Vector((0,0,-.2)))];ag(V,[(i,(i+1)%n,10) for i in range(n)]+[((i+1)%n,i,11) for i in range(n)],mat('#ffc62e',.25),pah=.07)
+    """seviye rozeti: dört yapraklı yonca"""
+    v=Vector((1,1,.35)).normalized();r=Vector((1,-1,0)).normalized();u=v.cross(r);u=u if u.z>0 else -u;yp=mat('#5cc05a',.3,'gurultu','#48ae4c',3,.05);ic=mat('#8fe07e',.4)
+    P=[r*.05-u*.1+v*-.05,r*.12-u*.4,r*.26-u*.68];[cubuk(P[i],P[i+1],.055,yp,.05,12) for i in range(2)]
+    for q in range(4):
+        a=q*math.pi/2+math.pi/4;d=r*math.cos(a)+u*math.sin(a);e=-r*math.sin(a)+u*math.cos(a);V=[];n=40
+        for k,(o,z) in enumerate(((.02,-.06),(1,-.05),(1.04,.02),(.92,.1),(.45,.13),(.02,.1))):
+            for i in range(n):
+                t=i/n*TAU;R=.5*(1-.0)*(abs(math.sin(t))*math.sqrt(abs(math.cos(t)))/(math.sin(t)+1.4)-math.sin(t)*.9+1.0) if 0 else 1
+                hx=16*math.sin(t)**3/17;hy=(13*math.cos(t)-5*math.cos(2*t)-2*math.cos(3*t)-math.cos(4*t))/17;c=d*(.33+.31*hy*o)+e*.31*hx*o+v*z;V.append(tuple(c))
+        ag(V,[(k*n+i,k*n+(i+1)%n,(k+1)*n+(i+1)%n,(k+1)*n+i) for k in range(5) for i in range(n)]+[tuple(range(n)),tuple(5*n+i for i in range(n))],yp,duz=True);cubuk(d*.12+v*.12,d*.42+v*.135,.018,ic,.006,8)
 # ---------- kayan zeminler: 6x6 karelik desen, kenarları birleşir ----------
 NP=6
 def dose(o,k=2):

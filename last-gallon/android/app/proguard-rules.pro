@@ -1,1 +1,0 @@
--keepclassmembers class com.lastgallon.game.** { @android.webkit.JavascriptInterface <methods>; }

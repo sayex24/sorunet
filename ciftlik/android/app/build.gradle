@@ -21,7 +21,7 @@ android{
   sourceSets.main.assets.srcDirs=[layout.buildDirectory.dir('oyun')]
 }
 /* oyunun web dosyaları iki klasör yukarıdan kopyalanır, elle taşımaya gerek yok */
-def oyun=tasks.register('oyunuKopyala',Sync){from(rootProject.file('..')){include 'index.html','mantik.js','cizim.js','ses.js','resimler.js','oyun.js','f/*.woff2','g/*.webp'};into layout.buildDirectory.dir('oyun/oyun')}
+def oyun=tasks.register('oyunuKopyala',Sync){from(rootProject.file('..')){include 'index.html','mantik.js','cizim.js','ses.js','resimler.js','oyun.js','f/*.woff2','lisanslar.txt','g/*.webp'};into layout.buildDirectory.dir('oyun/oyun')}
 tasks.named('preBuild'){dependsOn oyun}
 dependencies{
   implementation 'androidx.webkit:webkit:1.14.0'

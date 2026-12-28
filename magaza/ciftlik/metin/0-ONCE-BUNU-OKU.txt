@@ -6,12 +6,11 @@ KLASÖRLER
 3  Görseller: simge, kapak ve ekran görüntüleri (İngilizce ve Türkçe).
 4  Metinler: mağaza yazıları, form cevapları, ürün listesi.
 5  İmza anahtarı: GİZLİ. Kaybetme, kimseye gönderme. Her güncellemede gerekir.
-6  Gizlilik sayfası: internette yayında olması gereken sayfa.
 
 YAYINDAN ÖNCE EKSİK OLANLAR
 [x] Gerçek Plum Hollow reklam kimlikleri AAB'nin içinde. APK'da Google'ın deneme reklamları var.
 [ ] AdMob'daki "Ödemelerle ilgili sorun" uyarısını kendin çöz.
-[ ] Gizlilik sayfası yayına alınır. Claude'a söyle, adresi açsın:
+[x] Gizlilik sayfası yayında:
     https://sayex24.github.io/sorunet/ciftlik/gizlilik.html
 [ ] APK gerçek telefonda baştan sona denenir.
 

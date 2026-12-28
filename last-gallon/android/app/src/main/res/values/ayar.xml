@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-  <string name="app_name">Last Gallon</string>
-  <!-- AdMob kimlikleri app/build.gradle dosyasında -->
-  <string name="gizlilik_adresi" translatable="false">https://sayex24.github.io/sorunet/last-gallon/gizlilik.html</string>
-</resources>
