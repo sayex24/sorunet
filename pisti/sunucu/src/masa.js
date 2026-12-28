@@ -1,7 +1,7 @@
 import{DurableObject}from'cloudflare:workers';import P from'../../mantik.js';
 /* Bir masa. Desteyi karıştırır, hamleyi denetler, süreyi tutar, ödülü dağıtır. Oyuncuya yalnız görebileceği kart gider.
 Durum kısa bir nesnedir (D): soketlere iliştirilir (uyuyunca kaybolmaz), arada ve kopunca kayda yazılır. */
-const SURE=15000,KOPMA=45000,rast=n=>{const u=new Uint32Array(1),s=4294967296-4294967296%n;do crypto.getRandomValues(u);while(u[0]>=s);return u[0]%n},deste=()=>{const d=Array.from({length:52},(_,i)=>i);for(let i=51;i>0;i--){const j=rast(i+1);[d[i],d[j]]=[d[j],d[i]]}return d};
+const SURE=15000,KOPMA=45000,REKLAM=100000,rast=n=>{const u=new Uint32Array(1),s=4294967296-4294967296%n;do crypto.getRandomValues(u);while(u[0]>=s);return u[0]%n},deste=()=>{const d=Array.from({length:52},(_,i)=>i);for(let i=51;i>0;i--){const j=rast(i+1);[d[i],d[j]]=[d[j],d[i]]}return d};
 export class Masa extends DurableObject{
  constructor(c,e){super(c,e);this.D=null;this.S=null;this.al=0;c.setWebSocketAutoResponse(new WebSocketRequestResponsePair('p','o'));c.blockConcurrencyWhile(async()=>{let D=await c.storage.get('d')||null;for(const w of c.getWebSockets()){const a=w.deserializeAttachment();if(a&&a.D&&(!D||a.D.sn>D.sn))D=a.D}this.D=D;this.al=await c.storage.getAlarm()||0;if(D&&D.faz=='oyun')this.kurS()})}
  kurS(){const D=this.D;this.S=P.yeni(0,D.el&1,D.d);for(const[o,k]of D.hs)P.oyna(this.S,o,k)}
@@ -17,7 +17,7 @@ export class Masa extends DurableObject{
   if(o<0){if(D.faz!='bekle'||D.p.length>1)return don('dolu');if(!this.soket(0).length&&D.bahis)return don('bos');const k=await this.oy(uid).kim();if(!k)return don('profil');if(k.masa)return don('mesgul');if(D.p.length>1)return don('dolu');D.p.push(uid);o=1}
   for(const w of this.soket(o))try{w.close(4001,'yeni')}catch(e){}
   this.ctx.acceptWebSocket(b,[String(o)]);b.serializeAttachment({o,D});D.kop[o]=0;
-  if(D.faz=='bekle'){if(D.uz)D.uz[o]=0;if(!this.hazirsa())b.send('{"t":"bekle"}')}else{b.send(JSON.stringify(this.kur(o,0)));if(D.faz=='bitti'&&D.sonuc)b.send(JSON.stringify(D.sonuc[o]));this.yolla(1-o,{t:'kop',v:0})}
+  if(D.faz=='bekle'){if(D.uz)D.uz[o]=0;if(!this.hazirsa())b.send('{"t":"bekle"}')}else{b.send(JSON.stringify(this.kur(o,0)));if(D.faz=='bitti'&&D.sonuc){b.send(JSON.stringify(D.sonuc[o]));if(D.kacti)b.send('{"t":"gitti"}');else if(D.rov[1-o])b.send('{"t":"rov"}')}this.yolla(1-o,{t:'kop',v:0})}
   await this.sakla();return new Response(null,{status:101,webSocket:a,headers:{'Sec-WebSocket-Protocol':'pisti'}})}
  /* iki oyuncu da masada olunca başlar. Bedava odada kodu yollayan WhatsApp'tayken (uz) dönmesi beklenir */
  hazirsa(){const D=this.D;if(D.faz!='bekle'||D.bas||D.p.length<2||(!D.bahis&&D.uz&&(D.uz[0]||D.uz[1]))||[0,1].some(o=>!this.soket(o).some(w=>w.readyState===1)))return false;D.bas=1;this.ctx.waitUntil(this.basla());return true}
@@ -34,7 +34,7 @@ export class Masa extends DurableObject{
   else if(q.t=='uz'){if(D.faz=='bekle'&&!D.bas){D.uz=D.uz||[0,0];D.uz[o]=q.v?1:0;if(!this.hazirsa())await this.sakla()}}
   else if(q.t=='dv'){if(D.faz=='oyun'&&this.S.bit){D.dv[o]=1;if(D.dv[1-o]||D.bot)await this.sonraki();else await this.sakla()}}
   else if(q.t=='bot'){if(D.faz=='bekle'&&!D.bas&&o==0&&D.p.length==1&&D.bahis&&D.bahis<=500&&Date.now()-D.t>(this.env.DENEME==='1'?1500:15000)){D.bas=1;D.bot=1;D.p[1]='';await this.env.SIRA.get(this.env.SIRA.idFromName('g'+D.bahis)).cik(D.kod);await this.basla()}}
-  else if(q.t=='rov'){if(D.faz=='bitti'&&!D.bahis&&!D.kacti){D.rov[o]=1;if(D.rov[1-o]){D.faz='oyun';D.sk=[0,0];D.rov=[0,0];D.sonuc=null;D.el++;await this.elAc(1)}else{this.yolla(1-o,{t:'rov'});await this.sakla()}}}
+  else if(q.t=='rov'){if(D.faz=='bitti'&&!D.bahis&&!D.kacti){D.rov[o]=1;if(D.rov[1-o]){D.faz='oyun';D.sk=[0,0];D.rov=[0,0];D.sonuc=null;D.bt=0;D.el++;await this.elAc(1)}else{this.yolla(1-o,{t:'rov'});await this.sakla()}}}
   else if(q.t=='ayril'){if(D.faz=='oyun')await this.bitir(1-o,'ayrildi');else if(D.faz=='bitti'){D.kacti=1;this.yolla(1-o,{t:'gitti'})}else if(!D.bas){if(o==0)await this.vazgec();else{D.p.length=1;await this.sakla(1)}}try{w.close(1000,'')}catch(e){}}}
  async hamle(o,k,w){const D=this.D,s=this.S;const e=s.bit?null:P.oyna(s,o,k);if(!e){if(w)w.send(JSON.stringify(this.kur(o,0)));return}D.hs.push([o,k]);const n=Date.now(),h=e.bit?P.hesap(s):null;if(e.bit)D.sk=D.sk.map((v,i)=>v+h[i].t);
   D.son=n+(e.bit?9000:SURE)+1000+(e.al?1700:0)+(e.p?1300:0)+(e.dag?800:0)+(e.bit?2500:0);const pu=e.bit?D.sk:this.puan();await this.sakla(e.bit);
@@ -51,12 +51,12 @@ export class Masa extends DurableObject{
  async kapat(){this.D=null;this.S=null;for(const w of this.ctx.getWebSockets())try{w.close(1000,'')}catch(e){}await this.ctx.storage.deleteAlarm();this.al=0;await this.ctx.storage.deleteAll()}
  async webSocketClose(w){const a=w.deserializeAttachment(),D=this.D;if(!a||!D||this.soket(a.o).some(x=>x!==w&&x.readyState===1))return;
   if(D.faz=='bekle'){if(a.o==0&&!D.bas&&D.bahis)await this.vazgec();return}
-  if(D.faz=='bitti'){this.yolla(1-a.o,{t:'gitti'});D.kacti=1;await this.sakla();if(!this.ctx.getWebSockets().some(x=>x!==w&&x.readyState===1))await this.saat(Date.now()+120000);return}
+  if(D.faz=='bitti'){/* maç sonu reklamında bağlantı kopabilir: hemen gitti sayma, rövanş için bekle */if(!D.kop[a.o]){D.kop[a.o]=Date.now();await this.sakla(1);await this.saat(Date.now()+REKLAM)}return}
   D.kop[a.o]=Date.now();await this.sakla(1);await this.ctx.storage.put('d',D);this.yolla(1-a.o,{t:'kop',v:1});await this.saat(Date.now()+KOPMA)}
  async webSocketError(w){return this.webSocketClose(w)}
  async alarm(){this.al=0;const D=this.D,n=Date.now();if(!D)return;
   if(D.faz=='bekle'){if(this.soket(0).length&&!D.bas&&n-D.t<36e5)return this.saat(n+60000);return this.vazgec()}
-  if(D.faz=='bitti'){/* ödenememiş ödül varsa yeniden dener */if(D.borc){const b=D.borc;D.borc=null;for(const[o,g,f]of b)try{await this.oy(D.p[o]).ode(D.kod,g,f)}catch(e){D.borc=(D.borc||[]).concat([[o,g,f]])}await this.sakla(1);if(D.borc)return this.saat(n+30000)}return this.kapat()}
+  if(D.faz=='bitti'){/* ödenememiş ödül varsa yeniden dener */if(D.borc){const b=D.borc;D.borc=null;for(const[o,g,f]of b)try{await this.oy(D.p[o]).ode(D.kod,g,f)}catch(e){D.borc=(D.borc||[]).concat([[o,g,f]])}await this.sakla(1);if(D.borc)return this.saat(n+30000)}const y=[0,1].map(o=>!this.soket(o).some(w=>w.readyState===1));if(!D.kacti)for(const o of[0,1])if(y[o]&&!(D.bot&&o)&&D.kop[o]&&n-D.kop[o]>=REKLAM-500){D.kacti=1;this.yolla(1-o,{t:'gitti'})}if(y[0]&&(y[1]||D.bot)&&[0,1].every(o=>!D.kop[o]||n-D.kop[o]>=REKLAM-500))return this.kapat();if(D.kacti&&n-(D.bt||n)>36e5)return this.kapat();D.bt=D.bt||n;await this.sakla(1);return this.saat(n+(D.kop.some(x=>x)&&!D.kacti?REKLAM:6e5))}
   const g=[0,1].filter(o=>D.kop[o]&&n-D.kop[o]>=KOPMA-200).sort((a,b)=>D.kop[a]-D.kop[b]);if(g.length)return this.bitir(1-g[0],'koptu');
   if(n>=D.son-100){if(this.S.bit)return this.sonraki();await this.hamle(this.S.sira,P.bot(P.gorus(this.S,this.S.sira),this.S.sira==1&&D.bot?3:2,()=>rast(1e6)/1e6))}
   if(this.D&&this.D.faz=='oyun')await this.saat(Math.min(D.son,...D.kop.filter(x=>x).map(x=>x+KOPMA)))}}
