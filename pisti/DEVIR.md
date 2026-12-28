@@ -7,3 +7,4 @@
 - Portreler `arac/karakter.js`, resimler `arac/model/uret.py`.
 - Eksik: Facebook girişi, ödeme doğrulama (SATIS=0), reklam ödülünün sunucu doğrulaması (AdMob SSV; şimdi günde 5 sınırı var), Play imzalama SHA-1'inin Firebase'e eklenmesi.
 - Bilinen kalan: çok sayıda misafir hesapla gold toplama (1.000/5.000 masaları Google ister), reklam ödülü beyan.
+- Yayındaki sunucu: https://pisti-ocagi.oyun-ocagi.workers.dev (Cloudflare gamesyx1 hesabı). Yayınlama: `.dev.vars` yokken `CLOUDFLARE_API_TOKEN=proxy-injected CLOUDFLARE_ACCOUNT_ID=... npx wrangler deploy`. Gerçek deneme: `arac/gercek.js`.
