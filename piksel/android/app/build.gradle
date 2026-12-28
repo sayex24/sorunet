@@ -1,0 +1,15 @@
+/* Yalnız deneme: reklam ve satın alma yok. gradle assembleRelease */
+plugins{id 'com.android.application' version '8.13.0'}
+def imza=new Properties();def f=rootProject.file('imza.properties');if(f.exists())f.withInputStream{imza.load(it)}
+android{
+  namespace 'com.plumhollow.pixel'
+  compileSdk 36
+  defaultConfig{applicationId 'com.plumhollow.pixel';minSdk 24;targetSdk 36;versionCode 1;versionName '0.1.0'}
+  signingConfigs{deneme{if(f.exists()){storeFile rootProject.file(imza.dosya);storePassword imza.sifre;keyAlias imza.ad;keyPassword imza.sifre}}}
+  buildTypes{release{minifyEnabled true;shrinkResources true;proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),'proguard-rules.pro';if(f.exists())signingConfig signingConfigs.deneme}}
+  compileOptions{sourceCompatibility 17;targetCompatibility 17}
+  sourceSets.main.assets.srcDirs=[layout.buildDirectory.dir('oyun')]
+}
+def oyun=tasks.register('oyunuKopyala',Sync){from(rootProject.file('..')){include 'index.html','mantik.js','cizim.js','ses.js','oyun.js','f/*.woff2','lisanslar.txt'};into layout.buildDirectory.dir('oyun/oyun')}
+tasks.named('preBuild'){dependsOn oyun}
+dependencies{implementation 'androidx.webkit:webkit:1.14.0'}

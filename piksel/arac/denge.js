@@ -1,0 +1,8 @@
+/* Sade oyuncu: her gün eker, sular, hasat eder, satar. node arac/denge.js [gün] */
+const M=require('../mantik.js'),S=M.yeni(7),N=+process.argv[2]||28;let kum=0;
+for(let g=0;g<N;g++){const m=M.mev(S),T=[];for(let y=15;y<=18;y++)for(let x=10;x<=22;x++)if(!M.sabit(x,y))T.push([x,y]);let hedef=Math.min(T.length,12+g*3);
+ for(const[x,y]of T.slice(0,hedef)){const q=y*M.W+x;if(S.nes[q])for(let i=0;i<9&&S.nes[q];i++)M.is(S,x,y,'balta');const k=S.kare[q];if(k&&k.e&&k.b>=M.EKIN[k.e].g)M.is(S,x,y,'capa');if(!S.kare[q])M.is(S,x,y,'capa');if(S.kare[q]&&!S.kare[q].e){const D=M.dukkan(S).map(d=>d.k).filter(k=>M.EKIN[k.slice(2)].g<=M.MG-M.gunu(S)).sort((a,b)=>M.EKIN[b.slice(2)].al-M.EKIN[a.slice(2)].al);const c=S.canta.find(c=>c.k.startsWith('t_')&&M.uyar(c.k.slice(2),m));let e=c&&c.k;if(!e)for(const d of D)if(M.satinal(S,d,1)){e=d;break}if(e)M.is(S,x,y,e)}if(S.kova<2)S.kova=20;if(S.kare[q]&&S.kare[q].e&&!S.kare[q].s)M.is(S,x,y,'su')}
+ for(const[y,x]of Object.entries(S.nes).filter(([q,n])=>n.k!='ot').map(([q])=>[q/M.W|0,q%M.W]))while(S.en>20&&S.nes[y*M.W+x])M.is(S,x,y,'balta');
+ S.tav.forEach((t,i)=>{M.sev(S,i);M.sev(S,i)});for(const c of[...S.canta])if(!c.k.startsWith('t_')&&c.k!='odun'&&c.k!='tas')M.kutuyaKoy(S,c.k,c.n);if(M.kumesYap(S))kum=S.gun;M.odul(S);const en=S.en;const R=M.uyu(S);console.log('gün',S.gun-1,['ilk','yaz','son','kış'][m],'kazanç',R.top,'para',S.para,'kalan enerji',en,'ekili',Object.values(S.kare).filter(k=>k.e).length,R.solan?'solan '+R.solan:'')}
+console.log('kümes günü',kum,'odun',M.say(S,'odun'),'görev',S.gi,'nesne',Object.keys(S.nes).length);
+const Y=M.yolBul(S,11,13,49,30);console.log('köye yol',Y&&Y.length);
