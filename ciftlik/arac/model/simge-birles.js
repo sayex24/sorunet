@@ -14,7 +14,7 @@ const yazi=(x,f)=>{for(const[s,cx,y,boy,O]of HARF){x.font='900 '+boy+'px Gr';x.t
 window.logo=x=>{x.lineJoin='round';x.save();x.filter='blur('+7*N+'px)';yazi(x,(x,h,u)=>{x.lineWidth=34;x.strokeStyle='#1a0a2ea8';x.strokeText(h,u,12)});x.restore();
  yazi(x,(x,h,u)=>{x.lineWidth=36;x.strokeStyle='#ffffff';x.strokeText(h,u,5)});
  yazi(x,(x,h,u)=>{x.lineWidth=25;x.strokeStyle='#3d1470';for(let k=9;k>=0;k-=1)x.strokeText(h,u,k)});
- x.fillStyle='#3d1470';x.fillRect(150,372,215,34);
+ x.fillStyle='#3d1470';x.fillRect(130,350,245,56);
  yazi(x,(x,h,u)=>{x.lineWidth=19;x.strokeStyle='#7a2fd0';x.strokeText(h,u,0)});
  yazi(x,(x,h,u)=>{x.fillStyle='#e58a12';x.fillText(h,u,4)});
  yazi(x,(x,h,u,b)=>{const g=x.createLinearGradient(0,-b*.72,0,b*.02);g.addColorStop(0,'#fffdf0');g.addColorStop(.45,'#fff0a0');g.addColorStop(1,'#ffc21f');x.fillStyle=g;x.fillText(h,u,0)})};
