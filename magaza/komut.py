@@ -63,7 +63,7 @@ def komut(o):
 [TAM AÇIKLAMA]
 {t[2]}
 [BİTTİ]
-- Türkçe ekran görüntüleri: Turkce klasöründeki 6 resim. Simge ve kapak aynı.
+- Türkçe ekran görüntüleri: Turkce klasöründeki 6 resim. {'Türkçe kapak: Turkce/kapak-1024x500.png. Simge aynı.' if o['g']=='ciftlik' else 'Simge ve kapak aynı.'}
 
 {FORM.format(giz=o['giz'],cocuk=o['cocuk'],derece=o['derece'],mail=m)}
 
