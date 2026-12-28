@@ -14,8 +14,8 @@ def taraf(b):
 gold=("newData.isNumber() && newData.val()>=0 && newData.val()<100000000 && ((!data.exists() && newData.val()===500) || (data.exists() && (newData.val()<=data.val()"
  f" || (newData.val()===data.val()+200 && {Y}.child('gb').val()===now && (!{E}.child('gb').exists() || {E}.child('gb').val()<now-72000000))"
  f" || (newData.val()===data.val()+100 && {Y}.child('rg').val()===now && (!{E}.child('rg').exists() || {E}.child('rg').val()<now-45000))"
- f" || ({E}.child('bo').exists() && !{Y}.child('bo').exists() && newData.val()===data.val()+2*{E}.child('bo').val() && {E}.child('bt').val()<now-60000)"
- f" || ({Y}.child('son').val()!=={E}.child('son').val() && !root.child('satin/'+{Y}.child('son').val()).exists() && {Y}.parent().parent().child('satin/'+{Y}.child('son').val()).val()===auth.uid && (newData.val()===data.val()+2000 || newData.val()===data.val()+12000 || newData.val()===data.val()+40000))"
+ f" || ({E}.child('bo').exists() && !{Y}.child('bo').exists() && newData.val()===data.val()+2*{E}.child('bo').val() && {E}.child('bt').val()<now-120000)"
+ # satın alma: ödeme sunucuda doğrulanana kadar kapalı (kural Google Play'e soramaz)
  f" || ({E}.child('oda').exists() && !{Y}.child('oda').exists() && {oda}.exists() && ({taraf(0)} || {taraf(1)}))"
  ")))")
 K="newData.val()"
@@ -27,11 +27,11 @@ R="data.parent().parent()"
 ben=lambda y:f"{U} && {y}.child('p'+$o+'/u').val()===auth.uid"
 kural={"rules":{
  "ayar":{".read":True},
- "satin":{"$j":{".write":f"{U} && !data.exists() && newData.val()===auth.uid && $j.length>20"}},
- "k":{"$uid":{".read":f"{U} && auth.uid===$uid",".write":f"{U} && auth.uid===$uid",".validate":"newData.hasChildren(['g','ad','av'])",
+ "k":{"$uid":{".read":f"{U} && auth.uid===$uid",# silmede .validate çalışmaz: bekleme süreleri ve gold tek başına silinemesin
+  ".write":f"{U} && auth.uid===$uid && (!newData.exists() || (newData.child('g').exists() && "+" && ".join(f"(!data.child('{a}').exists() || newData.child('{a}').exists())" for a in("gb","rg","bt"))+"))",".validate":"newData.hasChildren(['g','ad','av'])",
   "g":{".validate":gold},"ad":yazi(12),"av":yazi(12),"lp":say(1000000),"gal":say(1000000),"mac":say(1000000),"ps":say(1000000),"ark":say(50),"ma":say(50),"no":say(9999),
   "gb":{".validate":"newData.val()===now || newData.val()===data.val()"},"rg":{".validate":"newData.val()===now || newData.val()===data.val()"},"bt":{".validate":"newData.val()===now || newData.val()===data.val()"},
-  "bo":{".validate":f"newData.val()===data.val() || ((newData.val()===100 || newData.val()===500 || newData.val()===1000 || newData.val()===5000) && {E}.child('g').val()-{Y}.child('g').val()===newData.val() && {Y}.child('bt').val()===now)"},
+  "bo":{".validate":f"newData.val()===data.val() || ((newData.val()===100 || newData.val()===500) && {E}.child('g').val()-{Y}.child('g').val()===newData.val() && {Y}.child('bt').val()===now)"},
   "oda":{".validate":odagir},"son":yazi(400),"rz":{".validate":"newData.isBoolean()"},"e":{"$i":{".validate":"newData.val()===true && $i.length<12"}},"$x":{".validate":False}}},
  "oda":{"$kod":{".read":U,
   ".write":f"{U} && ((!data.exists() && newData.child('p0/u').val()===auth.uid && $kod.length===5) || (data.exists() && !newData.exists() && ((data.child('p0/u').val()===auth.uid && !(data.child('bahis').val()>0 && data.child('p1').exists())) || data.child('t').val()<now-86400000)))",
