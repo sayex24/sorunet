@@ -4,5 +4,6 @@
 
 - `mantik.js`: oyuncaklar ve fiyatlar (`TIP`), araziler (`ALAN`), görevler (`GOREV`), ziyaretçi davranışı, para. `cizim.js`: çizimler, her oyuncak kare kare hazırlanır. `ses.js`: sesler ve ezgi. `oyun.js`: ekran, yazılar, kayıt (`pocket-fairground-1`, değiştirme).
 - `arac/denge.js [dakika]`: ne zaman ne açılıyor. `arac/test.js <klasör>`: tarayıcı testi.
-- Denge (robot): ilk 10 dakikada korsan gemisi, 18'de dönme dolap, 28'de çarpışan arabalar, 47'de zincirli salıncak, 75'te düşüş kulesi. Kullanıcı kazancın bol olmasını ve oyunun çabuk bitmesini istemiyor.
+- Denge (robot): bir park 2-2,5 saat. Korsan gemisi 7-10, dönme dolap 19-26, çarpışan arabalar 25-33, perili köşk 45-57, düşüş kulesi 98-155. dakikada. Kullanıcı kazancın bol olmasını ve oyunun çabuk bitmesini istemiyor.
+- İkinci tur (28 Aralık): 4 yeni oyuncak, 3 park (`PARK`, her biri sıfırdan, sonraki 10. seviyede açılır), tamirci ve maskot (`EKIP`), yağmur, akşam havai fişek, ziyaretçi kartı. Ayarlardaki "Test: açık park" yalnız deneme içindir, mağaza sürümünde kaldırılacak. `arac/test2.js` bunları dener.
 - Kalanlar: kullanıcının yorumu, reklam ve mağaza, Android paketi (`last-gallon/android` örnek), ad kontrolü.
