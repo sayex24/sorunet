@@ -1,1 +1,3 @@
--keepclassmembers class com.pistiocagi.game.MainActivity$Kopru { @android.webkit.JavascriptInterface <methods>; }
+-keepclassmembers class com.pistiocagi.game.** { @android.webkit.JavascriptInterface <methods>; }
+-if class androidx.credentials.CredentialManager
+-keep class androidx.credentials.playservices.** { *; }

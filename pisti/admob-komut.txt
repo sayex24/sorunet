@@ -1,0 +1,15 @@
+AdMob hesabımda "Pişti Ocağı" Android oyunu için uygulama ve reklam birimi oluştur. Oyun henüz mağazada değil.
+
+KURALLAR
+- Aynı adlı uygulama ya da birim varsa yenisini açma, onun kimliğini al.
+- Var olan uygulamalara dokunma, hiçbir şeyi silme.
+- Ödeme, vergi, banka, kimlik ve "Sorunu giderin" ekranlarına girme. Sözleşme çıkarsa dur, bana sor.
+
+1) Uygulamalar > Uygulama ekle: Platform Android, "desteklenen bir uygulama mağazasında listeleniyor mu?" Hayır, ad: Pişti Ocağı.
+2) Reklam birimleri:
+   a) Ödüllü (Rewarded; "Ödüllü geçiş reklamı" DEĞİL): ad odullu, ödül miktarı 100, ödül öğesi gold
+   b) Geçiş reklamı (Interstitial): ad gecis
+   Diğer ayarlar varsayılan kalsın.
+
+Bitince yalnızca şu satırı doldurup yaz:
+Pişti Ocağı | uygulama: ca-app-pub-...~... | odullu: ca-app-pub-.../... | gecis: ca-app-pub-.../...
