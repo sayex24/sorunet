@@ -7,18 +7,21 @@ PX=45.2548;ZP=1/39.19;TAU=math.tau
 def sifir():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s=bpy.context.scene;s.render.engine='CYCLES';c=s.cycles;c.device='CPU';c.samples=int(os.environ.get('ORNEK','48'));c.use_denoising=True;c.use_adaptive_sampling=True;c.adaptive_threshold=.03;c.max_bounces=5;c.transparent_max_bounces=6;c.caustics_reflective=c.caustics_refractive=False
-    s.render.film_transparent=True;s.view_settings.view_transform='AgX';s.view_settings.look='AgX - High Contrast';s.view_settings.exposure=.28
+    s.render.film_transparent=True;s.view_settings.view_transform='Khronos PBR Neutral';s.view_settings.exposure=.02
     s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGBA';s.render.use_persistent_data=False
-    w=bpy.data.worlds.new('g');s.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.62,.78,1,1);w.node_tree.nodes['Background'].inputs[1].default_value=.85
-    l=bpy.data.lights.new('gunes','SUN');l.energy=4.6;l.color=(1,.9,.74);l.angle=.06;o=bpy.data.objects.new('gunes',l);s.collection.objects.link(o)
+    w=bpy.data.worlds.new('g');s.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.86,.88,1,1);w.node_tree.nodes['Background'].inputs[1].default_value=.95
+    l=bpy.data.lights.new('gunes','SUN');l.energy=3.1;l.color=(1,.92,.78);l.angle=.3;o=bpy.data.objects.new('gunes',l);s.collection.objects.link(o)
     d=Vector((.42,-1,1.25));o.rotation_euler=d.to_track_quat('Z','Y').to_euler()   # oyun (+.42,+1): sol ön
     global M_;M_={}
 def kos(ob):bpy.context.scene.collection.objects.link(ob);return ob
 def renk(h):
     h=h.lstrip('#');f=lambda v:v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4
     return tuple(f(int(h[i:i+2],16)/255) for i in(0,2,4))+(1,)
+def karis(a,b,t):f=lambda h,i:int(h.lstrip('#')[i:i+2],16);return'#'+''.join('%02x'%round(f(a,i)*(1-t)+f(b,i)*t) for i in(0,2,4))
 def mat(c,puruz=.7,tur='duz',c2=None,olcek=6,kab=.15,ada=.0,isik=0,metal=0,seffaf=0,ss=0):
     """tur: duz | gurultu (benekli) | tahta (damarlı) | ada (her parça az farklı renkte)"""
+    kab*=.45;ada*=.6;puruz=min(puruz,.62) if puruz>.3 else puruz
+    if c2 and tur!='tugla':c2=karis(c,c2,.45)
     k=(c,puruz,tur,c2,olcek,kab,ada,isik,metal,seffaf,ss)
     if k in M_:return M_[k]
     m=bpy.data.materials.new('m');m.use_nodes=True;N=m.node_tree.nodes;L=m.node_tree.links;b=N['Principled BSDF'];b.inputs['Roughness'].default_value=puruz;b.inputs['Metallic'].default_value=metal;b.inputs['Specular IOR Level'].default_value=.35
@@ -98,7 +101,7 @@ def coklu(T,yer,m,duz=False,ad='c'):
     for i,(x,y,z,R,s) in enumerate(yer):
         VV.append((TV*s)@np.array(R).T+np.array((x,y,z)));FF+=[tuple(a+i*nv for a in f) for f in T[1]]
     return ag(np.concatenate(VV).tolist() if VV else [],FF,m,duz=duz,ad=ad) if VV else None
-YAPRAK=([(0,0,0),(.28,.0,.5),(0,.06,1),(-.28,.0,.5),(0,-.08,.5)],[(0,1,4),(1,2,4),(2,3,4),(3,0,4)])
+YAPRAK=([(0,0,0),(.27,.02,.3),(.36,.03,.62),(.2,.05,.92),(0,.06,1.02),(-.2,.05,.92),(-.36,.03,.62),(-.27,.02,.3),(0,-.09,.55)],[(i,(i+1)%8,8) for i in range(8)])
 BICAK=([(-.5,0,0),(.5,0,0),(.38,.05,.5),(-.38,.05,.5),(0,.22,1)],[(0,1,2,3),(3,2,4)])
 def yon(n,R,sap=.6):
     v=Vector(n).normalized()+Vector((R.gauss(0,sap),R.gauss(0,sap),R.gauss(0,sap)));return (v.to_track_quat('Z','Y').to_matrix()@Matrix.Rotation(R.random()*TAU,3,'Z'))
@@ -120,10 +123,23 @@ def kamera(w,h,ax,ay,S=2,yol=None):
     if yol:s.render.filepath=yol;bpy.ops.render.render(write_still=True)
     return o
 
-KIREMIT=([(-.48,-.05,0),(.48,-.05,0),(.48,1.5,0),(-.48,1.5,0),(-.48,-.05,.24),(.48,-.05,.24),(.48,1.5,.1),(-.48,1.5,.1)],[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)])
-def yuzey(p0,p1,p2,p3,m,b=.125,ns=None,tohum=1):
+def _pul():
+    """yuvarlak uçlu tombul kiremit"""
+    n=7;U=[(-.49,1.45)]+[(-.49*math.cos(i/(n-1)*math.pi),.32-.42*math.sin(i/(n-1)*math.pi)) for i in range(n)]+[(.49,1.45)];k=len(U);h=lambda y:.34-.17*min(1,max(0,y/1.45))
+    V=[(x,y,0) for x,y in U]+[(x,y,h(y)) for x,y in U]+[(x*.82,.12+(y-.12)*.9 if y<1 else y,h(y)+.07) for x,y in U];return V,[tuple(range(2*k,3*k))]+[(i,(i+1)%k,k+(i+1)%k,k+i) for i in range(k)]+[(k+i,k+(i+1)%k,2*k+(i+1)%k,2*k+i) for i in range(k)]
+KIREMIT=_pul()
+def tombul(cx,cy,en,h,ust=.13,bel=.05,sark=.1):
+    """nesneyi oyuncaklaştırır: yukarı doğru genişler, karnı şişer, çatı sırtı ortadan çöker"""
+    bpy.context.view_layer.update()
+    for o in list(bpy.context.scene.objects):
+        if o.type!='MESH' or o.is_shadow_catcher or o.get('tm'):continue
+        M=o.matrix_world.copy();o['tm']=1
+        for v in o.data.vertices:
+            p=M@v.co;t=min(1.3,max(0,p.z/h));q=1-.035+ust*t+bel*math.sin(min(1,t)*math.pi);u=(p.x-cx)/(en/2);v.co=(cx+(p.x-cx)*q,-cy+(p.y+cy)*q,p.z+sark*t*t*(u*u-.35))
+        o.matrix_world=Matrix.Identity(4)
+def yuzey(p0,p1,p2,p3,m,b=.2,ns=None,tohum=1):
     """p0->p1 saçak, p3->p2 mahya: yüzeyi üst üste binen kiremitle döşer"""
-    p0,p1,p2,p3=map(Vector,(p0,p1,p2,p3));R=random.Random(tohum);v=((p3+p2)-(p0+p1))/2;L=v.length;ns=ns or max(3,round(L/(b*1.05)));Y=[];u=(p1-p0).normalized();v.normalize();n=u.cross(v)
+    p0,p1,p2,p3=map(Vector,(p0,p1,p2,p3));R=random.Random(tohum);v=((p3+p2)-(p0+p1))/2;L=v.length;ns=ns or max(3,round(L/(b*.95)));Y=[];u=(p1-p0).normalized();v.normalize();n=u.cross(v)
     if n.z<0:n=-n
     M=Matrix((u,v,n)).transposed();yv=L/ns
     for i in range(ns):
@@ -133,12 +149,12 @@ def yuzey(p0,p1,p2,p3,m,b=.125,ns=None,tohum=1):
             if i%2 and j in(0,k):q=min(max(q,bb*.25),g-bb*.25)
             o=a+u*q+n*R.uniform(0,.006);Y.append((o.x,o.y,o.z,M,bb*R.uniform(.97,1.02)))
     ag([tuple(p-n*.012) for p in(p0,p1,p2,p3)],[(0,1,2,3)],m);return coklu(KIREMIT,Y,m)
-def besik(x,y,z,w,d,r,m,e=.14,b=.125,kenar=None):
+def besik(x,y,z,w,d,r,m,e=.17,b=.2,kenar=None):
     """x boyunca beşik çatı; z duvar üstü"""
     k=e*r/(d/2);yuzey((x-e,y+d+e,z-k),(x+w+e,y+d+e,z-k),(x+w+e,y+d/2,z+r),(x-e,y+d/2,z+r),m,b);yuzey((x-e,y-e,z-k),(x+w+e,y-e,z-k),(x+w+e,y+d/2,z+r),(x-e,y+d/2,z+r),m,b)
-    silindir(x-e,y+d/2,z+r+.02,.045,w+2*e,m,eksen='X',n=10)
+    silindir(x-e,y+d/2,z+r+.03,.075,w+2*e,m,eksen='X',n=14,pah=.03)
     if kenar:
-        for s in(1,-1):cubuk((x+w+e-.02,y+d/2,z+r-.035),(x+w+e-.02,y+d/2+s*(d/2+e),z-k-.035),.034,kenar)
+        for s in(1,-1):cubuk((x+w+e-.02,y+d/2,z+r-.035),(x+w+e-.02,y+d/2+s*(d/2+e),z-k-.035),.052,kenar)
 def govde(x,y,z,w,d,h,r,m,tahta=0,ic=None):
     if tahta:
         ag([(x,y,z),(x+w,y,z),(x+w,y+d,z),(x,y+d,z),(x,y,z+h),(x+w,y,z+h),(x+w,y+d,z+h),(x,y+d,z+h),(x+w,y+d/2,z+h+r),(x,y+d/2,z+h+r)],[(0,1,5,4),(2,3,7,6),(1,2,6,8,5),(3,0,4,9,7)],ic or m)

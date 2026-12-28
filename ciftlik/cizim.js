@@ -23,7 +23,7 @@ const EB=k=>Mantik.BINA[k]||{en:3,boy:2};
 function resim(k,f=0,on=false){const r=kare(k);if(k=='degirmen')return{...r,ust:kare('degirmen_kol'+(on?((Math.floor(f*32)%8)+8)%8:0))};if(k=='degirmenk')return{...r,ust:kare('cark'+((Math.floor(f*12)%4)+4)%4)};if(k=='golet'){const[a,b]=P(1,1);return{...r,ust:kare('ordek',.8),kx:a+Math.sin(f*TAU)*20,ky:b+Math.cos(f*TAU*2)*4}}if(k=='cesme')return{...r,ef:fiskiye};if(k=='ev')return{...r,ef:EF.ev};if(on&&k=='firin')return{...r,ef:x=>{EF.firin(x);ates(...ATES)(x)}};if(on&&k=='mutfak')return{...r,ef:EF.mutfak};return r}
 const YAT=[0,.022,0,-.022];
 function ekin(k,ev,w=0,yat){return{...kare(ev?k+ev:'fide'),alt:kare('tarla'),yat:ev?(yat??YAT[w]):0}}
-const HB={tavuk:.92,inek:.78,koyun:.92,kopek:.95};const hayvan=(ad,k,yon=1)=>kare(ad+k+(yon<0?'l':'r'),HB[ad]);
+const HB={tavuk:1.22,inek:.95,koyun:1.12,kopek:1.2};const hayvan=(ad,k,yon=1)=>kare(ad+k+(yon<0?'l':'r'),HB[ad]);
 const agilOnu=()=>kare('agil_on'),kisi=(i,k)=>kare('kisi'+i+k,.95),kamyon=(yon,dolu)=>kare(yon<0?'kamyon_don':dolu?'kamyon_dolu':'kamyon_bos');
 /* ---------- menü resimleri ---------- */
 const sigR=(L,w,h,p=0)=>{const c=yap(w*2,h*2),x=c.getContext('2d');let a=1e9,b=1e9,A=-1e9,B=-1e9;for(const[r,X,Y_]of L){a=Math.min(a,X-r.ax);b=Math.min(b,Y_-r.ay);A=Math.max(A,X-r.ax+r.w);B=Math.max(B,Y_-r.ay+r.h)}const s=Math.min((w-p)*2/(A-a),(h-p)*2/(B-b));x.imageSmoothingQuality='high';x.translate(w-(a+A)/2*s,h-(b+B)/2*s);x.scale(s,s);for(const[r,X,Y_]of L)bas1(x,r,X,Y_,1);return c};
