@@ -1,0 +1,6 @@
+ÜRÜNLER (tek seferlik; kimlikler BİREBİR aynı olmalı, fiyatlar öneridir)
+
+altin1 | EN: 1,000 gold / 1,000 gold to spend on jokers. | TR: 1.000 altın / Joker almak için 1.000 altın. | 0.99 USD
+altin2 | EN: 6,000 gold / 6,000 gold to spend on jokers. | TR: 6.000 altın / Joker almak için 6.000 altın. | 3.99 USD
+altin3 | EN: 18,000 gold / 18,000 gold to spend on jokers. | TR: 18.000 altın / Joker almak için 18.000 altın. | 9.99 USD
+reklamsiz | EN: No ads between matches / Removes ads between matches. Optional reward ads stay. | TR: Maç arası reklam yok / Maç arasındaki reklamı kaldırır. Ödüllü reklam kalır. | 2.99 USD

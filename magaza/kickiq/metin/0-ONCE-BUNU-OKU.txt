@@ -1,0 +1,17 @@
+KICK IQ: GOOGLE PLAY PAKETİ (3.1.1)
+
+1  Telefon denemesi: APK. Önce telefondaki eski Kick IQ'yu sil (o telefondaki altın gider), sonra kur.
+2  Google Play dosyası: AAB.
+3  Görseller: simge, iki dilde kapak ve 6 ekran görüntüsü.
+4  Metinler: mağaza yazıları, ürünler, iki komut.
+5  İmza anahtarı: jks ve imza.properties GİZLİ. Yalnız .pem dosyası Google'a yüklenir.
+
+SIRA
+1. Play Console > Uygulama bütünlüğü > Play Uygulama İmzalama > yükleme anahtarını sıfırla: .pem dosyasını yükle.
+2. APK'yı telefonunda dene.
+3. komut-1-magaza.txt metnini Claude paneline yapıştır. Taslak olarak kalsın.
+4. Yeni anahtar geçerli olunca komut-2-surum-ve-urunler.txt metnini yapıştır.
+5. İç testten oyunu indir, dene. Ayarlar > Lisans testi'ne kendi e-postanı ekle ki satın alma ücretsiz denensin.
+6. Aynı sürümü üretime taşı, mağaza değişikliğiyle birlikte gönder.
+
+Kendi gerçek reklamlarına tıklama. Telefonunu AdMob > Ayarlar > Test cihazları'na ekle.

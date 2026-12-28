@@ -1,0 +1,82 @@
+Google Play Console'da yayında olan "Football Quiz - Kick IQ" (com.kickiq.game) oyununun mağaza sayfasını ve beyanlarını yeni sürüme hazırlayacaksın.
+
+KURALLAR
+- Yalnız Football Quiz (com.kickiq.game) uygulamasında çalış. Hiçbir şeyi silme, yayından kaldırma.
+- Ödeme, banka, vergi, kimlik ekranlarına girme. Sözleşme ya da yasal beyan çıkarsa dur, ne yazdığını söyle, ben onaylayayım.
+- Dosya seçme bende: dur, hangi dosyayı seçeceğimi yaz.
+- "İncelemeye gönder", "Yayınla", "Kullanıma sun" düğmelerine basma, taslağı kaydet.
+- Burada cevabı olmayan soru çıkarsa tahmin etme, bana sor. Bitince yapılanları ve eksikleri listele.
+
+1) MAĞAZA GİRİŞİ
+Önce mevcut varsayılan dili ve metinleri bana yaz. Sonra İngilizce (ABD) ve Türkçe girişleri aşağıdakiyle güncelle. Olmayan dili ekle, varsayılan dili değiştirme.
+İngilizce:
+[AD]
+Kick IQ: Football Quiz
+[KISA AÇIKLAMA]
+Transfers, careers, cups and legends. Over 3,600 football questions to answer.
+[TAM AÇIKLAMA]
+Think you know football? Prove it, ten questions at a time.
+
+Kick IQ has more than 3,600 questions about transfers, careers, clubs, stadiums and cups. Answers are shuffled every time, so there is no pattern to memorise.
+
+SIX WAYS TO PLAY
+• Transfer: two clubs and a year. Who made the move?
+• Career Path: name the player from the clubs on the list
+• Football Trivia: cups, leagues, stadiums, nicknames and award winners
+• Two Clubs: find the player who wore both shirts
+• True or False: how many can you get right in 45 seconds?
+• Rematch: face the questions you got wrong
+
+KEEP COMING BACK
+• Match of the Day: the same ten questions for everyone, every day
+• Build a daily streak and climb from Amateur to the top league
+• Win 12 trophies
+• Use 50:50, Answer, +15 seconds and Swap when a question gets tough
+
+Three difficulty levels, from things everyone knows to questions for true football minds. Play offline, in English or Turkish.
+
+Kick IQ is free to play. It contains ads and optional in-app purchases.
+
+Club crests in the game are original drawings, not official logos. Kick IQ is not affiliated with or endorsed by any club, league, federation or player.
+[BİTTİ]
+Türkçe:
+[AD]
+Kick IQ: Futbol Bilgi Oyunu
+[KISA AÇIKLAMA]
+Transferler, kariyerler, kupalar, efsaneler. 3.600'den fazla futbol sorusu.
+[TAM AÇIKLAMA]
+Futbolu gerçekten biliyor musun? On soruda göster.
+
+Kick IQ'da transferler, kariyerler, kulüpler, statlar ve kupalar hakkında 3.600'den fazla soru var. Şıklar her seferinde karışır, ezberle geçemezsin.
+
+ALTI OYUN MODU
+• Transfer: iki kulüp ve bir yıl. Kim transfer oldu?
+• Kariyer Yolu: sıralanan kulüplerden futbolcuyu bul
+• Genel Kültür: kupalar, ligler, statlar, lakaplar ve ödüller
+• İki Kulüp: iki formayı da giyen oyuncuyu bul
+• Doğru mu Yanlış mı: 45 saniyede kaç doğru yaparsın?
+• Rövanş: yanlış yaptığın sorularla yeniden karşılaş
+
+HER GÜN YENİ MAÇ
+• Günün Maçı: herkese aynı on soru, her gün
+• Günlük serini büyüt, Amatör'den en üst lige çık
+• 12 kupa kazan
+• Zorlanınca Yarı yarıya, Cevap, +15 saniye ve Değiştir jokerlerini kullan
+
+Herkesin bildiklerinden gerçek futbol hafızlarına üç zorluk. İnternetsiz oynanır, Türkçe ve İngilizce.
+
+Kick IQ ücretsiz oynanır. Reklam ve isteğe bağlı uygulama içi satın alma içerir.
+
+Oyundaki kulüp armaları kendi çizimimizdir, resmi logo değildir. Kick IQ hiçbir kulüp, lig, federasyon ya da futbolcuyla bağlantılı değildir.
+[BİTTİ]
+Görselleri "3-Gorseller" klasöründen ben seçeceğim: simge-512.png; İngilizcede Ingilizce klasöründeki kapak ve 6 ekran; Türkçede Turkce klasöründeki kapak ve 6 ekran. Eski ekran görüntülerinin yerine bunlar geçecek. Yapay zeka sorusu çıkarsa: Evet, görseller yapay zekayla üretildi.
+Bu mağaza değişikliklerini yeni sürümden önce yayına gönderme.
+
+2) UYGULAMA İÇERİĞİ (mevcut yanıtları kontrol et, farklı olanları bana yazıp güncelle)
+- Gizlilik politikası: https://sayex24.github.io/kickiq-privacy/
+- Reklamlar: Evet. Uygulama erişimi: özel erişim gerekmez.
+- Hedef kitle: 13-15, 16-17, 18 ve üzeri. Şu an 13 yaş altı seçiliyse değiştirmeden önce bana sor.
+- İçerik derecelendirme: kategori Oyun. Şiddet, korku, cinsellik, küfür, kumar, uyuşturucu: Hayır. Kullanıcılar arası iletişim, konum paylaşma: Hayır. Dijital ürün satın alma: Evet. Rastgele ödül kutusu: Hayır.
+- Reklam kimliği: Evet. Amaç: Reklam, Analiz, Sahtekârlığı önleme.
+- Haber, sağlık, finans, devlet uygulaması: Hayır.
+- Veri güvenliği: Topluyor veya paylaşıyor: Evet. Aktarımda şifreli: Evet. Hesap: Yok. Toplanan ve paylaşılan: Yaklaşık konum; Uygulama etkileşimleri; Kilitlenme kayıtları; Teşhis; Cihaz veya diğer kimlikler. Amaç: Reklam, Analiz, Sahtekârlığı önleme. Kaynak Google AdMob.

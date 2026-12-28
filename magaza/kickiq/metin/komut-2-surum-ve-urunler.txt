@@ -1,0 +1,25 @@
+Play Console'da Football Quiz (com.kickiq.game) oyununun yeni sürümünü hazırlayacaksın.
+
+KURALLAR
+- Yalnız Football Quiz (com.kickiq.game) uygulamasında çalış. Hiçbir şeyi silme, yayından kaldırma.
+- Ödeme, banka, vergi, kimlik ekranlarına girme. Sözleşme ya da yasal beyan çıkarsa dur, ne yazdığını söyle, ben onaylayayım.
+- Dosya seçme bende: dur, hangi dosyayı seçeceğimi yaz.
+- "İncelemeye gönder", "Yayınla", "Kullanıma sun" düğmelerine basma, taslağı kaydet.
+- Burada cevabı olmayan soru çıkarsa tahmin etme, bana sor. Bitince yapılanları ve eksikleri listele.
+
+1) Yükleme anahtarı sıfırlamasının onaylandığını ve yeni anahtarın geçerli olduğunu kontrol et. Değilse dur ve tarihi yaz.
+2) Test ve yayınlama > İç test: yeni sürüm oluştur. AAB'yi ben seçeceğim: kickiq-3.1.1.aab. Paket com.kickiq.game, sürüm kodu 14, sürüm 3.1.1 olmalı, kontrol et.
+3) Sürüm notları:
+<en-US>
+A brand new Kick IQ: over 3,600 questions, six game modes, a daily match, trophies and a fresh stadium look. Incorrect answers from the old version have been fixed. Your gold and jokers come with you.
+</en-US>
+<tr-TR>
+Kick IQ baştan yenilendi: 3.600'den fazla soru, altı oyun modu, Günün Maçı, kupalar ve gece statı görünümü. Eski sürümdeki yanlış cevaplar düzeltildi. Altının ve jokerlerin yeni sürüme taşınır.
+</tr-TR>
+Mağazada başka bir dil varsa notu o dilde eklemeden bana sor.
+4) ÜRÜNLER: Para kazanma > tek seferlik ürünler. Aşağıdakileri ekle, bütün ülkelerde sun ve etkinleştir. Kimlikleri harfi harfine yaz:
+- altin1 | 0.99 USD | EN: 1,000 gold | 1,000 gold to spend on jokers. | TR: 1.000 altın | Joker almak için 1.000 altın.
+- altin2 | 3.99 USD | EN: 6,000 gold | 6,000 gold to spend on jokers. | TR: 6.000 altın | Joker almak için 6.000 altın.
+- altin3 | 9.99 USD | EN: 18,000 gold | 18,000 gold to spend on jokers. | TR: 18.000 altın | Joker almak için 18.000 altın.
+- reklamsiz | 2.99 USD | EN: No ads between matches | Removes ads between matches. Optional reward ads stay. | TR: Maç arası reklam yok | Maç arasındaki reklamı kaldırır. Ödüllü reklam kalır.
+5) Hataları ve uyarıları listele, taslağı kaydet. Üretime çıkmayı ben iç testte oyunu denedikten sonra isteyeceğim.
