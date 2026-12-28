@@ -72,7 +72,7 @@
   "oda": {
    "$kod": {
     ".read": "auth!=null",
-    ".write": "auth!=null && ((!data.exists() && newData.child('p0/u').val()===auth.uid && $kod.length===5) || (data.exists() && !newData.exists() && ((data.child('p0/u').val()===auth.uid && !(data.child('bahis').val()>0 && data.child('p1').exists())) || data.child('t').val()<now-86400000)))",
+    ".write": "auth!=null && ((!data.exists() && newData.child('p0/u').val()===auth.uid && $kod.length===5 && !newData.child('p1').exists() && !newData.child('s').exists() && !newData.child('a').exists() && !newData.child('h').exists() && !newData.child('od').exists() && !newData.child('n').exists() && !newData.child('e').exists()) || (data.exists() && !newData.exists() && ((data.child('p0/u').val()===auth.uid && !(data.child('bahis').val()>0 && data.child('p1').exists())) || data.child('t').val()<now-86400000)))",
     "v": {
      ".validate": "newData.isNumber()"
     },

@@ -34,7 +34,7 @@ kural={"rules":{
   "bo":{".validate":f"newData.val()===data.val() || ((newData.val()===100 || newData.val()===500) && {E}.child('g').val()-{Y}.child('g').val()===newData.val() && {Y}.child('bt').val()===now)"},
   "oda":{".validate":odagir},"son":yazi(400),"rz":{".validate":"newData.isBoolean()"},"e":{"$i":{".validate":"newData.val()===true && $i.length<12"}},"$x":{".validate":False}}},
  "oda":{"$kod":{".read":U,
-  ".write":f"{U} && ((!data.exists() && newData.child('p0/u').val()===auth.uid && $kod.length===5) || (data.exists() && !newData.exists() && ((data.child('p0/u').val()===auth.uid && !(data.child('bahis').val()>0 && data.child('p1').exists())) || data.child('t').val()<now-86400000)))",
+  ".write":f"{U} && ((!data.exists() && newData.child('p0/u').val()===auth.uid && $kod.length===5"+"".join(f" && !newData.child('{q}').exists()" for q in('p1','s','a','h','od','n','e'))+") || (data.exists() && !newData.exists() && ((data.child('p0/u').val()===auth.uid && !(data.child('bahis').val()>0 && data.child('p1').exists())) || data.child('t').val()<now-86400000)))",
   "v":{".validate":"newData.isNumber()"},"t":{".validate":"newData.val()===now || newData.val()===data.val()"},"tohum":{".validate":"newData.isNumber()"},"hedef":say(151),"ac":{".validate":"newData.isNumber()"},
   "bahis":{".validate":"newData.val()===0 || newData.val()===100 || newData.val()===500 || newData.val()===1000 || newData.val()===5000"},
   "p0":P,"p1":{".write":f"{U} && data.parent().exists() && !data.exists() && newData.exists() && data.parent().child('p0/u').val()!==auth.uid",**P},
