@@ -11,7 +11,7 @@ logger.lifecycle(yayin?'REKLAM: GERÇEK (herkese açık sürüm)':'REKLAM: DENEM
 android{
   namespace 'com.kickiq.game'
   compileSdk 36
-  defaultConfig{applicationId 'com.kickiq.game';minSdk 24;targetSdk 36;versionCode 12;versionName '3.0'
+  defaultConfig{applicationId 'com.kickiq.game';minSdk 24;targetSdk 36;versionCode 13;versionName '3.1'
     admob.each{k,v->resValue 'string','admob_'+k,v}
     resValue 'bool','testli',testli.toString()}
   signingConfigs{yukleme{if(f.exists()){storeFile rootProject.file(imza.dosya);storePassword imza.sifre;keyAlias imza.ad;keyPassword imza.sifre}}}
@@ -21,7 +21,7 @@ android{
   sourceSets.main.assets.srcDirs=[layout.buildDirectory.dir('oyun')]
 }
 /* oyunun web dosyaları iki klasör yukarıdan kopyalanır, elle taşımaya gerek yok */
-def oyun=tasks.register('oyunuKopyala',Sync){from(rootProject.file('..')){include 'index.html','aktar.html','veri.js','soru.js','ses.js','oyun.js','g/logo.webp','f/*.woff2','lisanslar.txt'};into layout.buildDirectory.dir('oyun/oyun')}
+def oyun=tasks.register('oyunuKopyala',Sync){from(rootProject.file('..')){include 'index.html','aktar.html','veri.js','soru.js','ses.js','oyun.js','g/*.webp','f/*.woff2','lisanslar.txt'};into layout.buildDirectory.dir('oyun/oyun')}
 tasks.named('preBuild'){dependsOn oyun}
 dependencies{
   implementation 'androidx.webkit:webkit:1.14.0'

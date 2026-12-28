@@ -36,7 +36,7 @@ public class MainActivity extends Activity implements PurchasesUpdatedListener {
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
-    kok = new FrameLayout(this); kok.setBackgroundColor(Color.rgb(6, 20, 15));
+    kok = new FrameLayout(this); kok.setBackgroundColor(Color.rgb(10, 16, 56));
     /* tam ekran; çentik payı oyuna bildirilir, düğmeler altında kalmaz */
     getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     if (Build.VERSION.SDK_INT >= 28) { android.view.WindowManager.LayoutParams p = getWindow().getAttributes(); p.layoutInDisplayCutoutMode = android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES; getWindow().setAttributes(p); }
@@ -60,7 +60,7 @@ public class MainActivity extends Activity implements PurchasesUpdatedListener {
   @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) tamEkran(); }
 
   void webKur() {
-    sayfa = false; web = new WebView(this); web.setBackgroundColor(Color.rgb(6, 20, 15)); web.setOverScrollMode(View.OVER_SCROLL_NEVER);
+    sayfa = false; web = new WebView(this); web.setBackgroundColor(Color.rgb(10, 16, 56)); web.setOverScrollMode(View.OVER_SCROLL_NEVER);
     WebSettings s = web.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setMediaPlaybackRequiresUserGesture(false); s.setTextZoom(100); s.setAllowFileAccess(false); s.setAllowContentAccess(false);
     WebViewAssetLoader yol = new WebViewAssetLoader.Builder().addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
     web.setWebViewClient(new WebViewClient() {
