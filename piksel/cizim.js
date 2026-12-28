@@ -2,7 +2,7 @@
 const Cizim=(()=>{
 const KON='#33203a',T=16;
 const yap=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
-const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const hx=c=>c.length==4?[1,2,3].map(i=>parseInt(c[i]+c[i],16)):[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
 const kar=(a,b,t)=>{const p=hx(a),q=hx(b);return'#'+p.map((v,i)=>Math.round(v+(q[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 const rs=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const gur=(x,y)=>{let h=Math.imul(x|0,374761393)+Math.imul(y|0,668265263);h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296};
@@ -26,11 +26,15 @@ const MEV=[
 const SU=['#2a5a9a','#3472b4','#418cc8','#62aede','#a4dcf4'],TOP=['#6a4030','#7e4e38','#925e42','#a8724e'],ISL=['#452a2c','#54342f','#643f36','#754c3e'],TAS=['#5a5468','#76708a','#958fa8','#b6b2c6','#d8d6e4'],AHS=['#5a3428','#7a4a30','#9a643c','#ba8450','#d8a668'];
 /* ---- zemin: harita karelerinden piksel piksel. M(x,y) -> 'c' çim, 'y' yol, 's' su, 'm' meydan, 'k' kum, 'i' iskele */
 function zemin(W,H,M,mev){const c=yap(W*T,H*T),x=c.getContext('2d'),d=x.createImageData(W*T,H*T),q=d.data,V=MEV[mev],w=W*T,h=H*T,tip=new Array(w*h);
- for(let j=0;j<h;j++)for(let i=0;i<w;i++){const a=(yum(i/7,j/7)-.5)*7,b=(yum(i/7+50,j/7+9)-.5)*7;let t=M(Math.floor(i/T),Math.floor(j/T));if(t!='m'&&t!='i'){const u=M(Math.floor((i+a)/T),Math.floor((j+b)/T));if(u!='m'&&u!='i')t=u}tip[j*w+i]=t}
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){const a=(yum(i/7,j/7)-.5)*7,b=(yum(i/7+50,j/7+9)-.5)*7;let t=M(Math.floor(i/T),Math.floor(j/T));if(!'mitu'.includes(t)){const u=M(Math.floor((i+a)/T),Math.floor((j+b)/T));if(!'mitu'.includes(u))t=u}tip[j*w+i]=t}
  const yaz=(k,r)=>{const e=hx(r);q[k*4]=e[0];q[k*4+1]=e[1];q[k*4+2]=e[2];q[k*4+3]=255},bul=(i,j)=>tip[Math.max(0,Math.min(h-1,j))*w+Math.max(0,Math.min(w-1,i))];
  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=j*w+i,t=tip[k],n=gur(i,j),b=yum(i/22,j/22),e=yum(i/5+9,j/5);let r;
-  if(t=='c'){r=V.cim[1+(b>.62?1:0)-(b<.3?1:0)];if(e>.7&&n>.5)r=V.cim[Math.min(3,2+(b>.6?1:0))];if(n>.985)r=V.cim[3];
-   const alt=bul(i,j+1),us=bul(i,j-1);if(alt!='c'&&alt!='m'&&alt!='i')r=V.cim[0];if(us=='s')r=V.cim[3]}
+  if(t=='d'){const P=mev==3?['#5a6488','#6c789c','#808eb0','#a0aece']:['#1c3a40','#24494a','#2e5a52','#3e7060'];r=P[1+(b>.6?1:0)-(b<.32?1:0)];if(e>.72&&n>.5)r=P[2];if(n>.988)r=P[3];const alt=bul(i,j+1);if(alt=='z'||alt=='s')r=P[0]}
+  else if(t=='z'){r=['#3c3448','#4a4056','#584c64'][1+(b>.6?1:0)-(e<.25&&n>.4?1:0)];if(n>.97)r='#6a5c78';if('dc'.includes(bul(i,j-1)))r='#2a2438'}
+  else if(t=='t'){r=TAS[1+(b>.55?1:0)];if(e>.6)r=V.cim[b>.5?2:1];if(n>.96)r=TAS[3];if(bul(i,j+1)=='u'||bul(i,j+2)=='u')r=TAS[4]}
+  else if(t=='u'){let us=0;for(let z=1;z<60;z++)if(bul(i,j-z)!='u'){us=z;break}const yy=us||60,k2=yum(i/5,j/11),k3=yum(i/3+40,j/4);r=TAS[k2>.62?3:k2>.38?2:1];if(k3>.72)r=TAS[Math.min(4,(k2>.5?3:2)+1)];if(k3<.24)r=TAS[0];if(yy%14<2&&k2<.6)r=TAS[0];if(yy>40)r=kar(r,'#2a2040',.3);if(bul(i,j+1)!='u')r='#3a3048'}
+  else if(t=='c'){r=V.cim[1+(b>.62?1:0)-(b<.3?1:0)];if(e>.7&&n>.5)r=V.cim[Math.min(3,2+(b>.6?1:0))];if(n>.985)r=V.cim[3];
+   const alt=bul(i,j+1),us=bul(i,j-1);if(us=='u'||bul(i,j-3)=='u')r=kar(V.cim[0],'#2a2040',.35);if(alt!='c'&&alt!='m'&&alt!='i')r=V.cim[0];if(us=='s')r=V.cim[3]}
   else if(t=='y'||t=='k'){r=V.kum[1+(b>.6?1:0)-(e<.25&&n>.4?1:0)];if(n>.975)r=V.kum[0];if(bul(i,j-1)=='c')r=kar(V.kum[0],'#5a3a3a',.35);else if(bul(i,j-2)=='c')r=V.kum[0]}
   else if(t=='s'){r=SU[1+(e>.62?1:0)];let us=0;for(let z=1;z<8;z++)if(bul(i,j-z)!='s'&&bul(i,j-z)!='i'){us=z;break}
    if(us&&us<=5)r=us<=1?kar(V.cim[0],'#2a2040',.4):us<=4?(gur(i>>2,3)>.5?TOP[0]:TOP[1]):SU[0];else if(bul(i-1,j)!='s'||bul(i+1,j)!='s'||bul(i,j+1)!='s')r=SU[4];else if(bul(i-3,j)!='s'||bul(i+3,j)!='s'||bul(i,j+3)!='s')r=SU[3]}
@@ -122,5 +126,5 @@ const kisOn={};function kisi(kim,yon,kare){const a=kim+yon+kare;return kisOn[a]|
 /* ---- hayvan ---- */
 const tavOn={};const tavuk=(k,f)=>tavOn[k+'-'+f]||(tavOn[k+'-'+f]=R(20,20,g=>{const P=[['#c8b8b0','#f0e8e0','#ffffff'],['#7a4024','#b06838','#d89458']][k%2],y=f==1?-1:0;g.k(8,15,1,3,'#f09c28');g.k(11,15,1,3,'#f09c28');if(f==1)g.k(8,16,1,2,P[0]);g.top(9,11.5+y,5.6,4.6,P);g.k(3,7+y,3,4,P[1]);g.top(13,7+y,3.2,3.4,P);if(f==2){g.k(16,10,2,2,'#f09c28')}else{g.k(16,7+y,2,2,'#f09c28')}g.p(14,6+y,KON);g.k(12,2+y,3,2,'#e8344c');g.k(15,9+y,1,2,'#e8344c');g.k(7,11+y,5,2,P[0])}));
 const kelebek=(f,r)=>simOn['kb'+f+r]||(simOn['kb'+f+r]=R(9,8,g=>{const w=f?3:1;g.k(4-w,2,w,3,r);g.k(5,2,w,3,r);g.k(4,2,1,4,KON)},0));
-return{T,KON,MEV,SU,R,yap,kar,gur,zemin,toprak,bitki,agac,kutuk,tasR,otR,cali,ev,EV,harabe,kutuS,tabela,lamba,cit,cesme,simge,kisi,KIS,tavuk,kelebek}})();
+return{gorun(o){Object.assign(KIS.ben,o);for(const k in kisOn)if(k.startsWith('ben'))delete kisOn[k]},AHS,TAS,TOP,ISL,YS,rs,yum,yapOn,agOn,simOn,kisOn,cevre,T,KON,MEV,SU,R,yap,kar,gur,zemin,toprak,bitki,agac,kutuk,tasR,otR,cali,ev,EV,harabe,kutuS,tabela,lamba,cit,cesme,simge,kisi,KIS,tavuk,kelebek}})();
 if(typeof module!='undefined')module.exports=Cizim;
