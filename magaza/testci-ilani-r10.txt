@@ -1,0 +1,40 @@
+﻿BAŞLIK:
+2 Android Uygulamam İçin Testçi Arıyorum: YKS Soru Uygulaması + Canlı Pişti
+
+METİN:
+YKS'ye çalışana soru, pişti sevene masa var!
+
+Merhaba arkadaşlar, iki Android uygulama geliştirdim: biri YKS'ye hazırlananlar için SoruNet, diğeri canlı kart oyunu Pişti Ocağı. İkisini de Google Play'de yayına hazırlıyorum ve gerçek kullanıcıların denemesine ihtiyacım var. Birine ya da ikisine birden katılabilirsiniz.
+
+1. SORUNET: YKS SORU ÇÖZME UYGULAMASI
+YKS'ye hazırlanan öğrenciler için. Hesap açmadan hemen başlıyorsunuz.
+• Soru çöz, yanlışların otomatik olarak yanlış defterine düşsün
+• Bilgi kartlarıyla tekrar yap
+• Deneme sonuçlarını kaydet, ilerlemeni gör
+• Rozet kazan, günlük hatırlatmayla seriyi bozma
+Kimler denesin: YKS'ye hazırlananlar, öğretmenler, sınava giren kardeşi olanlar.
+Teste katıl: https://play.google.com/apps/testing/com.ykstestcoz.app
+
+2. PİŞTİ OCAĞI: CANLI PİŞTİ (18+)
+Kahvehanenin pişti masası telefonunuzda. Gerçek rakiple ya da arkadaşınızla canlı oynuyorsunuz.
+• Canlı masalar ve arkadaşınla özel oda
+• Hamle başına 15 saniye, oyun uzamıyor
+• Kolay, orta ve zor üç bot
+• Kartları sunucu dağıtıyor, kimse elinizi göremiyor
+• Kart arkası, masa örtüsü ve emojiler
+Oyundaki gold sanaldır, para değeri yoktur ve paraya çevrilemez.
+Kimler denesin: 18 yaşından büyük, kart oyunu seven herkes.
+Teste katıl: https://play.google.com/apps/testing/com.pistiocagi.game
+
+NASIL KATILIRIM? (2 dakika)
+1. Önce test grubuna katılın: https://groups.google.com/g/sorunet-pisti-test/about
+2. Aynı Google hesabıyla istediğiniz uygulamanın "Teste katıl" bağlantısını açıp "Test kullanıcısı ol"a basın.
+3. Açılan sayfadan uygulamayı Google Play'den indirin.
+4. En az 14 gün testten çıkmayın, ara sıra açıp kullanın.
+
+Bağlantı "uygulama bulunamadı" derse gruba katıldığınız hesapla açtığınızdan emin olun, birkaç saat sonra yeniden deneyin.
+
+SİZDEN NE BEKLİYORUM?
+Takılan yeri, hatayı ya da "şöyle olsa daha iyi" dediğiniz şeyi bu konuya yazmanız yeterli. Telefon modelinizi de eklerseniz çok işime yarar. Test sürümlerinde reklam çıkabilir, yalnızca test için reklamlara tıklamayın lütfen.
+
+Şimdiden teşekkürler, yorumlarınızı bekliyorum!
