@@ -1,0 +1,19 @@
+ÜRÜNLER (hepsi tek seferlik ürün; kimlikler BİREBİR aynı olmalı)
+Fiyatlar öneridir, sen değiştirebilirsin. Oyundaki fiyat Google Play'den gelir.
+
+Kimlik      İngilizce ad     Türkçe ad              Öneri
+para1       $1,500 cash      1.500 dolar oyun parası   0,99 USD
+para2       $6,000 cash      6.000 dolar oyun parası   2,99 USD
+para3       $20,000 cash     20.000 dolar oyun parası  6,99 USD
+reklamsiz   No forced ads    Zorunlu reklam yok        2,99 USD
+
+Açıklama para paketleri (EN): In-game cash for car parts. Stays with you on the next map.
+Açıklama para paketleri (TR): Araç parçaları için oyun parası. Yeni haritada da kalır.
+Açıklama reklamsiz (EN): Removes the ad after every 2 runs. Optional reward ads stay.
+Açıklama reklamsiz (TR): Her 2 sürüşte çıkan reklamı kaldırır. İsteğe bağlı ödüllü reklam kalır.
+
+ADMOB
+Uygulama: Last Gallon, Android
+Reklam birimi 1: Ödüllü (Rewarded)
+Reklam birimi 2: Geçiş (Interstitial), video açık
+Gizlilik ve mesajlaşma: Avrupa onay mesajını yayınla.
