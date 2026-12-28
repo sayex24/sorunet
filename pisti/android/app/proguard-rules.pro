@@ -1,0 +1,1 @@
+-keepclassmembers class com.pistiocagi.game.MainActivity$Kopru { @android.webkit.JavascriptInterface <methods>; }
