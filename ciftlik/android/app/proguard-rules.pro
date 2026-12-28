@@ -1,0 +1,1 @@
+-keepclassmembers class com.plumhollow.game.** { @android.webkit.JavascriptInterface <methods>; }

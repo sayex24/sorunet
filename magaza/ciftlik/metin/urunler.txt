@@ -1,0 +1,22 @@
+ÜRÜNLER (hepsi tek seferlik ürün; kimlikler BİREBİR aynı olmalı)
+Fiyatlar öneridir, sen değiştirebilirsin. Oyundaki fiyat Google Play'den gelir.
+
+Kimlik      İngilizce ad       Türkçe ad                Öneri
+baslangic   Starter gift       Başlangıç hediyesi       1,99 USD
+elmas1      Small gem pack     Küçük elmas paketi       0,99 USD
+elmas2      Medium gem pack    Orta elmas paketi        3,99 USD
+elmas3      Large gem pack     Büyük elmas paketi       9,99 USD
+kart        Farm Pass          Çiftlik Kartı            5,99 USD
+reklamsiz   No forced ads      Zorunlu reklam yok       2,99 USD
+
+Açıklama baslangic (EN): 25 gems and coins for your farm. One time only.
+Açıklama baslangic (TR): Çiftliğin için 25 elmas ve para. Yalnızca bir kez.
+Açıklama elmas1 / elmas2 / elmas3 (EN): 25 gems. / 130 gems. / 400 gems.
+Açıklama elmas1 / elmas2 / elmas3 (TR): 25 elmas. / 130 elmas. / 400 elmas.
+Açıklama kart (EN): Orders pay 20% more, 3 gems every day, no forced ads.
+Açıklama kart (TR): Siparişler %20 fazla öder, her gün 3 elmas, zorunlu reklam yok.
+Açıklama reklamsiz (EN): Removes ads between levels. Optional reward ads stay.
+Açıklama reklamsiz (TR): Seviye arasındaki reklamı kaldırır. İsteğe bağlı ödüllü reklam kalır.
+
+ADMOB: hazır (Plum Hollow, odullu, gecis).
+Kalan: Gizlilik ve mesajlaşma bölümünde Avrupa onay mesajını yayınla.

@@ -19,3 +19,5 @@ Zombiye çarpınca belirgin yavaşlama (`CARP`), az para, uzun oyun, engebeli yo
 2. Play Console: uygulama, 4 ürün, mağaza metni ve görseller (`magaza/last-gallon/`).
 3. `gizlilik.html` `main` dalına konmalı, yoksa oyundaki bağlantı açılmaz.
 4. iPhone.
+
+- 28 Aralık: gerçek AdMob kimlikleri girildi (`-Pyayin`), sürüm 1.0.1 (kod 2), alımlar kayıttan 6 sn sonra onaylanıyor.

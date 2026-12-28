@@ -9,9 +9,8 @@ KLASÖRLER
 6  Gizlilik sayfası: internette yayında olması gereken sayfa.
 
 YAYINDAN ÖNCE EKSİK OLANLAR
-[ ] AdMob'da Last Gallon uygulaması ve 2 reklam birimi (Ödüllü, Geçiş). Kimlikleri Claude'a ver.
-[ ] Claude gerçek reklamlı yeni AAB'yi hazırlar. Buradaki AAB'de Google'ın DENEME reklamları var:
-    test için uygundur, herkese açık yayında kullanma, para kazandırmaz.
+[x] Gerçek Last Gallon reklam kimlikleri AAB'nin içinde. APK'da Google'ın deneme reklamları var.
+[ ] AdMob'daki "Ödemelerle ilgili sorun" uyarısını kendin çöz.
 [ ] Gizlilik sayfası yayına alınır. Claude'a söyle, adresi açsın:
     https://sayex24.github.io/sorunet/last-gallon/gizlilik.html
 [ ] APK gerçek telefonda baştan sona denenir.
@@ -26,7 +25,7 @@ YAYIN SIRASI
 6. Ayarlar > Lisans testi: kendi e-postanı ekle. Satın almalar sana ücretsiz deneme olur.
 7. Kişisel geliştirici hesabın 13 Kasım 2023'ten sonra açıldıysa, üretimden önce
    en az 12 kişiyle 14 gün kesintisiz kapalı test gerekir.
-8. Üretim erişimi iste, gerçek reklamlı AAB ile yayınla.
+8. Üretim erişimi iste, aynı AAB'yi yayınla.
 
 ÖNEMLİ
 - Paket adı com.lastgallon.game. İlk yüklemeden sonra değiştirilemez.

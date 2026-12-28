@@ -122,7 +122,7 @@ window.reklamBitti=k=>{const b=bek;bek=null;if(!b)return;if(b.zorunlu||k==1)b.bi
 function gecis(f){if(P.tur<2||P.reklamsiz)return f();P.tur=0;yaz();reklam(true,f)}
 const odul=()=>Math.max(60+P.bolum*30,Math.round(P.son*.05)*10);
 function ver(id){const u=URUN.find(u=>u.id==id);if(!u)return;if(u.n){P.para+=u.n;P.alt+=u.n}else P.reklamsiz=1}
-window.alindi=(id,j,onayli)=>{if(!P.jeton.includes(j)){ver(id);P.jeton=[...P.jeton,j].slice(-60);yaz()}if(!onayli&&A)A.onayla(id,j);if(alim){alim=null;Ses.cal('kazan');magaza(t.done)}};
+window.alindi=(id,j,onayli)=>{if(!P.jeton.includes(j)){ver(id);P.jeton=[...P.jeton,j].slice(-60);yaz()}/* kayıt diske insin, sonra onayla */if(!onayli&&A)setTimeout(()=>A.onayla(id,j),6000);if(alim){alim=null;Ses.cal('kazan');magaza(t.done)}};
 window.alimOlmadi=y=>{if(alim||magAcik()){alim=null;magaza(t.odeme[y]||'')}};window.haklar=(vip,rs)=>{if(rs&&!P.reklamsiz){P.reklamsiz=1;yaz()}};window.fiyatlar=o=>{for(const u of URUN)if(o[u.id])u.f=o[u.id];if(magAcik())magaza()};
 const magAcik=()=>!$('perde').hidden&&$('kutu').dataset.m=='1';
 function satin(u){if(A){alim=u;return A.al(u.id)}const i=URUN.indexOf(u);pencere(el('h2','',u.n?t.packs[i][0]:t.noads),el('p','buyuk',u.f),el('p','',t.buyp),dug(t.buy,()=>{ver(u.id);yaz();Ses.cal('kazan');magaza(t.done)}),dug(t.cancel,()=>magaza(),'iki'))}
