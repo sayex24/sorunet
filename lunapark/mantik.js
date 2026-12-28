@@ -60,7 +60,8 @@ function engel(S,k,x,y,haric){const t=TIP[k];for(let i=0;i<t.en;i++)for(let j=0;
 const adet=(S,k)=>S.bina.filter(b=>b.k==k).length;
 const bedel=(S,k)=>{const t=TIP[k];return Math.round(t.mal*PARK[S.park].mal*Math.pow(t.tur=='oyun'?1.7:t.tur=='sus'?1.06:1.45,adet(S,k))/(t.mal>400?10:1))*(t.mal>400?10:1)};
 const yukBedel=(b,S)=>{const t=TIP[b.k];return t.tur=='sus'||b.lv>=ENLV?0:Math.round(t.mal*PARK[S.park].mal*.55*Math.pow(1.85,b.lv-1)/5)*5};
-const ucret=(S,b)=>TIP[b.k].fiyat*PARK[S.park].gel*(1+.32*(b.lv-1))*(.75+S.mem/200)*(1+Math.min(.25,S.guz/600));
+/* S.carp: çift kazanç ve Park Kartı çarpanı, kayda girmez */
+const ucret=(S,b)=>TIP[b.k].fiyat*(S.carp||1)*PARK[S.park].gel*(1+.32*(b.lv-1))*(.75+S.mem/200)*(1+Math.min(.25,S.guz/600));
 const kapa=b=>Math.round(TIP[b.k].kap*(1+.15*(b.lv-1)));
 function koy(S,k,x,y){const m=bedel(S,k);if(S.lv<TIP[k].lv||S.para<m||engel(S,k,x,y))return null;S.para-=m;const b={id:++S.no,k,x,y,lv:1,can:1,od:m};S.bina.push(b);hesap(S);return b}
 function sil(S,b){for(const m of S.m)if(m.h==b){m.h=null;m.hal='dusun';m.gor=0}S.bina=S.bina.filter(c=>c!==b);S.para+=Math.round((b.od||0)*.5);hesap(S)}
@@ -116,8 +117,10 @@ function adim(S,h,ol=()=>{}){S.rnd=S.rnd||Math.random;
   else if(b.q.length){b.bk=(b.bk||0)+h;const k=kapa(b);if(b.q.length>=k||b.bk>(t.tur=='oyun'?3.2:.1)){b.ic=b.q.splice(0,k);for(const m of b.ic){m.hal='bin'}b.sr=t.sure*(1-.05*(b.lv-1));ol('basla',b)}}}}
 /* kapalıyken kazanç: son ortalama gelirin bir kısmı, en çok 2 saat */
 const hiz=S=>{let u=0;for(const b of S.bina){const t=TIP[b.k];if(t.fiyat&&b.gir&&!b.boz)u+=ucret(S,b)*kapa(b)/(t.sure+5)}return Math.min(u,enCok(S)*.09*Math.max(1,u/Math.max(1,S.bina.length)*.35))};
-const uzakta=(S,sn)=>sn<120?0:Math.round(hiz(S)*Math.min(7200,sn)*.12);
+const uzakta=(S,sn,saat=2)=>sn<120?0:Math.round(hiz(S)*Math.min(saat*3600,sn)*.12);
+/* reklamla kazanılan para: birkaç dakikalık gelir, başta küçük kalsın diye seviyeyle sınırlı */
+const bedava=S=>{const c=S.carp;S.carp=1;const h=hiz(S);S.carp=c;return Math.max(40,Math.round(Math.min(h*300,55*(1+S.lv*S.lv)*PARK[S.park].mal)/10)*10)};
 /* kayda yazılacak sade hâl */
 const paket=S=>({park:S.park,ekip:S.ekip,say:S.say,bas:S.bas,al:S.al,tm:S.tm,sonG:S.sonG,bulut:S.bulut,para:Math.round(S.para),lv:S.lv,alan:S.alan,mem:S.mem,yol:S.yol,no:S.no,t:S.t,top:S.top,bina:S.bina.map(({id,k,x,y,lv,can,od,boz})=>({id,k,x,y,lv,can,od,boz}))});
-return{yuru,PARK,EKIP,alanBedel,ekipBedel,ekipAl,gun,aksam,gosteriBedel,gosteriYap,N,KAPI,TIP,ALAN,YOLMAL,ENLV,GOREV,gorevler,hedefN,odulu,bitti,art,yeni,kur,hesap,engel,icinde,yolMu,cevre,adet,bedel,yukBedel,ucret,kapa,koy,sil,tasi,yukselt,yolKoy,yolSil,buyut,tamir,sayac,yildiz,gorevAl,enCok,adim,hiz,uzakta,paket}})();
+return{yuru,PARK,EKIP,alanBedel,ekipBedel,ekipAl,gun,aksam,gosteriBedel,gosteriYap,N,KAPI,TIP,ALAN,YOLMAL,ENLV,GOREV,gorevler,hedefN,odulu,bitti,art,yeni,kur,hesap,engel,icinde,yolMu,cevre,adet,bedel,yukBedel,ucret,kapa,koy,sil,tasi,yukselt,yolKoy,yolSil,buyut,tamir,sayac,yildiz,gorevAl,enCok,adim,hiz,bedava,uzakta,paket}})();
 if(typeof module!='undefined')module.exports=Mantik;
