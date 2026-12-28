@@ -48,7 +48,7 @@ MAKE IT YOURS
 
 New to Pişti? The rules are explained in the game. Available in English and Turkish.
 
-Pişti Ocağı is free to play and contains ads. It is meant for adults. Gold is virtual: it has no cash value, cannot be bought and cannot be exchanged for money or prizes.
+Pişti Ocağı is free to play and contains ads. It is meant for adults. Gold is virtual: it has no cash value and cannot be exchanged for money or prizes.
 [BİTTİ]
 - Kendi çevirini ekle > Türkçe (tr-TR):
 [AD]
@@ -83,7 +83,7 @@ MASANI SÜSLE
 
 Pişti bilmiyor musun? Kurallar oyunun içinde anlatılıyor. Türkçe ve İngilizce.
 
-Pişti Ocağı ücretsizdir ve reklam içerir. Yetişkinler içindir. Gold sanaldır: para değeri yoktur, satın alınamaz, paraya ya da ödüle çevrilemez.
+Pişti Ocağı ücretsizdir ve reklam içerir. Yetişkinler içindir. Gold sanaldır: para değeri yoktur, paraya ya da ödüle çevrilemez.
 [BİTTİ]
 - Görselleri "3-Gorseller" klasöründen ben seçeceğim: simge-512.png; İngilizcede Ingilizce klasöründeki kapak ve 6 ekran; Türkçede Turkce klasöründeki kapak ve 6 ekran. Tablet zorunlu değilse boş kalsın.
 - Yapay zeka sorusu çıkarsa: Evet, görseller yapay zekayla üretildi. Hepsini etiketle.

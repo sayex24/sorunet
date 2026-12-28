@@ -27,7 +27,7 @@ MAKE IT YOURS
 
 New to Pişti? The rules are explained in the game. Available in English and Turkish.
 
-Pişti Ocağı is free to play and contains ads. It is meant for adults. Gold is virtual: it has no cash value, cannot be bought and cannot be exchanged for money or prizes.""","Pişti Ocağı opens its doors! Live tables, private rooms with friends and three bots to practise with.")
+Pişti Ocağı is free to play and contains ads. It is meant for adults. Gold is virtual: it has no cash value and cannot be exchanged for money or prizes.""","Pişti Ocağı opens its doors! Live tables, private rooms with friends and three bots to practise with.")
 TR=("Pişti Ocağı: Canlı Kart Oyunu","Arkadaşınla ya da gerçek rakiple canlı pişti. Kartları say, eli topla!","""Kahvehanenin en sevilen oyunu artık cebinde. Kuralını bir dakikada öğrenirsin, ustası olmak yıllar sürer.
 
 Masadaki kartın eşini at, eli topla. Tek kalan kartı eşiyle yakala, "Pişti!" de, bonus puanı al. Aklında tuttuğun her kart seni öne geçirir.
@@ -55,7 +55,7 @@ MASANI SÜSLE
 
 Pişti bilmiyor musun? Kurallar oyunun içinde anlatılıyor. Türkçe ve İngilizce.
 
-Pişti Ocağı ücretsizdir ve reklam içerir. Yetişkinler içindir. Gold sanaldır: para değeri yoktur, satın alınamaz, paraya ya da ödüle çevrilemez.""","Pişti Ocağı açıldı! Canlı masalar, arkadaşınla özel oda ve antrenman için üç bot seni bekliyor.")
+Pişti Ocağı ücretsizdir ve reklam içerir. Yetişkinler içindir. Gold sanaldır: para değeri yoktur, paraya ya da ödüle çevrilemez.""","Pişti Ocağı açıldı! Canlı masalar, arkadaşınla özel oda ve antrenman için üç bot seni bekliyor.")
 for t in(EN,TR):assert len(t[0])<=30 and len(t[1])<=80 and len(t[2])<4000 and len(t[3])<500,[len(x) for x in t]
 yaz=lambda f,s:open(D+f,'w',encoding='utf-8-sig').write(s.strip()+'\n')
 for f,t in(('magaza-ingilizce.txt',EN),('magaza-turkce.txt',TR)):yaz(f,f"UYGULAMA ADI\n{t[0]}\n\nKISA AÇIKLAMA\n{t[1]}\n\nTAM AÇIKLAMA\n{t[2]}\n\nSÜRÜM NOTU\n{t[3]}")
