@@ -16,7 +16,7 @@ function firebase(A){let jt=null,son=0,uid='';const LS='pisti-kimlik',SV={'.sv':
  return{ad:'firebase',giris:async()=>{await giris();return uid},zaman:SV,
   /* hesap: Google kimliğini misafir hesaba bağlar; o Google hesabı daha önce kullanıldıysa eski hesaba geçer */
   async google(t){await giris();const g={postBody:'id_token='+encodeURIComponent(t)+'&providerId=google.com',requestUri:'http://localhost',returnSecureToken:true,returnIdpCredential:true};let q=await kim_('signInWithIdp',{...g,idToken:jt}),eski=0;const h=(q.j.error&&q.j.error.message)||q.j.errorMessage||'';if(/ALREADY_LINKED|EMAIL_EXISTS/.test(h)){q=await kim_('signInWithIdp',g);eski=1}if(!q.ok||!q.j.idToken)throw Error('google');al_(q.j);B.uid=uid;return{eski,posta:q.j.email||''}},
-  async hesapSil(){await is('k/'+uid,'DELETE');await kim_('delete',{idToken:jt});jt=null;uid='';delete localStorage[LS]},cikisYap(){jt=null;uid='';delete localStorage[LS]},
+  async hesapSil(){await is('','PATCH',{['k/'+uid]:null,['sil/'+uid]:true});await kim_('delete',{idToken:jt});jt=null;uid='';delete localStorage[LS]},cikisYap(){jt=null;uid='';delete localStorage[LS]},
   ayar:async()=>(await F(A.url+'/ayar.json'+(A.ns?'?ns='+A.ns:''))).json(),
   kOku:async()=>(await is('k/'+uid,'GET')).v,/* k: oyuncu alanları, kok: aynı anda yazılacak başka yollar */
   kYama:(k,kok={})=>{const y={...kok};for(const a in k)y[`k/${uid}/${a}`]=k[a];return is('','PATCH',y)},kKur:k=>is('k/'+uid,'PUT',k),sonucYaz:(k,o,s)=>is(`oda/${k}/s/${o}`,'PUT',s),

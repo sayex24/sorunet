@@ -11,7 +11,7 @@ logger.lifecycle(yayin?'REKLAM: GERÇEK (herkese açık sürüm)':'REKLAM: DENEM
 android{
   namespace 'com.pistiocagi.game'
   compileSdk 36
-  defaultConfig{applicationId 'com.pistiocagi.game';minSdk 24;targetSdk 36;versionCode 4;versionName '0.2.2'
+  defaultConfig{applicationId 'com.pistiocagi.game';minSdk 24;targetSdk 36;versionCode 5;versionName '0.2.3'
     admob.each{k,v->resValue 'string','admob_'+k,v}
     resValue 'bool','testli',testli.toString()}
   signingConfigs{yukleme{if(f.exists()){storeFile rootProject.file(imza.dosya);storePassword imza.sifre;keyAlias imza.ad;keyPassword imza.sifre}}}
@@ -22,7 +22,10 @@ android{
 }
 /* canlı sunucu bilgisi android/ayar.js içinde (depoda yok) */
 if(!rootProject.file('ayar.js').exists())throw new GradleException('android/ayar.js yok: Firebase adresi ve anahtarı gerekli')
-def oyun=tasks.register('oyunuKopyala',Sync){from(rootProject.file('..')){include 'index.html','mantik.js','ag.js','ses.js','oyun.js','g/*.webp','f/*.woff2'};from(rootProject.file('ayar.js'));into layout.buildDirectory.dir('oyun/oyun')}
+ext.GUVENLIK="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"
+def oyun=tasks.register('oyunuKopyala',Sync){from(rootProject.file('..')){include 'index.html','mantik.js','ag.js','ses.js','oyun.js','g/*.webp','f/*.woff2'};from(rootProject.file('ayar.js'));into layout.buildDirectory.dir('oyun/oyun')
+  /* yalnız kendi dosyaları çalışır, yalnız oyunun sunucularına bağlanır */
+  filesMatching('index.html'){filter{it.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+GUVENLIK+'">')}}}
 tasks.named('preBuild'){dependsOn oyun}
 dependencies{
   implementation 'androidx.webkit:webkit:1.14.0'

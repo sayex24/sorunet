@@ -14,3 +14,8 @@
 - Eksik: Facebook girişi (Meta geliştirici hesabı), Play ürünleri gold1/gold2/gold3/reklamsiz, biten odaları silen temizlik, gizlilik sayfasının yayını.
 - Satın alma jetonu sunucuda Google'a sorulmuyor (Blaze gerekir); jeton tek kullanımlık tutuluyor.
 - Gold ile girilen odalar + satılan gold: IARC anketinde simüle kumar/dijital satın alma soruları dürüst cevaplanmalı.
+
+## Güvenlik gözden geçirmesi (0.2.3)
+Kapatılanlar (hepsi `arac/kural-test.js` içinde saldırı olarak denenir): hazır sonuçlu oda, yeni oturan rakipten ödül kapma, bekleme süresi silme, günlük sayaçlar (reklam 5, bilgisayar masası 20), bedava/eksik ödemeli eşya, hesabı silip yeniden 500 gold, sahte satın alma, rakip adına hamle, uydurma reklamsız hakkı. Android'de CSP var.
+Kalan, yalnız sunucuyla kapanır: (1) deste tohumu iki telefonda da var, kurcalanmış uygulama rakibin elini görebilir; (2) sonuç iki tarafın beyanı, kaybeden inkâr ederse kazanan ödülünü alamaz; (3) bilgisayar masasında sonuç beyan (günde 20 ile sınırlı); (4) satın alma doğrulama; (5) sıra kaydını silerek eşleşmeyi bozma; (6) çok misafir hesapla gold toplama.
+Çözüm planı: kartı dağıtan, hamleyi denetleyen ve goldu tutan sunucu (mantik.js aynen kullanılır), Firebase yalnız kimlik için kalır, veritabanı kuralları tamamen kapanır.
