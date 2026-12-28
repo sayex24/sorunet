@@ -3,8 +3,8 @@ def imza=new Properties();def f=rootProject.file('imza.properties');if(f.exists(
 /* AdMob kimlikleri: normal derlemede Google'ın deneme reklamları, herkese açık sürümde (-Pyayin) gerçek reklamlar */
 def yayin=project.hasProperty('yayin')
 def admob=[uygulama:'ca-app-pub-3940256099942544~3347511713',odullu:'ca-app-pub-3940256099942544/5224354917',gecis:'ca-app-pub-3940256099942544/1033173712']
-/* Pişti'nin kendi AdMob kimlikleri gelince buraya: yalnız -Pyayin */
-if(yayin)throw new GradleException('Pişti için gerçek AdMob kimlikleri henüz yok')
+/* Pişti'nin kendi AdMob kimlikleri: yalnız -Pyayin */
+if(yayin)admob=[uygulama:'ca-app-pub-3292108831388789~5982071793',odullu:'ca-app-pub-3292108831388789/2806290296',gecis:'ca-app-pub-3292108831388789/6184775447']
 /* -Ptest: ana ekranda "bölüm seç" düğmesi görünür. Mağaza dosyasında kullanılmaz */
 def testli=project.hasProperty('test')
 logger.lifecycle(yayin?'REKLAM: GERÇEK (herkese açık sürüm)':'REKLAM: DENEME (kapalı test)')

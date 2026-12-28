@@ -11,6 +11,6 @@
 - Kurallar `arac/kurallar.py` ile üretilir; gold yalnız orada yazılı yollarla artar. Testler: `arac/kural-test.js`, `arac/canli.js <klasör> oda|gold`, `arac/onizleme.js <klasör> oda|gold`, `arac/hesap.js`, `arac/dagit.js` (hepsi 127.0.0.1:9000 benzetici ister; dagit hariç).
 - Portreler vektör: `arac/karakter.js`. Eski üç boyutlu karakterler `arac/model/uret.py` içinde, kullanılmıyor.
 - Google girişi: istemci kimliği veritabanında `ayar/gid`. Play'e çıkınca Google'ın uygulama imzalama SHA-1'i de Firebase'e eklenmeli.
-- Eksik: Facebook girişi (Meta geliştirici hesabı), gerçek AdMob kimlikleri (build.gradle -Pyayin), Play ürünleri gold1/gold2/gold3/reklamsiz, biten odaları silen temizlik, gizlilik sayfasının yayını.
+- Eksik: Facebook girişi (Meta geliştirici hesabı), Play ürünleri gold1/gold2/gold3/reklamsiz, biten odaları silen temizlik, gizlilik sayfasının yayını.
 - Satın alma jetonu sunucuda Google'a sorulmuyor (Blaze gerekir); jeton tek kullanımlık tutuluyor.
 - Gold ile girilen odalar + satılan gold: IARC anketinde simüle kumar/dijital satın alma soruları dürüst cevaplanmalı.
