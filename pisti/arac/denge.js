@@ -1,0 +1,5 @@
+/* Kural denetimi ve rakip güçleri: node arac/denge.js */
+const P=require('../mantik.js'),A=require('assert');let r=P.rasgele(5),ps=0,el=0;
+const el_=(t,s,dag)=>{const S=P.yeni(t,dag);let i=0;while(!S.bit){const o=S.sira,k=P.bot(P.gorus(S,o),s[o],r),m=S.m.length,e=P.oyna(S,o,k);A(e);A.equal(P.oyna(S,o,k),null);if(e.p)A(m==1&&e.al);const h=[...S.d,...S.m,...S.el[0],...S.el[1],...S.al[0],...S.al[1]];A.equal(new Set(h).size,52);A.equal(h.length,52);i++}A.equal(i,48);const H=P.hesap(S);A.equal(H[0].deger+H[1].deger,2+3+8);A(H[0].kart+H[1].kart<=3);ps+=S.ps[0].length+S.ps[1].length;el++;return H};
+for(const[a,b]of[[1,2],[2,3],[1,3],[3,3]]){let k=0,mac=1500,tur=0;for(let i=0;i<mac;i++){let p=[0,0],d=i%2;while(Math.max(...p)<101||p[0]==p[1]){const H=el_(i*97+tur,[a,b],d);p[0]+=H[0].t;p[1]+=H[1].t;d=1-d;tur++}if(p[1]>p[0])k++}console.log(`seviye ${a} - ${b}: ikinci kazanır %${(k/mac*100).toFixed(0)}, maç ${(tur/mac).toFixed(1)} el`)}
+console.log('el başına pişti',(ps/el).toFixed(2),'| kurallar tamam,',el,'el')

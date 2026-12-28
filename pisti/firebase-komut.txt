@@ -1,0 +1,36 @@
+Firebase Console'da (console.firebase.google.com) canlı kart oyunum için ücretsiz bir proje hazırlayacaksın.
+
+KURALLAR
+- Yalnızca aşağıdakileri yap. Var olan projelere dokunma, hiçbir şeyi silme.
+- Ücretli pakete (Blaze) GEÇME, kart ya da ödeme bilgisi isteyen ekranda dur ve bana yaz. Proje ücretsiz Spark paketinde kalacak.
+- Sözleşme ya da şart onayı çıkarsa dur, ne olduğunu söyle, ben onaylayayım.
+- Burada cevabı olmayan soru çıkarsa tahmin etme, bana sor.
+
+1) Yeni proje oluştur. Ad: Pisti Ocagi. Google Analytics: kapalı.
+2) Build > Authentication > Başla > Sign-in method > Anonymous (Anonim): etkinleştir, kaydet. Başka yöntem açma.
+3) Build > Realtime Database > Veritabanı oluştur. Konum: Belgium (europe-west1). Kilitli modda başlat. (Firestore DEĞİL, Realtime Database.)
+4) Realtime Database > Rules sekmesindeki her şeyi sil, aşağıdaki kuralları aynen yapıştır ve Publish'e bas. Bu yalnızca bu yeni veritabanının güvenlik kuralıdır, izin veriyorum:
+{"rules":{
+ "oda":{"$kod":{
+  ".read":"auth!=null",
+  ".write":"auth!=null && ((!data.exists() && newData.child('p0/u').val()===auth.uid && $kod.length===5) || (data.exists() && !newData.exists() && (data.child('p0/u').val()===auth.uid || data.child('t').val()<now-86400000)))",
+  "v":{".validate":"newData.isNumber()"},
+  "t":{".validate":"newData.val()===now || newData.val()===data.val()"},
+  "tohum":{".validate":"newData.isNumber()"},
+  "hedef":{".validate":"newData.isNumber() && newData.val()>=0 && newData.val()<=151"},
+  "ac":{".validate":"newData.isNumber()"},
+  "p0":{".validate":"newData.hasChildren(['u','ad','av'])","u":{".validate":"newData.val()===auth.uid"},"ad":{".validate":"newData.isString() && newData.val().length<=16"},"av":{".validate":"newData.isString() && newData.val().length<=10"},"$x":{".validate":false}},
+  "p1":{".write":"auth!=null && data.parent().exists() && !data.exists() && newData.exists() && data.parent().child('p0/u').val()!==auth.uid",".validate":"newData.hasChildren(['u','ad','av'])","u":{".validate":"newData.val()===auth.uid"},"ad":{".validate":"newData.isString() && newData.val().length<=16"},"av":{".validate":"newData.isString() && newData.val().length<=10"},"$x":{".validate":false}},
+  "h":{"$i":{".write":"auth!=null && !data.exists() && newData.exists() && $i.matches(/^m[0-9]{4}$/) && data.parent().parent().child(newData.child('o').val()===0?'p0':'p1').child('u').val()===auth.uid",".validate":"newData.hasChildren(['o','k'])","o":{".validate":"newData.val()===0 || newData.val()===1"},"k":{".validate":"newData.isNumber() && newData.val()>=0 && newData.val()<=51"},"$x":{".validate":false}}},
+  "n":{"$o":{".write":"auth!=null && data.parent().parent().child('p'+$o+'/u').val()===auth.uid",".validate":"newData.val()===now"}},
+  "e":{"$o":{".write":"auth!=null && data.parent().parent().child('p'+$o+'/u').val()===auth.uid",".validate":"newData.hasChildren(['e','n'])","e":{".validate":"newData.isNumber() && newData.val()>=0 && newData.val()<12"},"n":{".validate":"newData.isNumber()"},"$x":{".validate":false}}},
+  "a":{"$o":{".write":"auth!=null && data.parent().parent().child('p'+$o+'/u').val()===auth.uid",".validate":"newData.isNumber()"}},
+  "$x":{".validate":false}}},
+ "sira":{"$s":{".read":"auth!=null",".write":"auth!=null && (!newData.exists() || newData.child('u').val()===auth.uid)",".validate":"newData.hasChildren(['kod','u','t'])","kod":{".validate":"newData.isString() && newData.val().length===5"},"u":{".validate":"newData.isString()"},"t":{".validate":"newData.val()===now"},"$x":{".validate":false}}}
+}}
+5) Hata verirse düzeltmeye çalışma, hatayı bana yaz.
+
+Bitince yalnızca şunları yaz:
+Veritabanı adresi: https://...firebasedatabase.app
+Web API anahtarı: Project settings > General sayfasındaki "Web API Key" (AIza... ile başlar)
+Kurallar yayınlandı mı: evet/hayır
