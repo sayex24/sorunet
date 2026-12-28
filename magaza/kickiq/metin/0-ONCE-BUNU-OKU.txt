@@ -1,4 +1,4 @@
-KICK IQ: GOOGLE PLAY PAKETİ (3.1.1)
+KICK IQ: GOOGLE PLAY PAKETİ (3.1.2)
 
 1  Telefon denemesi: APK. Önce telefondaki eski Kick IQ'yu sil (o telefondaki altın gider), sonra kur.
 2  Google Play dosyası: AAB.

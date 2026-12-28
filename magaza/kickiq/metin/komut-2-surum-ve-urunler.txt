@@ -8,7 +8,7 @@ KURALLAR
 - Burada cevabı olmayan soru çıkarsa tahmin etme, bana sor. Bitince yapılanları ve eksikleri listele.
 
 1) Yükleme anahtarı sıfırlamasının onaylandığını ve yeni anahtarın geçerli olduğunu kontrol et. Değilse dur ve tarihi yaz.
-2) Test ve yayınlama > İç test: yeni sürüm oluştur. AAB'yi ben seçeceğim: kickiq-3.1.1.aab. Paket com.kickiq.game, sürüm kodu 14, sürüm 3.1.1 olmalı, kontrol et.
+2) Test ve yayınlama > İç test: yeni sürüm oluştur. AAB'yi ben seçeceğim: kickiq-3.1.2.aab. Paket com.kickiq.game, sürüm kodu 15, sürüm 3.1.2 olmalı, kontrol et.
 3) Sürüm notları:
 <en-US>
 A brand new Kick IQ: over 3,600 questions, six game modes, a daily match, trophies and a fresh stadium look. Incorrect answers from the old version have been fixed. Your gold and jokers come with you.

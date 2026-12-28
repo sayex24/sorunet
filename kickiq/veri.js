@@ -142,7 +142,7 @@ Novara|NOV|ITA|duz|#1d63b5|#ffffff|#ffffff|
 Bayern Munich|BAY|GER|ceyrek|#d8102c|#ffffff|#1d63b5|Allianz Arena|Bayern Münih
 Borussia Dortmund|BVB|GER|duz|#ffe11a|#101010|#101010|Signal Iduna Park
 Bayer Leverkusen|B04|GER|yari|#e0202c|#101010|#ffffff|BayArena
-Schalke 04|S04|GER|duz|#1450a8|#ffffff|#ffffff|Veltins-Arena
+Schalke 04|S04|GER|duz|#1450a8|#ffffff|#ffffff|
 Werder Bremen|SVW|GER|duz|#128a4a|#ffffff|#ffffff|Weserstadion
 Wolfsburg|WOB|GER|duz|#5cb030|#ffffff|#ffffff|Volkswagen Arena
 Hamburg|HSV|GER|duz|#1d5cb0|#ffffff|#101010|Volksparkstadion
