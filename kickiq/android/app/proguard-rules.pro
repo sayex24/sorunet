@@ -1,0 +1,1 @@
+-keepclassmembers class com.kickiq.game.** { @android.webkit.JavascriptInterface <methods>; }
