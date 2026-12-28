@@ -1,4 +1,4 @@
-"""Uygulama simgesi: python simge.py <klasör> [on|arka] -> on.png (hasır şapkalı inek yüzü, saydam) ve arka.png (ahır, tepeler). Kareler 108 birimliktir, ortadaki 72 birim görünür (Android uyarlanabilir simge)
+"""Uygulama simgesi: python simge.py <klasör> [on|arka|urun] -> u_*.png (ekinler), on.png (hasır şapkalı inek yüzü, saydam) ve arka.png (ahır, tepeler). Kareler 108 birimliktir, ortadaki 72 birim görünür (Android uyarlanabilir simge)
 Burada x sağ, +y izleyiciye doğru, z yukarı."""
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import nesne;from nesne import *
@@ -117,7 +117,12 @@ def arka():
     sifir();isiklar(0);g=G()
     kure(0,-6,-9.0,16,9,9.0,mat('#8fdc4a',.9,'gurultu','#74c83a',.8,.2),96);kure(-10,-20,-6.6,15,8,7.6,mat('#74cc48',.9),80);kure(9,-21,-6.6,15,8,8.0,mat('#66c04a',.9),80)
     def koy(f,x,y,s,a=0,z=0):sec(Matrix.Translation((x,-y,z))@Matrix.Rotation(a,4,'Z')@Matrix.Scale(s,4),lambda:f(g))
-    koy(ambar,1.5,-9.2,2.05,-.95,-.2)
-    koy(agac,-5.0,-7.2,2.3);koy(agac4,-3.6,-9.5,2.2);koy(agac3,4.6,-8.8,2.3)
+    koy(ambar,2.0,-8.2,2.25,-.95,-.1)
+    koy(lambda g:(degirmen(g),degirmen_kol(g,1)),-5.25,-9.2,2.0,-.35,.0)
+    koy(agac,-7.6,-7.4,1.9);koy(agac4,6.6,-8.6,2.2);koy(agac3,-1.2,-12.5,2.0)
     per(sys.argv[1]+'/arka.png',(0,8.2,1.5),(0,-7,1.55),38.7,int(os.environ.get('BOY','1024')))
-for k in sys.argv[2:] or('on','arka'):{'on':on,'arka':arka}[k]()
+URUN=('kabak','misir','domates','aycicek','cilek','bugday')
+def urun():
+    for a in URUN:
+        f,w,h,ax,ay,S,gl=nesne.L['i_'+a];sifir();f(G());bpy.context.scene.view_settings.exposure=-.05;kamera(w,h,ax,ay,6,f'{sys.argv[1]}/u_{a}.png')
+for k in sys.argv[2:] or('on','arka','urun'):{'on':on,'arka':arka,'urun':urun}[k]()
