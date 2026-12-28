@@ -8,3 +8,7 @@ Futbol bilgi oyunu, TR+EN. `veri.js` bilgi tabloları, `soru.js` soruları üret
 - Ürünler: altin1, altin2, altin3, reklamsiz. Armalar kendi çizimimiz; gerçek amblem konmaz.
 - Elle yazılan ~75 soru ve kulüp lakapları kaynakla tek tek karşılaştırılmadı.
 - Bira, sigara, bahis markası taşıyan stat/kupa adı konmaz (içerik derecelendirmede Hayır dendi).
+
+## Sırada (kullanıcı "sonra yapacağız" dedi, 28 Aralık 2026)
+1. Kodla meydan okuma, sunucusuz: mod + zorluk + aynı 10 soru + puan kısa koda sığar, WhatsApp'tan paylaşılır; arkadaş aynı soruları aynı sırayla oynar, puanlar yan yana çıkar, "Rövanş iste" kodu geri yollar. Kod soru veri sürümünü de taşımalı.
+2. Canlı düello (Firebase): oda kodu, 3-2-1, aynı anda aynı soru, hızlıya fazla puan, hazır emoji; serbest sohbet yok. Veri güvenliği, gizlilik sayfası ve IARC anketi yenilenir. Firebase kurulumunu kullanıcı panel komutuyla yapar.
