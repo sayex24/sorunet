@@ -758,6 +758,22 @@ def i_buket(g):
         if i%3==0:cicekler([(x,y,z)],mat('#ffd02e',.4),.2,i)
         else:[kure(x+math.cos(k*2.1)*.035,y+math.sin(k*2.1)*.035,z-.12+k*.045,.055,.055,.05,mat('#a87cf0',.5),10) for k in range(8)]
     cevir([(.08,-.68),(.42,.12),(.45,.14)],mat('#ffc4dc',.6),0,0,0,20).modifiers.new('s','SOLIDIFY').thickness=.015;silindir(0,0,-.36,.215,.09,mat('#ff6f91',.4),.255,n=24);yapraklar([(0,0,.1,.32)],40,.24,mat('#7ccc48',.5,ada=.15),4)
+def i_elmas(g):
+    m=mat('#4cc8ff',.08,metal=.1);n=8;R=[(.36,.34),(.6,.12),(.0,-.62)];V=[]
+    for rr,z in R[:2]:V+=[(math.cos((i+.5)/n*TAU)*rr,math.sin((i+.5)/n*TAU)*rr,z) for i in range(n)]
+    V+=[(0,0,.34),(0,0,-.62)];K=[('#8fe4ff',[(i,(i+1)%n,2*n) for i in range(n)]),('#5cd0ff',[(i,n+i,n+(i+1)%n,(i+1)%n) for i in range(0,n,2)]),('#a8ecff',[(i,n+i,n+(i+1)%n,(i+1)%n) for i in range(1,n,2)]),('#38b0f4',[(n+i,2*n+1,n+(i+1)%n) for i in range(0,n,2)]),('#6cd4ff',[(n+i,2*n+1,n+(i+1)%n) for i in range(1,n,2)])]
+    for c,F in K:ag(V,F,mat(c,.12,isik=.12))
+    kure(.2,.12,.36,.05,.05,.02,mat('#ffffff',.2,isik=1.2),10)
+def i_kese(g):
+    m=mat('#e8a45a',.8,'gurultu','#d48c42',12,.4);kure(0,0,-.2,.5,.5,.42,m,34);cevir([(.3,.1),(.17,.24),(.2,.3),(.34,.46),(.3,.48)],m);silindir(0,0,.22,.185,.07,mat('#ff6a5a',.5),n=24);v=.785
+    for x,y,z in((math.cos(v)*.5,math.sin(v)*.5,-.2),):o=silindir(0,0,-.02,.22,.05,mat('#ffcf3a',.25),n=30);M=Vector((1,1,.2)).normalized().to_track_quat('Z','Y').to_matrix().to_4x4();N=Matrix.Diagonal((1,-1,1,1));o.matrix_world=Matrix.Translation((x,-y,z))@N@M@N
+    for x,y,z in((.42,-.3,-.55),(-.34,.46,-.55),(.1,.56,-.57)):silindir(x,y,z,.17,.06,mat('#ffcf3a',.25,ada=.05),n=28)
+def i_kart(g):
+    v=Vector((1,1,.35)).normalized();u=Vector((1,-1,0)).normalized();w=v.cross(u);w=w if w.z>0 else -w;P=lambda a,b,c=0:tuple(u*a+w*b+v*c)
+    def lev(a,b,A,B,c0,c1,m,p):ag([P(a,b,c0),P(A,b,c0),P(A,B,c0),P(a,B,c0),P(a,b,c1),P(A,b,c1),P(A,B,c1),P(a,B,c1)],[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],m,pah=p)
+    lev(-.62,-.42,.62,.42,-.05,.05,mat('#4cc48a',.4),.04);lev(-.55,-.35,.55,.35,.05,.07,mat('#fff6d8',.5),.01);lev(-.55,.14,.55,.35,.07,.085,mat('#ffcf3a',.35),.005);S=[]
+    for i in range(10):a=i/10*TAU+math.pi/2;q=.17 if i%2==0 else .08;S.append(P(-.28+math.cos(a)*q,-.1+math.sin(a)*q,.09))
+    ag(S+[P(-.28,-.1,.13)],[(i,(i+1)%10,10) for i in range(10)],mat('#ff9a3a',.3));[lev(.0,b,.45,b+.055,.07,.085,mat('#d8c49a',.7),0) for b in(-.02,-.14,-.26)]
 def i_orak(g):
     m=mat('#c9d6de',.2,metal=.7);d=Vector((1,-1,0)).normalized();u=Vector((0,0,1));o=Vector((0,0,.12));V=[];n=26
     for i in range(n+1):
@@ -820,7 +836,7 @@ L['kamyon_dolu']=(lambda g:kamyon(g,1),150,120,56,54,2,1);L['kamyon_bos']=(lambd
 L['citx']=(citx,60,60,12,34,2,1);L['city']=(city,60,60,42,34,2,1);L['kopru']=(kopru,260,160,80,34,2,1)
 for k in range(8):L[f'ot{k}']=(lambda g,k=k:ot(g,k),40,40,20,14,2,1)
 for k in range(3):L[f'tas{k}']=(lambda g,k=k:tasl(g,k),56,44,28,12,2,1)
-for a in('bugday','misir','havuc','cilek','domates','kabak','yumurta','sut','yun','patates','aycicek','lavanta','kiraz','bal','kecisut','balik','cips','corba','pizza','balikek','dondurma','kurabiye','buket','elma','turta','orak','yildiz','un','ekmek','misirek','kek','yag','peynir','recel','sos','kazak','para','hediye','su'):L['i_'+a]=(globals()['i_'+a],72,72,36,36,2,0)
+for a in('bugday','misir','havuc','cilek','domates','kabak','yumurta','sut','yun','patates','aycicek','lavanta','kiraz','bal','kecisut','balik','cips','corba','pizza','balikek','dondurma','kurabiye','buket','elma','turta','elmas','kese','kart','orak','yildiz','un','ekmek','misirek','kek','yag','peynir','recel','sos','kazak','para','hediye','su'):L['i_'+a]=(globals()['i_'+a],72,72,36,36,2,0)
 for a in('cim','orman','toprak','meydan','su'):L['z_'+a]=(globals()['z_'+a],NP*64,NP*32,NP*32,0,1.5,0)
 if __name__=='__main__':
     cik=sys.argv[1];ad=sys.argv[2:] or list(L);bilgi={}
