@@ -37,3 +37,7 @@
 ## 1.4.3 (29 Aralık 2026)
 - "El bitti" penceresindeyken bağlantı kopup yeni el başlayınca pencere kalıyordu (masaAl, yeni=0). Test: `node arac/el-kopma.js [port]`.
 - Alınan kartlar toplanana kadar ortada duruyor (`yerles`).
+
+## 1.4.4 (29 Aralık 2026) genel hata taraması
+- `arac/zorla.js` (rastgele kopma), `arac/durum.js` (iptal, çift basma, uzun kopma; 100 gold sırasını paylaşır, senaryoları tek tek koştur), `arac/tarama.js` (taşan yazı, 5 ekran boyu).
+- Düzelen: isim üstten kırpılıyordu, ilk açılıştaki takma ad açıklaması eskiydi, 320 px'te taşan yazılar.
