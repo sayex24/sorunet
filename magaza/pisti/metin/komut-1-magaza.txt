@@ -48,7 +48,7 @@ MAKE IT YOURS
 
 New to Pişti? The rules are explained in the game. Available in English and Turkish.
 
-Pişti Ocağı is free to play and contains ads. It is meant for players aged 16 and over. Gold is virtual: it has no cash value and cannot be exchanged for money or prizes.
+Pişti Ocağı is free to play and contains ads. It is meant for players aged 13 and over. Gold is virtual: it has no cash value and cannot be exchanged for money or prizes.
 [BİTTİ]
 - Kendi çevirini ekle > Türkçe (tr-TR):
 [AD]
@@ -83,7 +83,7 @@ MASANI SÜSLE
 
 Pişti bilmiyor musun? Kurallar oyunun içinde anlatılıyor. Türkçe ve İngilizce.
 
-Pişti Ocağı ücretsizdir ve reklam içerir. 16 yaş ve üzeri içindir. Gold sanaldır: para değeri yoktur, paraya ya da ödüle çevrilemez.
+Pişti Ocağı ücretsizdir ve reklam içerir. 13 yaş ve üzeri içindir. Gold sanaldır: para değeri yoktur, paraya ya da ödüle çevrilemez.
 [BİTTİ]
 - Görselleri "3-Gorseller" klasöründen ben seçeceğim: simge-512.png; İngilizcede Ingilizce klasöründeki kapak ve 6 ekran; Türkçede Turkce klasöründeki kapak ve 6 ekran. Tablet zorunlu değilse boş kalsın.
 - Yapay zeka sorusu çıkarsa: Evet, görseller yapay zekayla üretildi. Hepsini etiketle.
@@ -92,7 +92,7 @@ Pişti Ocağı ücretsizdir ve reklam içerir. 16 yaş ve üzeri içindir. Gold 
 - Gizlilik politikası: https://sayex24.github.io/sorunet/pisti/gizlilik.html
 - Reklamlar: Evet.
 - Uygulama erişimi: Bütün işlevler özel erişim olmadan kullanılabilir (misafir olarak oynanıyor).
-- Hedef kitle: 16-17 ve 18 ve üzeri. Çocuklara yönelik değil.
+- Hedef kitle: 13-15, 16-17 ve 18 ve üzeri. Çocuklara yönelik değil.
 - Reklam kimliği: Evet. Amaç: Reklam veya pazarlama, Analiz, Sahtekârlığı önleme.
 - Haber, sağlık, finansal özellik, devlet uygulaması: Hayır.
 - Tacirlik sorulursa: Evet, hesaptaki diğer oyunla aynı.
