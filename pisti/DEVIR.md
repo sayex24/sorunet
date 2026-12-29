@@ -21,3 +21,7 @@
 ## 1.2.0
 - Arkadaş odası: 0, 100 ya da 500 gold (`ars=1`, katılan `teklif` görüp `kabul` eder, günde 20 gold maçı, lig puanı yok). Rövanş her yerde: iki taraf isteyince bedel yeniden alınır. Seri skoru `D.seri`, oda 10 dakika rövanşsız kalınca kapanır ve sıfırlanır. İstemci sürümü masaya `?s=2` ile bildirilir (1.0/1.1 bedelli odaya giremez, `surum`). Test: `arac/arkadas.js`.
 - Ana sayfa örnekleri `arac/tasarim/ana.js`, kullanıcı seçimi bekleniyor.
+
+## 1.3.0
+- Görevler, 7 günlük hediye (`sunucu/src/oyuncu.js`), haftalık lig (`sunucu/src/lig.js`, tek nesne, pazartesi 00:00 TR). Puan ve görev yalnız sunucudaki maçtan; telefondaki bot maçı `botmac` beyanı (30 sn aralık, küçük ödül). Test: `sunucu/lig-test.js`.
+- Ana sayfa: kullanıcı 3. örneği seçti, uygulandı.

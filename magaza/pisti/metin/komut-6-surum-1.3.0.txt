@@ -2,13 +2,13 @@ Google Play Console'da Pişti Ocağı (com.pistiocagi.game, adreste 497369860181
 
 0) Önce Kapalı test - Alpha'daki 1.0.0 sürümünün durumunu yaz. HÂLÂ İNCELEMEDEYSE dur, başka bir şey yapma ve bana söyle. Yayındaysa devam et.
 
-1) Kapalı test - Alpha > Yeni sürüm oluştur. AAB'yi ben seçeceğim: pisti-ocagi-1.2.0.aab. Yüklenince paket com.pistiocagi.game, sürüm 1.2.0, sürüm kodu 10 mu, kontrol et. Ülkelere ve test kullanıcılarına dokunma.
+1) Kapalı test - Alpha > Yeni sürüm oluştur. AAB'yi ben seçeceğim: pisti-ocagi-1.3.0.aab. Yüklenince paket com.pistiocagi.game, sürüm 1.3.0, sürüm kodu 11 mu, kontrol et. Ülkelere ve test kullanıcılarına dokunma.
 2) Sürüm notları:
 <en-US>
-Play your friends for gold and see the series score, 1-1 or 2-0. Send an invite link and they land straight in your room. Rematch at every live table, plus a brand new home screen.
+Daily tasks, a 7-day gift and a weekly league with gold for the top 10! Play friends for gold, keep the series score, and share an invite link that opens your room. Rematches and a new home screen too.
 </en-US>
 <tr-TR>
-Arkadaşınla goldlu masa kur, seri skorunu gör: 1-1 mi, 2-0 mı? Davet linkine dokunan doğrudan odana gelir. Canlı masalarda rövanş ve yepyeni ana sayfa da burada.
+Günlük görevler, 7 günlük hediye ve ilk 10'a gold veren haftalık lig geldi! Arkadaşınla goldlu oyna, seri skorunu tut, davet linkiyle odana çağır. Rövanş ve yeni ana sayfa da burada.
 </tr-TR>
 3) Ana mağaza girişi: iki dilde yalnız 1. telefon ekran görüntüsünü değiştir. Dosyaları ben seçeceğim: İngilizcede Ingilizce/ekran-1.png, Türkçede Turkce/ekran-1.png. Yine 1. sırada olsun, yapay zeka etiketi Evet.
 4) Hata yoksa sürümü ve mağaza değişikliğini incelemeye gönder, buna izin veriyorum. Uyarıları listele. Hata, yeni beyan ya da sözleşme çıkarsa dur ve sor.

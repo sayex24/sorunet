@@ -25,6 +25,10 @@ class_name = "Sira"
 name = "SATIN"
 class_name = "Satin"
 
+[[durable_objects.bindings]]
+name = "LIG"
+class_name = "Lig"
+
 [triggers]
 crons = ["17 */4 * * *"]
 
@@ -35,3 +39,7 @@ new_sqlite_classes = ["Oyuncu", "Masa", "Sira"]
 [[migrations]]
 tag = "v2"
 new_sqlite_classes = ["Satin"]
+
+[[migrations]]
+tag = "v3"
+new_sqlite_classes = ["Lig"]

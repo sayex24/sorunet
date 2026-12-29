@@ -41,15 +41,18 @@ export class Masa extends DurableObject{
   else if(q.t=='kabul'){if(D.faz=='bekle'&&!D.bas&&o==1&&!D.kb){D.kb=1;if(!this.hazirsa()){w.send('{"t":"bekle"}');await this.sakla(1)}}}
   else if(q.t=='rov'){if(D.faz=='bitti'&&!D.kacti&&!D.borc&&!D.yk){if(D.bahis&&!D.bot&&D.sv[1-o]<2)return w.send('{"t":"gitti"}');D.rov[o]=1;if(D.bot||D.rov[1-o])await this.yeniden();else{this.yolla(1-o,{t:'rov'});await this.sakla()}}else if(D.faz=='bitti'&&D.kacti)w.send('{"t":"gitti"}')}
   else if(q.t=='ayril'){if(D.faz=='oyun')await this.bitir(1-o,'ayrildi');else if(D.faz=='bitti'){D.kacti=1;this.yolla(1-o,{t:'gitti'})}else if(!D.bas){if(o==0)await this.vazgec();else{D.p.length=1;D.kb=0;await this.sakla(1)}}try{w.close(1000,'')}catch(e){}}}
- async hamle(o,k,w){const D=this.D,s=this.S;const e=s.bit?null:P.oyna(s,o,k);if(!e){if(w)w.send(JSON.stringify(this.kur(o,0)));return}D.hs.push([o,k]);const n=Date.now(),h=e.bit?P.hesap(s):null;if(e.bit)D.sk=D.sk.map((v,i)=>v+h[i].t);
+ async hamle(o,k,w){const D=this.D,s=this.S;const e=s.bit?null:P.oyna(s,o,k);if(!e){if(w)w.send(JSON.stringify(this.kur(o,0)));return}D.hs.push([o,k]);const n=Date.now(),h=e.bit?P.hesap(s):null;if(e.bit){D.sk=D.sk.map((v,i)=>v+h[i].t);this.topl(h)}
   D.son=n+(e.bit?9000:SURE)+1000+(e.al?1700:0)+(e.p?1300:0)+(e.dag?800:0)+(e.bit?2500:0);const pu=e.bit?D.sk:this.puan();await this.sakla(e.bit);
   for(const i of[0,1])this.yolla(i,{t:'h',o,k,n:D.hs.length,al:e.al?1:0,p:e.p,dag:e.dag?s.el[i]:null,kalan:e.kalan?1:0,sira:s.sira,puan:pu,bit:e.bit,h,sk:e.bit?D.sk:null});
   if(e.bit&&(!D.hedef||(Math.max(...D.sk)>=D.hedef&&D.sk[0]!=D.sk[1]))){const f=D.sk[0]-D.sk[1];return this.bitir(f>0?0:f<0?1:2,'')}
   await this.saat(D.son);this.botla()}
+ /* maç boyunca toplanan kart ve pişti: görevler ve lig için */
+ topl(h){const D=this.D;D.is=(D.is||[[0,0],[0,0]]).map((v,i)=>[v[0]+h[i].c,v[1]+h[i].ps.length]);D.hm=(D.hm||0)+D.hs.length}
  botla(){const D=this.D;if(!D.bot||D.faz!='oyun'||this.S.bit||this.S.sira!=1)return;const n=D.hs.length,son=D.hs[n-1],b=1000+rast(900)+(n&&son?600:1500);setTimeout(()=>{if(this.D===D&&D.faz=='oyun'&&D.hs.length==n&&!this.S.bit&&this.S.sira==1)this.ctx.waitUntil(this.hamle(1,P.bot(P.gorus(this.S,1),3,()=>rast(1e6)/1e6)))},b)}
  async sonraki(){const D=this.D;if(D.faz!='oyun'||!this.S.bit)return;D.el++;await this.elAc(0)}
- async bitir(kz,neden){const D=this.D;if(D.faz!='oyun')return;D.faz='bitti';D.son=0;D.bt=Date.now();if(kz<2)D.seri[kz]++;const h=this.S.bit?P.hesap(this.S):null;D.sonuc=[];for(const o of[0,1]){const f=kz==2?0:kz==o?1:-1;let g=null;if(D.bahis&&!(D.bot&&o))try{g=await this.oy(D.p[o]).ode(D.kod,f>0?2*D.bahis:f?0:D.bahis,f,D.ars)}catch(e){D.borc=(D.borc||[]).concat([[o,f>0?2*D.bahis:f?0:D.bahis,f]])}D.sonuc[o]={t:'son',f,seri:D.seri,sk:D.sk,h,neden,odul:D.bahis?(f>0?2*D.bahis:f?-D.bahis:D.bahis):0,g:g?g.g:null,lp:g?g.lp:null}}
-  await this.sakla(1);for(const o of[0,1])this.yolla(o,D.sonuc[o]);await this.saat(Date.now()+(D.borc?15000:ODA))}
+ async bitir(kz,neden){const D=this.D;if(D.faz!='oyun')return;D.faz='bitti';D.son=0;D.bt=Date.now();if(kz<2)D.seri[kz]++;const h=this.S.bit?P.hesap(this.S):null;if(!h)this.topl(P.hesap(this.S));D.sonuc=[];for(const o of[0,1]){const f=kz==2?0:kz==o?1:-1;let g=null;if(D.bahis&&!(D.bot&&o))try{g=await this.oy(D.p[o]).ode(D.kod,f>0?2*D.bahis:f?0:D.bahis,f,D.ars)}catch(e){D.borc=(D.borc||[]).concat([[o,f>0?2*D.bahis:f?0:D.bahis,f]])}D.sonuc[o]={t:'son',f,seri:D.seri,sk:D.sk,h,neden,odul:D.bahis?(f>0?2*D.bahis:f?-D.bahis:D.bahis):0,g:g?g.g:null,lp:g?g.lp:null}}
+  for(const o of[0,1])if(!(D.bot&&o))try{const r=await this.oy(D.p[o]).mac({kart:D.is[o][0],pisti:D.is[o][1],f:D.sonuc[o].f,ars:D.ars,bot:D.bot,/* hemen kalkılan maç sayılmaz */tam:D.hm>=10&&!(neden&&kz==1-o)});if(r){D.sonuc[o].gv=r.tam;if(r.lig){D.sonuc[o].hp=r.lig.p;await this.env.LIG.get(this.env.LIG.idFromName('lig')).ekle(D.p[o],r.lig)}}}catch(e){console.error('gorev',e.message)}
+  D.is=null;D.hm=0;await this.sakla(1);for(const o of[0,1])this.yolla(o,D.sonuc[o]);await this.saat(Date.now()+(D.borc?15000:ODA))}
  /* oyuncunun bedeli hâlâ bu masada mı */
  async icinde(uid){const D=this.D;return!!(D&&D.p.includes(uid)&&(D.faz=='oyun'||D.bas&&D.faz=='bekle'||D.yk||D.borc))}
  async vazgec(){const D=this.D;if(D.bahis&&!D.ars)await this.env.SIRA.get(this.env.SIRA.idFromName('g'+D.bahis)).cik(D.kod);await this.kapat()}
