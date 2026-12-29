@@ -1,0 +1,14 @@
+/* kural denemeleri + botlar arası turnuva: node arac/test-mantik.js [maç] */
+const T=require('../mantik.js');let n=0;const ok=(a,v)=>{if(!v)n++;console.log(v?'ok':'SORUN',a)},B=(o,k={},t={})=>{const b=Array(24).fill(0);for(const i in o)b[i]=o[i];return{b,kir:[k[0]||0,k[1]||0],top:[t[0]||0,t[1]||0]}},zz=(a,b)=>a==b?[a,a,a,a]:[a,b];
+/* bağımsız, kaba kuvvet: bütün sıraları dene, en uzunları tut */
+function kaba(s,o,zar){let en=0,R=new Map();const git=(s,z,d,ilk)=>{let var_=0;z.forEach((q,j)=>{const src=s.kir[o]?['K']:[...Array(24).keys()];for(const i of src){const h=T.tek(s,o,q,i);if(h===null)continue;var_=1;const y=T.kopya(s);T.uygula(y,o,i,h);git(y,z.filter((_,k)=>k!=j),d+1,ilk||q)}});if(!var_){if(d>en){en=d;R=new Map()}if(d==en)R.set(JSON.stringify(s),ilk)}};git(s,zar,0,0);let L=[...R];if(en==1&&zar.length==2&&zar[0]!=zar[1]){const b=Math.max(...zar);if(L.some(x=>x[1]==b))L=L.filter(x=>x[1]==b)}return L.map(x=>x[0]).sort()}
+const r=(s=>()=>(s=s*16807%2147483647)/2147483647)(7),z6=()=>1+Math.floor(r()*6);
+let ay=1,say=0;for(let m=0;m<12;m++){let s=T.yeni(),o=m&1;for(let k=0;k<400&&T.bitti(s)<0;k++){const z=zz(z6(),z6());const L=T.oynayis(s,o,z);if(z.length==2||k%6==0){const a=L.map(x=>JSON.stringify(x.s)).sort(),b=kaba(s,o,z);say++;if(a.join()!=b.join()){ay=0;console.log('fark',JSON.stringify(s),o,z,a.length,b.length);break}}s=L[Math.floor(r()*L.length)].s;const t=[0,1].map(p=>s.kir[p]+s.top[p]+s.b.reduce((t,x)=>t+(p?Math.max(0,-x):Math.max(0,x)),0));if(t[0]!=15||t[1]!=15){ay=0;console.log('pul sayısı',t);break}o=1-o}}
+ok('kurallar kaba kuvvetle aynı ('+say+' konum)',ay);
+ok('kırık pul varken başka pul oynamaz',T.hamleler(B({5:3,10:2},{0:1}),0,[3,2]).every(h=>h[0]=='K'));ok('kapalı kapıya giremez',T.hamleler(B({22:-2,19:-2,5:3},{0:1}),0,[2,5]).length==0);
+ok('yalnız biri oynanıyorsa büyük zar',JSON.stringify(T.hamleler(B({12:1,1:-2,0:0,}),0,[6,5]).map(h=>h[2]))=='[6]'||T.derin(B({12:1,1:-2}),0,[6,5])==2);
+ok('evde toplama, büyük zar en arkadan',JSON.stringify(T.hamleler(B({3:2,1:2}),0,[6,6,6,6]))=='[[3,"T",6]]');ok('arkada pul varken büyük zar toplamaz',T.hamleler(B({4:1,1:1}),0,[3,3,3,3]).every(h=>h[1]!='T'));
+const N=+(process.argv[2]||60),mac=(a,b,t)=>{let s=T.yeni(),o=t&1;const sv=[a,b];while(T.bitti(s)<0){const z=zz(z6(),z6());for(const h of T.bot(s,o,z,sv[o],r))T.uygula(s,o,h[0],h[1]);o=1-o}return T.bitti(s)};
+for(const[a,b]of[[2,1],[3,2],[3,1]]){let k=0;const t0=Date.now(),M=a==3?N/2|0:N;for(let i=0;i<M;i++)k+=mac(a,b,i)==0;console.log(`seviye ${a} - ${b}: %${(100*k/M).toFixed(0)} (${((Date.now()-t0)/M).toFixed(0)} ms/oyun)`)}
+{let s=T.yeni(),en=0;for(let i=0;i<8;i++){const t=Date.now(),o=i&1,z=zz(z6(),z6());for(const h of T.bot(s,o,z,3,r))T.uygula(s,o,h[0],h[1]);en=Math.max(en,Date.now()-t)}console.log('zor bot en uzun düşünme',en,'ms')}
+console.log(n?'SORUN '+n:'TEMİZ')
