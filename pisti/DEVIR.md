@@ -30,6 +30,6 @@
 - Güncelleme penceresi: `guncelBak()` (Play In-App Updates) -> `yeniSurum(kod)` -> panel -> Google'ın güncelleme ekranı ya da Play sayfası. "Daha sonra" bir gün susturur. Zorunlu güncelleme: wrangler.toml `ENAZ`=en düşük sürüm kodu. Yalnız 1.4.0 ve sonrasında çalışır.
 
 ## 1.4.1 (29 Aralık 2026)
-- Canlı masada rakibin takma adı görünür (`sunucu/src/ad.js` gorunurAd). Ad hiç değiştirilmemişse lig adı + numara. Haftalık ligde takma ad hâlâ yok.
+- Canlı masada rakibin takma adı görünür (`sunucu/src/ad.js` gorunurAd). Ad hiç değiştirilmemişse lig adı + numara. 1.4.2: haftalık ligde de takma ad var (`Lig.ad` sütunu; kaydet ve lig çağrısında güncellenir).
 - Türkçe/İngilizce küfür, yetkili taklidi, telefon/site içeren ad kaydedilmez (`yasak`, yanıtta `adret`). Test: `node sunucu/ad-test.mjs`.
 - Aynı anda arayan iki kişi birbirini kaçırıyordu: ikinci, masayı açan bağlanmadan gelince 'bos' alıyordu. Artık en çok 5 sn bekler. Test: `node sunucu/yaris-test.js` (100 gold sırasını kullanan başka testle aynı anda koşturma).
