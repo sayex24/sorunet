@@ -25,3 +25,6 @@
 ## 1.3.0
 - Görevler, 7 günlük hediye (`sunucu/src/oyuncu.js`), haftalık lig (`sunucu/src/lig.js`, tek nesne, pazartesi 00:00 TR). Puan ve görev yalnız sunucudaki maçtan; telefondaki bot maçı `botmac` beyanı (30 sn aralık, küçük ödül). Test: `sunucu/lig-test.js`.
 - Ana sayfa: kullanıcı 3. örneği seçti, uygulandı.
+
+## 1.4.0
+- Güncelleme penceresi: `guncelBak()` (Play In-App Updates) -> `yeniSurum(kod)` -> panel -> Google'ın güncelleme ekranı ya da Play sayfası. "Daha sonra" bir gün susturur. Zorunlu güncelleme: wrangler.toml `ENAZ`=en düşük sürüm kodu. Yalnız 1.4.0 ve sonrasında çalışır.

@@ -23,6 +23,9 @@ import androidx.credentials.*;
 import androidx.credentials.exceptions.*;
 import androidx.webkit.WebViewAssetLoader;
 import com.android.billingclient.api.*;
+import com.google.android.play.core.appupdate.*;
+import com.google.android.play.core.install.model.AppUpdateType;
+import com.google.android.play.core.install.model.UpdateAvailability;
 import com.google.ads.mediation.admob.AdMobAdapter;
 import com.google.android.gms.ads.*;
 import com.google.android.gms.ads.interstitial.*;
@@ -72,6 +75,24 @@ public class MainActivity extends Activity implements PurchasesUpdatedListener {
   void davetVer() { if (sayfa && davet != null) { js("davet(" + JSONObject.quote(davet) + ")"); davet = null; } }
   @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); davetAl(i); }
 
+  /** Google Play'de yeni sürüm var mı. Yalnız Play'den kurulan uygulamada yanıt gelir */
+  AppUpdateManager yeniS; AppUpdateInfo yeniB;
+  void guncelBak() {
+    try {
+      if (yeniS == null) yeniS = AppUpdateManagerFactory.create(this);
+      yeniS.getAppUpdateInfo().addOnSuccessListener(b -> {
+        if (b.updateAvailability() == UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS) { yeniB = b; guncelleAc(); }
+        else if (b.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE) { yeniB = b; js("yeniSurum(" + b.availableVersionCode() + ")"); }
+      });
+    } catch (Exception e) { }
+  }
+  /** Google'ın güncelleme ekranı; açılmazsa oyunun Play sayfası */
+  void guncelleAc() {
+    AppUpdateInfo b = yeniB; yeniB = null;
+    try { if (b != null && b.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE) && yeniS.startUpdateFlowForResult(b, this, AppUpdateOptions.defaultOptions(AppUpdateType.IMMEDIATE), 77)) return; } catch (Exception e) { }
+    try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + getPackageName())).setPackage("com.android.vending")); } catch (Exception e) { ac("https://play.google.com/store/apps/details?id=" + getPackageName()); }
+  }
+
   void kenar() { if (sayfa) js("kenar(" + sol + "," + sag + "," + ustu + ")"); }
   @SuppressWarnings("deprecation") void tamEkran() {
     if (Build.VERSION.SDK_INT >= 30) { getWindow().setDecorFitsSystemWindows(false); android.view.WindowInsetsController c = getWindow().getDecorView().getWindowInsetsController(); if (c != null) { c.hide(WindowInsets.Type.systemBars()); c.setSystemBarsBehavior(android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE); } }
@@ -86,7 +107,7 @@ public class MainActivity extends Activity implements PurchasesUpdatedListener {
     web.setWebViewClient(new WebViewClient() {
       @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return yol.shouldInterceptRequest(r.getUrl()); }
       @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { if (r.getUrl().toString().startsWith("https://appassets.androidplatform.net/")) return false; ac(r.getUrl().toString()); return true; }
-      @Override public void onPageFinished(WebView v, String u) { if (!sayfa) { sayfa = true; kenar(); davetVer(); odemeBaglan(); } }
+      @Override public void onPageFinished(WebView v, String u) { if (!sayfa) { sayfa = true; kenar(); davetVer(); odemeBaglan(); guncelBak(); } }
       @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { kok.removeView(v); v.destroy(); webKur(); return true; }
     });
     web.addJavascriptInterface(new Kopru(), "Android");
@@ -99,7 +120,7 @@ public class MainActivity extends Activity implements PurchasesUpdatedListener {
   void geriBas() { if (sayfa) js("geri()"); else finish(); }
   @SuppressWarnings("deprecation") @Override public void onBackPressed() { geriBas(); }
   @Override protected void onPause() { super.onPause(); web.onPause(); }
-  @Override protected void onResume() { super.onResume(); web.onResume(); if (sayfa) alimlariOku(false); }
+  @Override protected void onResume() { super.onResume(); web.onResume(); if (sayfa) { alimlariOku(false); guncelBak(); } }
   @Override protected void onDestroy() { odeme.endConnection(); kok.removeAllViews(); web.destroy(); web = null; super.onDestroy(); }
 
   /** Oyundan çağrılan işlevler */
@@ -110,6 +131,8 @@ public class MainActivity extends Activity implements PurchasesUpdatedListener {
     @JavascriptInterface public void al(String id, String hesap) { ui.post(() -> satinAl(id, hesap)); }
     @JavascriptInterface public void onayla(String id, String jeton) { ui.post(() -> onayVer(id, jeton)); }
     @JavascriptInterface public void geriYukle() { ui.post(() -> alimlariOku(true)); }
+    @JavascriptInterface public int surum() { return BuildConfig.VERSION_CODE; }
+    @JavascriptInterface public void guncelle() { ui.post(() -> guncelleAc()); }
     @JavascriptInterface public void gizlilik() { ui.post(() -> ac(getString(R.string.gizlilik_adresi))); }
     @JavascriptInterface public boolean izinGerek() { return izin != null && izin.getPrivacyOptionsRequirementStatus() == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED; }
     @JavascriptInterface public void izin() { ui.post(() -> UserMessagingPlatform.showPrivacyOptionsForm(MainActivity.this, e -> { })); }

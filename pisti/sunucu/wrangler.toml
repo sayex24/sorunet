@@ -5,6 +5,8 @@ workers_dev = true
 rules = [{ type = "Data", globs = ["**/*.jpg"], fallthrough = true }]
 
 [vars]
+# bu sürüm kodundan eskiler güncellemeden oynayamaz
+ENAZ = "0"
 GOOGLE_MASA = "0"
 SATIS = "0"
 GID = "783767253508-h0iglvid115aussaguuakdjcptr9rfiv.apps.googleusercontent.com"
