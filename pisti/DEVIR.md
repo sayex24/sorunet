@@ -17,3 +17,7 @@
 - `sunucu/src/davet.js`: `/o/KOD` sayfası, WhatsApp önizlemesi ve `/.well-known/assetlinks.json`. Uygulama `/o/` bağlantılarını açar, kod `window.davet(kod)` ile oyuna gelir. Test: `arac/davet.js`.
 - Bedava odada iki telefon da oyunun başındayken başlar (`uz` iletisi).
 - Eksik: Google'ın ÖNCEKİ imza anahtarının SHA-256'sı `IZ` listesine eklenmeli (eski Android'de bağlantı doğrudan açılsın diye; yoksa web sayfasındaki "Oyunu aç" çalışır).
+
+## 1.2.0
+- Arkadaş odası: 0, 100 ya da 500 gold (`ars=1`, katılan `teklif` görüp `kabul` eder, günde 20 gold maçı, lig puanı yok). Rövanş her yerde: iki taraf isteyince bedel yeniden alınır. Seri skoru `D.seri`, oda 10 dakika rövanşsız kalınca kapanır ve sıfırlanır. İstemci sürümü masaya `?s=2` ile bildirilir (1.0/1.1 bedelli odaya giremez, `surum`). Test: `arac/arkadas.js`.
+- Ana sayfa örnekleri `arac/tasarim/ana.js`, kullanıcı seçimi bekleniyor.

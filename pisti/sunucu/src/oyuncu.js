@@ -16,8 +16,8 @@ export class Oyuncu extends DurableObject{
   else if(ad=='esya'){const f=Object.hasOwn(FIYAT,q.id)?FIYAT[q.id]:0;if(!f)return{hata:'esya'};if(!k.e[q.id]){if(k.g<f)return{hata:'az'};k.g-=f;k.e[q.id]=true}const m=/^(ark|ma)(\d)$/.exec(q.id);if(m)k[m[1]]=+m[2]}
   else return{hata:'is'};await this.yaz();return this.gor()}
  /* masa bedeli: aynı anda tek masa; ödeme yalnız o masadan ve bir kez */
- async yatir(kod,b){const k=this.k;if(!k)return'profil';if(k.masa)return k.masa.kod===kod?'':'mesgul';if(k.g<b)return'az';k.g-=b;k.masa={kod,b,t:Date.now()};await this.yaz();return''}
- async ode(kod,n,f){const k=this.k;if(!k||!k.masa||k.masa.kod!==kod)return null;k.g+=n;k.masa=null;if(f!=null){k.mac++;if(f>0){k.gal++;k.lp+=25}else if(f<0)k.lp=Math.max(0,k.lp-10)}await this.yaz();return{g:k.g,lp:k.lp}}
+ async yatir(kod,b,ars){const k=this.k,n=Date.now();if(!k)return'profil';if(k.masa)return k.masa.kod===kod?'':'mesgul';if(k.g<b)return'az';/* arkadaş odası: günde en çok 20 gold maçı, sahte hesaplardan gold toplanmasın */if(ars){if(n-(k.ow||0)>GUN){k.ow=n;k.oc=0}if(k.oc>=20)return'sinir';k.oc++}k.g-=b;k.masa={kod,b,t:Date.now()};await this.yaz();return''}
+ async ode(kod,n,f,ars){const k=this.k;if(!k||!k.masa||k.masa.kod!==kod)return null;k.g+=n;k.masa=null;if(f!=null){k.mac++;if(f>0){k.gal++;if(!ars)k.lp+=25}else if(f<0&&!ars)k.lp=Math.max(0,k.lp-10)}await this.yaz();return{g:k.g,lp:k.lp}}
  /* satın alınan gold: h jetonun özeti, aynı jeton iki kez yazılmaz */
  async satinAl(h,n){const k=this.k;if(!k)return 0;k.sa=k.sa||[];if(!k.sa.includes(h)){k.sa=[h,...k.sa].slice(0,200);k.g+=n;await this.yaz()}return 1}
  async geriAl(h,n){const k=this.k;if(!k||!(k.sa||[]).includes(h))return;k.sa=k.sa.filter(x=>x!==h);k.g=Math.max(0,k.g-n);await this.yaz()}
