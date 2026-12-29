@@ -7,3 +7,4 @@ Bota karşı, telefonda dik tahta. Pişti'nin yazı tipi, portre ve ses altyapı
 - Öğretici: `ogret()` (`M.og`), ilk açılışta sorulur, `S.ogr` ile hatırlanır. Test: `node arac/test-ogret.js <klasör> [en boy dil]`.
 - Kurallar araştırıldı (29 Aralık): açılışı kazanan yeniden atar, küp yok, 3 puanlık "backgammon" yok, mars 2, evinde vur-kaç yasak (`Tavla.ayar.vk`, `s.don`; Ayarlar'dan kapanır). Kazananın sonraki ele başlaması gelenek, yazılı kaynak bulunamadı. bkgm.com'daki "toplarken boşa zar harcanmaz" maddesinin kapsamı doğrulanamadı, uygulanmadı.
 - Kullanıcı uygulamanın dik kalmasını istedi: Android'de `portrait` kilidi.
+- Görünüm (kullanıcı "çocuksu olmasın, ciddi" dedi): ceviz/abanoz/akçaağaç dokular ve pullar Blender'dan (`arac/model/uret.py`), pirinç çizgiler, Marcellus yazı, sepya portreler (`g/f_*`). Konfeti, sarsıntı, çizgi parmak yok.
