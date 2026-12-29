@@ -1,7 +1,7 @@
 /* Tek kişilik test: node arac/test.js <ekran klasörü> */
 const{chromium}=require('playwright'),O=process.argv[2]+'/';(async()=>{const u=await require('./sunucu.js')(),b=await chromium.launch(),cx=await b.newContext({viewport:{width:390,height:844},locale:'tr-TR'}),p=await cx.newPage();p.setDefaultTimeout(4000);let n=0;const ok=(a,v)=>{console.log(v?'ok':'SORUN',a);if(!v)n++},c=a=>p.screenshot({path:O+a+'.png'}),e=(f,a)=>p.evaluate(f,a),bk=t=>p.waitForTimeout(t);p.on('pageerror',x=>{console.log('HATA',x.stack.slice(0,300));n++});p.on('console',m=>{if(/geçersiz/.test(m.text())){console.log(m.text());n++}});
 await p.goto(u);await bk(700);await c('1');await p.fill('#pk input','Baran');await p.locator('#pk .dg.b').click();await bk(400);await c('2');await p.locator('#pk .dg.b').click();await bk(300);await c('3');
-await p.locator('#ev .iki .dg').nth(1).click();await bk(200);await p.locator('.dg.bt').nth(2).click();await bk(200);await p.locator('#pk .dg').nth(2).click();await bk(1700);await c('4');
+await p.locator('#ev .iki .kt').nth(1).click();await bk(200);await p.locator('.dg.bt').nth(2).click();await bk(200);await p.locator('#pk .dg').nth(2).click();await bk(1700);await c('4');
 const oyna=async()=>{await p.waitForFunction(()=>{const M=__p.d.M;return !M||M.bitti||(!M.mes&&(M.S.bit||M.S.sira==M.ben))},null,{timeout:9000});return e(()=>{const M=__p.d.M;if(!M||M.S.bit||M.bitti)return 0;__p.at(Pisti.bot(Pisti.gorus(M.S,M.ben),3));return 1})};
 for(let i=0;i<9;i++){if(!await oyna())break;if(i==1){await bk(330);await c('5')}if(i==6){await bk(900);await c('6')}}
 await p.waitForFunction(()=>!__p.d.M.mes);await e(()=>{__p.pisti({p:10},0)});await bk(420);await c('7');await bk(1100);
