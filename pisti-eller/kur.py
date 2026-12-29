@@ -16,8 +16,6 @@ r("M.E.sy.textContent=s.d.length+","EL.yer(L_.map(l=>l.length),W,H,G);M.E.sy.tex
 r("X(W/2)+q*Math.min(G.k*1.03,(W-G.k-34)/3),G.el+Math.abs(q)*4,q*3,1,100+i,1)","X(W/2)+q*Math.min(G.k*.7,(W-G.k-34)/3),G.el+q*q*G.k*.06,q*8,1,100+i,1)")
 r("X(W/2)+(i-(a.length-1)/2)*G.k*.44,G.rak-G.h*.17,(i-(a.length-1)/2)*-5","X(W/2)+(i-(a.length-1)/2)*G.k*.4,G.rak-G.h*.05-((i-(a.length-1)/2)**2)*G.k*.03,(i-(a.length-1)/2)*-8")
 r("el:H-al-78-h-14","el:H-al-78-h-30")
-# alınan kartlar el gelip çekene kadar ortada durur (asıl oyunda hemen kenara gidiyor)
-r("s.al[o].forEach((k,i)=>put(k,X(W*.875)","s.al[o].forEach((k,i)=>m.includes(k)||put(k,X(W*.875)")
 # atış
 r("firlat(s.m.concat(k),s.kap,e,[],k)}","firlat(s.m.concat(k),s.kap,e,[],k,m.ben)}")
 r("firlat(mm,kap,el_,gz,k);await bk(300)}","firlat(mm,kap,el_,gz,k,o);await bk(300+EL.GEL)}")

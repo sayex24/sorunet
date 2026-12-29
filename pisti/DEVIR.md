@@ -33,3 +33,7 @@
 - Canlı masada rakibin takma adı görünür (`sunucu/src/ad.js` gorunurAd). Ad hiç değiştirilmemişse lig adı + numara. 1.4.2: haftalık ligde de takma ad var (`Lig.ad` sütunu; kaydet ve lig çağrısında güncellenir).
 - Türkçe/İngilizce küfür, yetkili taklidi, telefon/site içeren ad kaydedilmez (`yasak`, yanıtta `adret`). Test: `node sunucu/ad-test.mjs`.
 - Aynı anda arayan iki kişi birbirini kaçırıyordu: ikinci, masayı açan bağlanmadan gelince 'bos' alıyordu. Artık en çok 5 sn bekler. Test: `node sunucu/yaris-test.js` (100 gold sırasını kullanan başka testle aynı anda koşturma).
+
+## 1.4.3 (29 Aralık 2026)
+- "El bitti" penceresindeyken bağlantı kopup yeni el başlayınca pencere kalıyordu (masaAl, yeni=0). Test: `node arac/el-kopma.js [port]`.
+- Alınan kartlar toplanana kadar ortada duruyor (`yerles`).

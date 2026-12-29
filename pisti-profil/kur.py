@@ -23,8 +23,6 @@ r("async function elBasla(ilk){const m=M;","async function elBasla(ilk){rkKapa()
 r("</svg>${R(avOk(b?S.av:M.av))}<i class=\"sy_\">","</svg>${R(avOk(b?S.av:M.av))}${(c=>c?`<span class=\"mcr\">${cerceve(c)}</span>`:'')(b?kendi().cer:(BOTP[M.av]||BOS).cer)}<i class=\"sy_\">")
 r("M.E.sy.id='sy';","M.E.pl[1-M.ben].classList.add('dk');M.E.pl[1-M.ben].onclick=()=>{Ses.cal('tik');rakipAc(M)};M.E.sy.id='sy';")
 r("else if(ekran=='mg')ev();","else if(ekran=='mg'||ekran=='pr')ev();")
-# asıl oyundaki hata: alınan kartlar beklemeden kenara gidiyordu
-r("s.al[o].forEach((k,i)=>put(k,X(W*.875)","s.al[o].forEach((k,i)=>m.includes(k)||put(k,X(W*.875)")
 r("window.__p={","window.__p={profil,rozAc,duzenle,rozKutla,rakipAc,kendi,")
 (H/'oyun.js').write_text(s)
 h=(P/'index.html').read_text()
