@@ -23,22 +23,25 @@ r("firlat(s.m.concat(k),s.kap,e,[],k)}","firlat(s.m.concat(k),s.kap,e,[],k,m.ben
 r("firlat(mm,kap,el_,gz,k);await bk(300)}","firlat(mm,kap,el_,gz,k,o);await bk(300+EL.GEL)}")
 r("Math.max(0,300-Date.now()+m.attiT)","Math.max(0,300+EL.GEL-Date.now()+m.attiT)")
 r("const firlat=(mm,kap,e,gz,k)=>{const c=M.E.k[k];c.style.zIndex=300;yerles({m:mm,kap,el:e,gizli:gz});c.style.zIndex=300;M.E.du.textContent='';Ses.cal('kart')};",
-  "const firlat=(mm,kap,e,gz,k,o)=>{const m=M,c=m.E.k[k];m.E.du.textContent='';EL.at(o,c.q,()=>{if(M!=m||m.E.k[k]!==c)return;yerles({m:mm,kap,el:e,gizli:gz});c.style.zIndex=300;Ses.cal('kart');return c.q})};")
+  "const firlat=(mm,kap,e,gz,k,o)=>{const m=M,c=m.E.k[k];m.E.du.textContent='';EL.at(o,c.q,()=>{if(M!=m||m.E.k[k]!==c)return;yerles({m:mm,kap,el:e,gizli:gz});c.style.zIndex=300;Ses.cal('kart');return c.q},c)};")
 # toplama
-r("if(M!=m)return;Ses.cal('al');const g={};","if(M!=m)return;await EL.topla(o);if(M!=m)return;Ses.cal('al');const g={};")
-r("if(e.kalan){await bk(500);if(M!=m)return;","if(e.kalan){await bk(400);if(M!=m)return;await EL.topla(s.son<0?o:s.son);if(M!=m)return;")
-# dağıtma
+r("if(M!=m)return;Ses.cal('al');const g={};","if(M!=m)return;")
+r("e.L.forEach((q,i)=>g[q]=Math.min(i,10)*22);yerles({m:e.kalan||[],kap:0,el:el_,gizli:gz},g);durum();await bk(560)}","await EL.topla(o,e.L.map(q=>m.E.k[q]),()=>{if(M!=m)return;Ses.cal('al');yerles({m:e.kalan||[],kap:0,el:el_,gizli:gz});durum()})}")
+r("await bk(o==m.ben?(e.p?120:430):(e.p?700:1150));","await bk(o==m.ben?(e.p?80:230):(e.p?500:850));")
+r("if(e.kalan){await bk(500);if(M!=m)return;","if(e.kalan){await bk(400);if(M!=m)return;")
+r("Ses.cal('al');yerles();await bk(520);if(M!=m)return}","await EL.topla(s.son<0?o:s.son,e.kalan.map(q=>m.E.k[q]),()=>{if(M!=m)return;Ses.cal('al');yerles()});if(M!=m)return}")
+# dağıtma: tek tek; oyunculara sırayla birer kart
 r("const g={};s.m.forEach((k,i)=>g[k]=i*70);for(const o of[s.sira,1-s.sira])s.el[o].forEach((k,i)=>g[k]=300+(o==s.sira?0:240)+i*60);yerles(null,g);await bk(950);",
-  "const g={...EL.gec(s.m,0),...EL.gec(s.el[s.sira],1),...EL.gec(s.el[1-s.sira],2)};EL.dagit(1-s.sira,['orta',s.sira,1-s.sira]);yerles(null,g);await bk(1240);")
+  "const d=[...s.m,...s.el[s.sira].flatMap((k,i)=>[k,s.el[1-s.sira][i]])];EL.dagit(1-s.sira,d.map(k=>m.E.k[k]),()=>yerles(null,EL.gec(d)));for(let i=1;i<d.length;i+=2)setTimeout(()=>M==m&&Ses.cal('kart'),170+i*88);await bk(EL.sure(d.length));")
 r("const g={};for(const q of[s.sira,1-s.sira])s.el[q].forEach((c,i)=>g[c]=(q==s.sira?0:240)+i*60);yerles(null,g);await bk(720);",
-  "const g={...EL.gec(s.el[s.sira],0),...EL.gec(s.el[1-s.sira],1)};EL.dagit(1-s.sira,[s.sira,1-s.sira]);yerles(null,g);await bk(960);")
+  "const d=s.el[s.sira].flatMap((k,i)=>[k,s.el[1-s.sira][i]]);EL.dagit(1-s.sira,d.map(k=>m.E.k[k]),()=>yerles(null,EL.gec(d)));for(let i=1;i<d.length;i+=2)setTimeout(()=>M==m&&Ses.cal('kart'),170+i*88);await bk(EL.sure(d.length));")
 # deneme sürümü güncelleme sormaz
 (H/'oyun.js').write_text(s)
 h=(P/'index.html').read_text()
 def rh(a,b):
     global h
     assert h.count(a)==1,(a,h.count(a));h=h.replace(a,b)
-rh('</style>','.elr{position:absolute;left:0;top:0;pointer-events:none;will-change:transform;transform-origin:0 0;filter:drop-shadow(0 5px 6px #0005)}.elr svg{position:absolute;overflow:visible}.elr .p_duz,.elr.duz .p_at{display:none}.elr.duz .p_duz{display:block}</style>')
+rh('</style>','.elr{position:absolute;left:0;top:0;pointer-events:none;will-change:transform;transform-origin:0 0;}.elr svg{position:absolute;overflow:visible}</style>')
 import re
 m=re.findall(r'<script[^>]*src="oyun\.js[^>]*>',h);assert len(m)==1,m
 h=h.replace(m[0],'<script src="eller.js"></script>'+m[0]);(H/'index.html').write_text(h)
@@ -52,6 +55,6 @@ if len(sys.argv)>2:
             assert t.count(a)==1,(a,t.count(a));t=t.replace(a,b)
         (A/f).write_text(t)
     ra('app/build.gradle',[("applicationId 'com.pistiocagi.game'","applicationId 'com.pistiocagi.eller'"),("'oyun.js','g/","'oyun.js','eller.js','g/")])
-    t=(A/'app/build.gradle').read_text();t=re.sub(r"versionCode \d+;versionName '[^']*'","versionCode 1;versionName '0.1-eller'",t);(A/'app/build.gradle').write_text(t)
+    t=(A/'app/build.gradle').read_text();t=re.sub(r"versionCode \d+;versionName '[^']*'","versionCode 2;versionName '0.2-eller'",t);(A/'app/build.gradle').write_text(t)
     ra('app/src/main/res/values/'+[x.name for x in(A/'app/src/main/res/values').iterdir() if 'Pişti Ocağı' in x.read_text()][0],[('Pişti Ocağı','Pişti Eller')])
     m=(A/'app/src/main/AndroidManifest.xml').read_text();m2=re.sub(r'<!-- davet.*?</intent-filter>','',m,flags=re.S);assert m!=m2;(A/'app/src/main/AndroidManifest.xml').write_text(m2)
