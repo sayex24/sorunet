@@ -46,3 +46,5 @@
 - Canlı masaya bilgisayar oturursa masa bedavaya döner (`D.bahis=0`): gold ve lig puanı hareket etmez. Bilgisayar maçları haftalık lige günde en çok 5 kez yazılır.
 - Hesaptan hesaba aktarma: arkadaş odasında günlük net kazanç 1000 golda ulaşınca, canlı masada aynı rakiple 10 maçtan sonra `sinir`. Test: `sunucu/acik-test.js <port>`.
 - Ödeme, hesap özeti (obfuscatedExternalAccountId) uyuşmazsa ya da yoksa verilmez.
+- İkinci saldırı denemesi (31 Aralık): arayıp bağlanmayan biri eşleşme sırasını kilitleyebiliyordu. Artık sıraya masaya bağlanan girer (`Sira.hazir`), rakip oturunca silinir (`cik`); bekleyen varken ikinci bağlanan `bos` alıp yeniden arar. Tür başına sınır `Oyuncu.cok` (ara 25, oda 10, lig 30, sil 5 / dk), masada 5 sn'de 40 ileti. Test: `sunucu/saldiri-test.js <port>`.
+- Bilinen: ücretsiz Cloudflare günde 100 bin istekle sınırlı, istek yağmuru oyunu o gün durdurabilir (ücretli plan ya da kendi alan adı gerekir). Reklam ödülü telefondan beyan (günde en çok 5x100).

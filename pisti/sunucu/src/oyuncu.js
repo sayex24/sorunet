@@ -10,7 +10,9 @@ const GUN=864e5,AV=/^a_(mert|ece|can|zeynep|kaan|selin|elif|defne)$/,adT=s=>Stri
 export class Oyuncu extends DurableObject{
  constructor(c,e){super(c,e);this.t=[];c.blockConcurrencyWhile(async()=>{this.k=await c.storage.get('k');this.sl=await c.storage.get('silindi')})}
  yaz(){return this.ctx.storage.put('k',this.k)}
- hizli(){const n=Date.now();this.t=this.t.filter(x=>n-x<60000);this.t.push(n);return this.t.length>90}
+ hizli(){const n=Date.now();this.t=this.t.filter(x=>n-x<60000);if(this.t.length>=90)return true;this.t.push(n);return false}
+ /* tür başına dakikalık sınır; hesabın toplam sınırına da sayılır */
+ cok(y,n){const t=Date.now(),c=this.c||(this.c={});c[y]=(c[y]||[]).filter(x=>t-x<60000);if(c[y].length>=n)return true;c[y].push(t);return this.hizli()}
  gor(){const k=this.k;return{ad:k.ad,av:k.av,g:k.g,lp:k.lp,gal:k.gal,mac:k.mac,e:k.e,ark:k.ark,ma:k.ma,no:k.no,...this.hed(),gv:this.gv(),hp:k.hp&&k.hp.h===haftaNo()?k.hp.p:0,rek:this.rek().n,masa:k.masa?k.masa.kod:null}}
  /* 7 günlük hediye: gün atlanırsa başa döner */
  hed(){const k=this.k,d=gunNo(),s=k.gd==null?(k.gb?gunNo(k.gb):-9):k.gd,al=s<d,i=s==d?((k.gs||1)-1)%7:s==d-1?(k.gs||0)%7:0;return{gun:al?0:gunSon(),hs:i,hl:HEDIYE,ha:al?1:0}}
