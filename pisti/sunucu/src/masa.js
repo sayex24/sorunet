@@ -25,7 +25,7 @@ export class Masa extends DurableObject{
   const h=await this.topla();if(h){for(const o of[0,1])this.yolla(o,{t:'hata',h:h[o]||'karsi'});return this.kapat()}
   D.faz='oyun';await this.elAc(1)}
  /* iki tarafın goldunu masaya al; biri veremezse öbürüne geri ver ve nedenleri döndür */
- async topla(){const D=this.D;if(!D.bahis)return null;const h=[];for(const o of[0,1])if(!(D.bot&&o))h[o]=await this.oy(D.p[o]).yatir(D.kod,D.bahis,D.ars);if(!h.some(x=>x))return null;for(const o of[0,1])if(!(D.bot&&o)&&!h[o])await this.oy(D.p[o]).ode(D.kod,D.bahis,null,D.ars);return h}
+ async topla(){const D=this.D;if(!D.bahis)return null;const h=[];for(const o of[0,1])if(!(D.bot&&o))h[o]=await this.oy(D.p[o]).yatir(D.kod,D.bahis,D.ars,D.p[1-o]);if(!h.some(x=>x))return null;for(const o of[0,1])if(!(D.bot&&o)&&!h[o])await this.oy(D.p[o]).ode(D.kod,D.bahis,null,D.ars);return h}
  /* rövanş: aynı iki kişi, aynı bedel; seri skoru sürer */
  async yeniden(){const D=this.D;if(D.yk)return;D.yk=1;const h=await this.topla();D.yk=0;D.rov=[0,0];if(h){D.kacti=1;for(const o of[0,1])this.yolla(o,{t:'rovyok',h:h[o]||'karsi'});return this.sakla(1)}D.faz='oyun';D.sk=[0,0];D.sonuc=null;D.bt=0;D.el++;await this.elAc(1)}
  async elAc(ilk){const D=this.D;D.d=deste();D.hs=[];D.dv=[0,0];D.son=Date.now()+SURE+(ilk?2600:1900);this.kurS();await this.sakla(1);for(const o of[0,1])this.yolla(o,this.kur(o,1));await this.saat(D.son);this.botla()}
@@ -37,7 +37,7 @@ export class Masa extends DurableObject{
   else if(q.t=='e'){const n=Date.now();if(Number.isInteger(q.e)&&q.e>=0&&q.e<60&&n-D.em[o]>1000){D.em[o]=n;this.yolla(1-o,{t:'e',e:q.e})}}
   else if(q.t=='uz'){if(D.faz=='bekle'&&!D.bas){D.uz=D.uz||[0,0];D.uz[o]=q.v?1:0;if(!this.hazirsa())await this.sakla()}}
   else if(q.t=='dv'){if(D.faz=='oyun'&&this.S.bit){D.dv[o]=1;if(D.dv[1-o]||D.bot)await this.sonraki();else await this.sakla()}}
-  else if(q.t=='bot'){if(D.faz=='bekle'&&!D.bas&&o==0&&D.p.length==1&&D.bahis&&!D.ars&&D.bahis<=500&&Date.now()-D.t>(this.env.DENEME==='1'?1500:15000)){D.bas=1;D.bot=1;D.p[1]='';await this.env.SIRA.get(this.env.SIRA.idFromName('g'+D.bahis)).cik(D.kod);await this.basla()}}
+  else if(q.t=='bot'){if(D.faz=='bekle'&&!D.bas&&o==0&&D.p.length==1&&D.bahis&&!D.ars&&D.bahis<=500&&Date.now()-D.t>(this.env.DENEME==='1'?1500:15000)){D.bas=1;D.bot=1;D.p[1]='';await this.env.SIRA.get(this.env.SIRA.idFromName('g'+D.bahis)).cik(D.kod);/* bilgisayar gold yatırmaz: bu maçta gold ve lig puanı hareket etmez */D.bahis=0;await this.basla()}}
   else if(q.t=='kabul'){if(D.faz=='bekle'&&!D.bas&&o==1&&!D.kb){D.kb=1;if(!this.hazirsa()){w.send('{"t":"bekle"}');await this.sakla(1)}}}
   else if(q.t=='rov'){if(D.faz=='bitti'&&!D.kacti&&!D.borc&&!D.yk){if(D.bahis&&!D.bot&&D.sv[1-o]<2)return w.send('{"t":"gitti"}');D.rov[o]=1;if(D.bot||D.rov[1-o])await this.yeniden();else{this.yolla(1-o,{t:'rov'});await this.sakla()}}else if(D.faz=='bitti'&&D.kacti)w.send('{"t":"gitti"}')}
   else if(q.t=='ayril'){if(D.faz=='oyun')await this.bitir(1-o,'ayrildi');else if(D.faz=='bitti'){D.kacti=1;this.yolla(1-o,{t:'gitti'})}else if(!D.bas){if(o==0)await this.vazgec();else{D.p.length=1;D.kb=0;await this.sakla(1)}}try{w.close(1000,'')}catch(e){}}}

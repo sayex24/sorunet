@@ -41,3 +41,8 @@
 ## 1.4.4 (29 Aralık 2026) genel hata taraması
 - `arac/zorla.js` (rastgele kopma), `arac/durum.js` (iptal, çift basma, uzun kopma; 100 gold sırasını paylaşır, senaryoları tek tek koştur), `arac/tarama.js` (taşan yazı, 5 ekran boyu).
 - Düzelen: isim üstten kırpılıyordu, ilk açılıştaki takma ad açıklaması eskiydi, 320 px'te taşan yazılar.
+
+## 1.4.5 (31 Aralık 2026) gold açıkları
+- Canlı masaya bilgisayar oturursa masa bedavaya döner (`D.bahis=0`): gold ve lig puanı hareket etmez. Bilgisayar maçları haftalık lige günde en çok 5 kez yazılır.
+- Hesaptan hesaba aktarma: arkadaş odasında günlük net kazanç 1000 golda ulaşınca, canlı masada aynı rakiple 10 maçtan sonra `sinir`. Test: `sunucu/acik-test.js <port>`.
+- Ödeme, hesap özeti (obfuscatedExternalAccountId) uyuşmazsa ya da yoksa verilmez.

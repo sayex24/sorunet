@@ -1,0 +1,13 @@
+Google Play Console'da Pişti Ocağı (com.pistiocagi.game, adreste 4973698601818040842) uygulamasını güncelleyeceksin. Yalnız bu uygulamada çalış, hiçbir şeyi silme, üretime başvurma.
+
+1) Kapalı test - Alpha > Yeni sürüm oluştur. AAB'yi ben seçeceğim: pisti-ocagi-1.4.5.aab. Yüklenince paket com.pistiocagi.game, sürüm 1.4.5, sürüm kodu 17 mı, kontrol et. Ülkelere ve test kullanıcılarına dokunma.
+2) Uygulama içi güncelleme önceliği sorulursa varsayılan kalsın. Sürüm notları:
+<en-US>
+Daily tasks, a 7-day gift and a weekly league with gold for the top 10! Play friends for gold, keep the series score, and share an invite link that opens your room. Nicknames now show at live tables and in the league. Reconnecting mid-game is smoother too.
+</en-US>
+<tr-TR>
+Günlük görevler, 7 günlük hediye ve ilk 10'a gold veren haftalık lig geldi! Arkadaşınla goldlu oyna, seri skorunu tut, davet linkiyle odana çağır. Takma adlar artık canlı masada ve ligde görünüyor. Bağlantı kopunca maça dönüş de düzeldi.
+</tr-TR>
+(Bu kanalda 1.3.0, 1.4.0, 1.4.1, 1.4.2, 1.4.3 ya da 1.4.4 varsa, incelemede olsa bile sorun değil, 1.4.5 onun yerine geçer.)
+3) Hata yoksa sürümü incelemeye gönder, buna izin veriyorum. Uyarıları listele. Hata, yeni beyan ya da sözleşme çıkarsa dur ve sor.
+4) Bitince sürümün durumunu yaz.
