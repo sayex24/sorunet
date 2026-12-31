@@ -48,3 +48,6 @@
 - Ödeme, hesap özeti (obfuscatedExternalAccountId) uyuşmazsa ya da yoksa verilmez.
 - İkinci saldırı denemesi (31 Aralık): arayıp bağlanmayan biri eşleşme sırasını kilitleyebiliyordu. Artık sıraya masaya bağlanan girer (`Sira.hazir`), rakip oturunca silinir (`cik`); bekleyen varken ikinci bağlanan `bos` alıp yeniden arar. Tür başına sınır `Oyuncu.cok` (ara 25, oda 10, lig 30, sil 5 / dk), masada 5 sn'de 40 ileti. Test: `sunucu/saldiri-test.js <port>`.
 - Bilinen: ücretsiz Cloudflare günde 100 bin istekle sınırlı, istek yağmuru oyunu o gün durdurabilir (ücretli plan ya da kendi alan adı gerekir). Reklam ödülü telefondan beyan (günde en çok 5x100).
+
+## 1.4.6 (31 Aralık 2026) reklam
+- Kişiselleştirilmiş reklam oyuncunun izniyle: ilk maçtan sonra bir kez sorulur (`krSor`), Ayarlar'dan değişir, `Android.kisisel(bool)`. İzin yoksa `npa=1`. UMP formu gereken ülkelerde (izinGerek) seçim formdan. İçerik sınırı PG yerine T (13+ oyun, MA konmaz). Reklam gelmeyince bekleme 1-2-4-8-15 dk. Test: `arac/reklam-izni.js`.

@@ -135,6 +135,8 @@ public class MainActivity extends Activity implements PurchasesUpdatedListener {
     @JavascriptInterface public void guncelle() { ui.post(() -> guncelleAc()); }
     @JavascriptInterface public void gizlilik() { ui.post(() -> ac(getString(R.string.gizlilik_adresi))); }
     @JavascriptInterface public boolean izinGerek() { return izin != null && izin.getPrivacyOptionsRequirementStatus() == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED; }
+    /** izin geri alınınca eski izinle yüklenmiş reklam gösterilmez */
+    @JavascriptInterface public void kisisel(boolean v) { ui.post(() -> { android.content.SharedPreferences p = getSharedPreferences("reklam", 0); if (p.getBoolean("kisisel", false) == v) return; p.edit().putBoolean("kisisel", v).apply(); odullu = null; gecis = null; odulluYukle(); gecisYukle(); }); }
     @JavascriptInterface public void izin() { ui.post(() -> UserMessagingPlatform.showPrivacyOptionsForm(MainActivity.this, e -> { })); }
     @JavascriptInterface public void paylas(String y) { ui.post(() -> { try { startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, y), null)); } catch (Exception e) { } }); }
     @JavascriptInterface public void google(String gid) { ui.post(() -> googleGir(gid)); }
@@ -165,23 +167,27 @@ public class MainActivity extends Activity implements PurchasesUpdatedListener {
   }
   void reklamBaslat() {
     if (reklamHazir || !izin.canRequestAds()) return; reklamHazir = true;
-    MobileAds.setRequestConfiguration(new RequestConfiguration.Builder().setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_PG).build());
+    MobileAds.setRequestConfiguration(new RequestConfiguration.Builder().setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_T).build());
     new Thread(() -> MobileAds.initialize(this, x -> ui.post(() -> { odulluYukle(); gecisYukle(); }))).start();
   }
-  /** Kişiselleştirilmemiş reklam ister: gizlilik sayfasında böyle yazıyor */
-  AdRequest istek() { Bundle b = new Bundle(); b.putString("npa", "1"); return new AdRequest.Builder().addNetworkExtrasBundle(AdMobAdapter.class, b).build(); }
+  /** Oyuncu izin vermediyse kişiselleştirilmemiş reklam istenir. İzin formu (UMP) olan ülkelerde seçimi form iletir */
+  boolean kisisel() { return izin.getPrivacyOptionsRequirementStatus() == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED || getSharedPreferences("reklam", 0).getBoolean("kisisel", false); }
+  AdRequest istek() { if (kisisel()) return new AdRequest.Builder().build(); Bundle b = new Bundle(); b.putString("npa", "1"); return new AdRequest.Builder().addNetworkExtrasBundle(AdMobAdapter.class, b).build(); }
+  /** reklam gelmeyince bekleme uzar: 1, 2, 4, 8, en çok 15 dakika */
+  int odulluBos, gecisBos;
+  static long bekle(int n) { return Math.min(900000L, 60000L << Math.min(n, 4)); }
   void odulluYukle() {
     if (!reklamHazir || odulluYuk || odullu != null) return; odulluYuk = true;
     RewardedAd.load(this, getString(R.string.admob_odullu), istek(), new RewardedAdLoadCallback() {
-      @Override public void onAdLoaded(RewardedAd a) { odulluYuk = false; odullu = a; }
-      @Override public void onAdFailedToLoad(LoadAdError e) { odulluYuk = false; ui.postDelayed(MainActivity.this::odulluYukle, 60000); }
+      @Override public void onAdLoaded(RewardedAd a) { odulluYuk = false; odulluBos = 0; odullu = a; }
+      @Override public void onAdFailedToLoad(LoadAdError e) { odulluYuk = false; ui.postDelayed(MainActivity.this::odulluYukle, bekle(odulluBos++)); }
     });
   }
   void gecisYukle() {
     if (!reklamHazir || gecisYuk || gecis != null) return; gecisYuk = true;
     InterstitialAd.load(this, getString(R.string.admob_gecis), istek(), new InterstitialAdLoadCallback() {
-      @Override public void onAdLoaded(InterstitialAd a) { gecisYuk = false; gecis = a; }
-      @Override public void onAdFailedToLoad(LoadAdError e) { gecisYuk = false; ui.postDelayed(MainActivity.this::gecisYukle, 60000); }
+      @Override public void onAdLoaded(InterstitialAd a) { gecisYuk = false; gecisBos = 0; gecis = a; }
+      @Override public void onAdFailedToLoad(LoadAdError e) { gecisYuk = false; ui.postDelayed(MainActivity.this::gecisYukle, bekle(gecisBos++)); }
     });
   }
   void bitti(int r) { js("reklamBitti(" + r + ")"); }

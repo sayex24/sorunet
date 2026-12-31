@@ -12,7 +12,7 @@ android{
   namespace 'com.pistiocagi.game'
   compileSdk 36
   buildFeatures{buildConfig true}
-  defaultConfig{applicationId 'com.pistiocagi.game';minSdk 24;targetSdk 36;versionCode 17;versionName '1.4.5'
+  defaultConfig{applicationId 'com.pistiocagi.game';minSdk 24;targetSdk 36;versionCode 18;versionName '1.4.6'
     admob.each{k,v->resValue 'string','admob_'+k,v}
     resValue 'bool','testli',testli.toString()}
   signingConfigs{yukleme{if(f.exists()){storeFile rootProject.file(imza.dosya);storePassword imza.sifre;keyAlias imza.ad;keyPassword imza.sifre}}}

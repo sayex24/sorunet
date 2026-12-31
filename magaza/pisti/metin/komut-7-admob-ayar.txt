@@ -1,0 +1,9 @@
+AdMob'da (admob.google.com) Pişti Ocağı uygulamasının reklam ayarlarını kontrol edeceksin. Yalnız bu uygulamada çalış, hiçbir reklam birimini silme, ödeme ve kimlik sayfalarına girme.
+
+1) Engelleme denetimleri > Pişti Ocağı > Hassas kategoriler: "Kumar ve bahis (18+)" ile "Sosyal kumarhane oyunları" ENGELLİ olsun. Oyun 13 yaş ve üzeri için, bu zorunlu.
+2) Aynı yerde bunların dışında engellenmiş kategori ya da reklamveren varsa değiştirme, listesini yaz.
+3) Reklam içeriği derecelendirmesi (içerik derecelendirme) hangi seviyede, yaz. "T" değilse "T" yap, "MA" seçme.
+4) Uygulamalar > Tüm uygulamaları görüntüle: Pişti Ocağı'nın "Onay durumu" ve "Mağaza" sütununda ne yazıyor, aynen yaz. Reklam yayını sınırlı deniyorsa nedenini yaz.
+5) Üstteki zildeki 3 bildirimi aç, başlıklarını ve kısa özetini yaz. Bir şeyi kabul etme.
+6) Gizlilik ve mesajlaşma: Pişti Ocağı için yayınlanmış bir Avrupa (GDPR) izin mesajı var mı, yaz. Oluşturma, yalnız bildir.
+Bitince yaptıklarını ve bulduklarını listele. Sözleşme ya da beyan çıkarsa dur ve sor.
