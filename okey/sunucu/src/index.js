@@ -1,0 +1,25 @@
+import{DurableObject}from'cloudflare:workers';import{kimlik}from'./kimlik.js';import{Oyuncu}from'./oyuncu.js';import{Masa}from'./masa.js';import{Lig}from'./lig.js';import{davet}from'./davet.js';export{Oyuncu,Masa,Lig};
+const HARF='ABCDEFGHJKMNPRSTUVYZ23456789',kodYap=()=>{let s='';while(s.length<5){const b=crypto.getRandomValues(new Uint8Array(1))[0];if(b<252)s+=HARF[b%28]}return s},BAHIS=[100,500,1000,5000];
+/* Bekleme yeri: her bedel için bir tane. Yer, yalnız masaya gerçekten bağlanınca tutulur; arayıp bağlanmayan biri kimseyi bekletmez */
+export class Sira extends DurableObject{
+ constructor(c,e){super(c,e);this.z=Promise.resolve()}
+ sirayla(f){const p=this.z.then(f);this.z=p.catch(()=>{});return p}
+ masa(kod){return this.env.MASA.get(this.env.MASA.idFromName(kod))}
+ ara(uid,bahis){return this.sirayla(async()=>{const b=await this.ctx.storage.get('b');if(b&&await this.masa(b).yerVar(uid).catch(()=>false))return{kod:b};for(let i=0;i<5;i++){const kod=kodYap();if(await this.masa(kod).ac(kod,uid,bahis,1,0)){await this.ctx.storage.put('b',kod);return{kod}}}return{hata:'ag'}})}
+ async cik(kod){if(await this.ctx.storage.get('b')===kod)await this.ctx.storage.delete('b')}}
+const lig=env=>env.LIG.get(env.LIG.idFromName('lig'));
+const KOK=new Set(['https://appassets.androidplatform.net']),kokT=(r,e)=>{const o=r.headers.get('Origin');return o&&(KOK.has(o)||(e.DENEME==='1'&&/^http:\/\/127\.0\.0\.1:\d+$/.test(o)))?o:null};
+export default{async fetch(r,env){const u=new URL(r.url),kok=kokT(r,env),B={'Access-Control-Allow-Origin':kok||'null','Access-Control-Allow-Headers':'authorization,content-type','Access-Control-Max-Age':'86400',Vary:'Origin','Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'},don=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:B});
+ if(r.method=='OPTIONS')return new Response(null,{status:kok?204:403,headers:B});if(r.method=='GET'){const d=davet(u,r);if(d)return d}if(u.pathname=='/')return new Response('Okey Ocağı');if(!kok)return don({hata:'kok'},403);
+ try{const m=/^\/masa\/([A-Z2-9]{5})$/.exec(u.pathname);if(m){if(r.headers.get('Upgrade')!='websocket')return don({hata:'ws'},426);const p=(r.headers.get('Sec-WebSocket-Protocol')||'').split(',').map(s=>s.trim()),k=p[0]=='okey'&&await kimlik(p[1],env);if(!k)return don({hata:'kimlik'},401);return env.MASA.get(env.MASA.idFromName(m[1])).fetch(new Request(r.url,{headers:{Upgrade:'websocket','x-uid':k.uid,'x-kabul':u.searchParams.get('k')==='1'?'1':'0'}}))}
+  const a=/^\/api\/([a-z]+)$/.exec(u.pathname);if(!a||r.method!='POST')return don({hata:'yol'},404);const t=(r.headers.get('Authorization')||'').replace(/^Bearer /,''),k=await kimlik(t,env);if(!k)return don({hata:'kimlik'},401);const g=await r.text();if(g.length>2000)return don({hata:'uzun'},413);let q={};try{q=JSON.parse(g||'{}')}catch(e){}if(!q||typeof q!='object'||Array.isArray(q))q={};const oy=env.OYUNCU.get(env.OYUNCU.idFromName(k.uid));
+  switch(a[1]){
+   case'profil':{const p=await oy.kim();/* masası kapanmış ama bedeli askıda kalmışsa geri verilir */if(p&&p.masa&&!await env.MASA.get(env.MASA.idFromName(p.masa)).icinde(k.uid))await oy.coz(p.masa);/* geçen haftanın lig ödülü */let odul=null;const eh=p?await oy.eskiHafta():null;if(eh!=null)odul=await oy.haftaOde(eh,await lig(env).yer(eh,k.uid));return don({...await oy.profil(q),odul,enaz:+env.ENAZ||0,gid:env.GID||''})}
+   case'lig':{if(await oy.cok('lig',30))return don({hata:'yavas'});const p=await oy.kim();if(p)await lig(env).ad(k.uid,p.ad,p.av);return don(await lig(env).bak(k.uid))}
+   case'dene':if(env.DENEME!=='1')break;await oy.dene(q);if(q.g==null)await lig(env).dene(k.uid);return don({});
+   case'kaydet':{const p=await oy.is('kaydet',q);if(!p.hata&&p.hp)await lig(env).ad(k.uid,p.ad,p.av);return don(p)}
+   case'gorev':case'botmac':case'gunluk':case'reklam':case'esya':return don(await oy.is(a[1],q));
+   case'sil':{if(await oy.cok('sil',5))return don({hata:'yavas'});const p=await oy.kim();if(p&&p.masa)return don({hata:'mesgul'});await lig(env).sil(k.uid);return don(await oy.sil())}
+   case'oda':{if(await oy.cok('oda',10))return don({hata:'yavas'});const el=[1,3,5].includes(q.el)?q.el:1,b=[100,500].includes(q.bahis)?q.bahis:0,p=await oy.kim();if(!p)return don({hata:'profil'});if(b&&p.masa)return don({hata:'mesgul',kod:p.masa});if(b&&p.g<b)return don({hata:'az'});for(let i=0;i<5;i++){const kod=kodYap();if(await env.MASA.get(env.MASA.idFromName(kod)).ac(kod,k.uid,b,el,q.kat?1:0,1))return don({kod})}return don({hata:'ag'})}
+   case'ara':{if(!BAHIS.includes(q.bahis))return don({hata:'bahis'});if(await oy.cok('ara',25))return don({hata:'yavas'});const p=await oy.kim();if(!p)return don({hata:'profil'});if(p.masa)return don({hata:'mesgul',kod:p.masa});if(p.g<q.bahis)return don({hata:'az'});if(env.GOOGLE_MASA==='1'&&q.bahis>=1000&&!k.google)return don({hata:'google'});return don(await env.SIRA.get(env.SIRA.idFromName('g'+q.bahis)).ara(k.uid,q.bahis))}}
+  return don({hata:'yol'},404)}catch(e){console.error(e&&e.stack);return don({hata:'ag'},500)}}};

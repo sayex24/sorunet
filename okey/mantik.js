@@ -51,11 +51,13 @@ function yakin(s,L){let v=0;const B=L.map(t=>bak(s,t));for(let i=0;i<B.length;i+
 const ciftci=(s,o,L)=>{if(s.ac[o])return s.ac[o]=='c';const c=ciftler(s,L).per.length;return c>=5||(c>=4&&coz(s,L).v<72)};
 function botCek(s,o,sv,r=Math.random){const y=s.at[onceki(o)],t=y[y.length-1];if(t==null||(sv==1&&r()<.45))return'deste';const L=[...s.el[o],t];if(!s.ac[o]){const c=ciftler(s,L);if(c.per.length>=5&&ciftler(s,s.el[o]).per.length<c.per.length)return'yan';const a=coz(s,L);return a.v>=gerek(s)&&a.per.some(p=>p.k.includes(t))?'yan':'deste'}
  if(s.mas.some(p=>isler(s,p,t))&&s.el[o].length>1)return'yan';if(s.ac[o]=='s'&&coz(s,L).per.some(p=>p.k.includes(t)))return'yan';if(s.ac[o]=='c'&&ciftler(s,L).per.some(p=>p.k.includes(t)))return'yan';return'deste'}
+/* elden atılacak taş */
+function atSec(s,o,sv,r=Math.random){const L=s.el[o];let en=null;const cf=ciftci(s,o,L),cl=cf?new Set(ciftler(s,L).per.flatMap(p=>p.k)):0;for(const t of L){const b=bak(s,t),K=L.filter(x=>x!=t);let v;if(L.length==1)return t;if(b.j)v=-1e4;else{v=s.ac[o]?deger(s,t)*2+yakin(s,K)*.25:cf?(cl.has(t)?-80:0)+b.n*.2:coz(s,K).v*1.1+yakin(s,K);if(islek(s,t))v-=5e3;v+=r()*(sv==1?34:sv==2?9:2)}if(!en||v>en[0])en=[v,t]}return en[1]}
 /* çektikten sonra yapılacaklar: [['ac',perler,tür],['isle',per no,taş],['at',taş]] sırayla tek tek */
 function botHamle(s,o,sv,r=Math.random){const L=s.el[o];if(L.length>1){const dene=(P,tur)=>{P=P.map(p=>p.k);/* atacak bir taş kalsın */while(P.flat().length>=L.length){const i=P.findIndex(k=>k.length>3&&tur=='s');if(i<0){P.pop();continue}const k=P[i];const q=per(s,k.slice(0,-1))?k.slice(0,-1):k.slice(1);P[i]=q}return P};
   if(!s.ac[o]){const c=ciftler(s,L),a=coz(s,L);const as=a.v>=gerek(s),cs=c.per.length>=5&&!as;let P=as?dene(a.per,'s'):cs?dene(c.per,'c'):null;if(P&&(as?P.reduce((t,k)=>t+per(s,k).v,0)>=gerek(s):P.length>=5)&&(s.yan==null||P.flat().includes(s.yan)))return['ac',P,as?'s':'c']}
   else{const P=dene(s.ac[o]=='c'?ciftler(s,L).per:coz(s,L).per,s.ac[o]);if(P.length)return['ac',P,s.ac[o]];for(const t of L.slice().sort((a,b)=>deger(s,b)-deger(s,a)))for(let i=0;i<s.mas.length;i++)if(isler(s,s.mas[i],t)&&(!bak(s,t).j||L.length<=2))return['isle',i,t]}}
  if(s.yan!=null)return['geri'];
- let en=null;const cf=ciftci(s,o,L),cl=cf?new Set(ciftler(s,L).per.flatMap(p=>p.k)):0;for(const t of L){const b=bak(s,t),K=L.filter(x=>x!=t);let v;if(L.length==1)return['at',t];if(b.j)v=-1e4;else{v=s.ac[o]?deger(s,t)*2+yakin(s,K)*.25:cf?(cl.has(t)?-80:0)+b.n*.2:coz(s,K).v*1.1+yakin(s,K);if(islek(s,t))v-=5e3;v+=r()*(sv==1?34:sv==2?9:2)}if(!en||v>en[0])en=[v,t]}return['at',en[1]]}
-return{R,N,yeni,bak,deger,per,cift,isler,islek,coz,ciftler,gerek,onceki,sonraki,cek,yanAl,geriVer,ac,isleT,at,bitir,botCek,botHamle}})();
+ return['at',atSec(s,o,sv,r)]}
+return{R,N,yeni,bak,deger,per,cift,isler,islek,coz,ciftler,gerek,onceki,sonraki,cek,yanAl,geriVer,ac,isleT,at,bitir,botCek,botHamle,atSec}})();
 if(typeof module!='undefined')module.exports=Okey;

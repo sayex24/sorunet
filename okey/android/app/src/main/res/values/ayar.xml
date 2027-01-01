@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Okey Ocağı</string>
+  <string name="gizlilik_adresi" translatable="false">https://sayex24.github.io/sorunet/okey/gizlilik.html</string>
+</resources>

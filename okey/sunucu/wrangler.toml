@@ -1,0 +1,29 @@
+name = "okey-ocagi"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[vars]
+# bu sürüm kodundan eskiler güncellemeden oynayamaz
+ENAZ = "0"
+GOOGLE_MASA = "0"
+# Google girişi: uygulama Firebase'e eklenince istemci kimliği buraya yazılır
+GID = ""
+PROJE = "pisti-ocagi-47323"
+
+[[durable_objects.bindings]]
+name = "OYUNCU"
+class_name = "Oyuncu"
+[[durable_objects.bindings]]
+name = "MASA"
+class_name = "Masa"
+[[durable_objects.bindings]]
+name = "SIRA"
+class_name = "Sira"
+[[durable_objects.bindings]]
+name = "LIG"
+class_name = "Lig"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Oyuncu", "Masa", "Sira", "Lig"]

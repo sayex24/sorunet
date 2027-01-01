@@ -1,0 +1,41 @@
+plugins{id 'com.android.application' version '8.13.0'}
+def imza=new Properties();def f=rootProject.file('imza.properties');if(f.exists())f.withInputStream{imza.load(it)}
+/* AdMob kimlikleri: normal derlemede Google'ın deneme reklamları, herkese açık sürümde (-Pyayin) gerçek reklamlar */
+def yayin=project.hasProperty('yayin')
+def admob=[uygulama:'ca-app-pub-3940256099942544~3347511713',odullu:'ca-app-pub-3940256099942544/5224354917',gecis:'ca-app-pub-3940256099942544/1033173712']
+/* Okey Ocağı'nın kendi AdMob kimlikleri henüz yok: alınmadan herkese açık sürüm derlenmez */
+if(yayin)throw new GradleException('AdMob kimlikleri eklenmedi')
+/* -Ptest: ana ekranda "bölüm seç" düğmesi görünür. Mağaza dosyasında kullanılmaz */
+def testli=project.hasProperty('test')
+logger.lifecycle(yayin?'REKLAM: GERÇEK (herkese açık sürüm)':'REKLAM: DENEME (kapalı test)')
+android{
+  namespace 'com.okeyocagi.game'
+  compileSdk 36
+  buildFeatures{buildConfig true}
+  defaultConfig{applicationId 'com.okeyocagi.game';minSdk 24;targetSdk 36;versionCode 1;versionName '0.9.0'
+    admob.each{k,v->resValue 'string','admob_'+k,v}
+    resValue 'bool','testli',testli.toString()}
+  signingConfigs{yukleme{if(f.exists()){storeFile rootProject.file(imza.dosya);storePassword imza.sifre;keyAlias imza.ad;keyPassword imza.sifre}}}
+  buildTypes{release{minifyEnabled true;shrinkResources true;proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),'proguard-rules.pro';if(f.exists())signingConfig signingConfigs.yukleme}}
+  buildFeatures{resValues true}
+  compileOptions{sourceCompatibility 17;targetCompatibility 17}
+  sourceSets.main.assets.srcDirs=[layout.buildDirectory.dir('oyun')]
+}
+/* canlı sunucu bilgisi android/ayar.js içinde (depoda yok) */
+if(!rootProject.file('ayar.js').exists())throw new GradleException('android/ayar.js yok: Firebase adresi ve anahtarı gerekli')
+ext.SUNUCU=(rootProject.file('ayar.js').text=~/sunucu:'(https:[^']+)'/)[0][1]
+ext.GUVENLIK="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ${SUNUCU} ${SUNUCU.replace('https','wss')} https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"
+def oyun=tasks.register('oyunuKopyala',Sync){from(rootProject.file('..')){include 'index.html','mantik.js','ag.js','ses.js','yazi.js','oyun.js','g/*.webp','f/*.woff2'};from(rootProject.file('ayar.js'));into layout.buildDirectory.dir('oyun/oyun')
+  /* yalnız kendi dosyaları çalışır, yalnız oyunun sunucularına bağlanır */
+  filesMatching('index.html'){filter{it.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+GUVENLIK+'">')}}}
+tasks.named('preBuild'){dependsOn oyun}
+dependencies{
+  implementation 'com.google.android.play:app-update:2.1.0'
+  implementation 'androidx.webkit:webkit:1.14.0'
+  implementation 'com.android.billingclient:billing:9.2.1'
+  implementation 'com.google.android.gms:play-services-ads:25.6.0'
+  implementation 'androidx.credentials:credentials:1.5.0'
+  implementation 'androidx.credentials:credentials-play-services-auth:1.5.0'
+  implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
+  implementation 'com.google.android.ump:user-messaging-platform:3.2.0'
+}

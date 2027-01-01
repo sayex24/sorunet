@@ -1,0 +1,1 @@
+{"name":"okey-sunucu","private":true,"scripts":{"yayinla":"wrangler deploy"},"devDependencies":{"wrangler":"^4"}}
