@@ -9,3 +9,5 @@ Kullanıcı "101 Plus'a benzer" ve "kendine özgü tasarım" istedi. Yalnız oyu
 - Test: `sunucu/test.js <port> [bölüm]` (HIZ=1), `arac/canli.js <klasör> <port> masa|oda`, `arac/ekranlar.js`.
 - Kullanıcı çini tasarımını BEĞENMEDİ ("çok kötü, başka ai applerde olmayan"). Üç yeni yön sunuldu: kahvehane masası (gerçekçi, puanlar yazboz kâğıdında), kibrit kutusu, gazete. Taslaklar `arac/tasarim/`.
 - Eksik: seçilen tasarım, gizlilik sayfası, AdMob, Google girişi (GID), Play paketi.
+
+- 1 Ocak 2027: kullanıcı 101 Plus gibi CANLI renk, PROFESYONEL görsel ve YAN EKRAN istedi. Son taslak `arac/tasarim/` e3 (ana sayfa) ve e4 (masa, 2x15 ıstaka); üç boyutlu sahneler sahne3.py (yan, masa_y, tas3b, ik_*). Onaylanınca oyuna uygulanacak: oyun.js yerleşimi SUT=15 SIR=2, android landscape.
